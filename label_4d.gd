@@ -1,4 +1,4 @@
-extends Node4D
+class_name Label4D extends Node4D
 
 @export var text := "abcdefghijklmnopqrstuvwxyz, 0123456789.!?()* t's :3 600-cell"
 
@@ -8,13 +8,26 @@ extends Node4D
 
 @export var character_height := 0.1
 
+@export var line_spacing := 1.5
+
 func update_mesh():
+	if !is_instance_valid(visual):
+		var instance = MeshInstance4D.new()
+		
+		instance.name = "Mesh"
+		add_child(instance)
+		visual = instance
+	
 	var mesh := ArrayWireMesh4D.new()
 	var offset = Vector4.ZERO
 	
 	for char in text:
-		if char != " ":
-			mesh.merge_with(load("res://TextCharacters/" + sanitize_character(char) + ".tres"), offset)
+		if char == ">":
+			offset.y -= line_spacing
+			offset.x = -character_spacing
+		else:
+			if char != " ":
+				mesh.merge_with(load("res://TextCharacters/" + sanitize_character(char) + ".tres"), offset)
 		
 		offset.x += character_spacing
 	

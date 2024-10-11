@@ -1,0 +1,210 @@
+[gd_scene load_steps=19 format=3 uid="uid://cd7r3udtos8ln"]
+
+[ext_resource type="Script" path="res://room.gd" id="1_g0jsc"]
+[ext_resource type="ArrayWireMesh4D" path="res://torus.tres" id="3_2mpeo"]
+[ext_resource type="ArrayWireMesh4D" path="res://24-cell.tres" id="4_ac7ja"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://ckqqih0si41be" path="res://rainbow_duocylinder_low_poly.tres" id="5_ixcte"]
+[ext_resource type="ArrayWireMesh4D" path="res://16-cell.tres" id="6_28wua"]
+[ext_resource type="ArrayWireMesh4D" path="res://Klein Bottle.tres" id="7_tt2mc"]
+[ext_resource type="ArrayWireMesh4D" path="res://tesseract.tres" id="8_pdmry"]
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_dk1t0"]
+size = Vector4(1, 0.25, 1, 2)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_kfibr"]
+size = Vector4(0.1, 0.25, 0.1, 0.1)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_arjas"]
+size = Vector4(1, 2.25, 0, 1)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_67y0a"]
+size = Vector4(0, 0.5, 0.5, 0.5)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_wumr2"]
+size = Vector4(0.6, 0.6, 0.6, 0.05)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_sltnf"]
+size = Vector4(0.5, 0.5, 0.5, 0.05)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_e36q5"]
+line_thickness = 5.0
+albedo_color = Color(0.581051, 0.282975, 1, 1)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_n4swk"]
+line_thickness = 5.0
+albedo_color = Color(1, 0.808246, 0.342164, 1)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_gmqgp"]
+line_thickness = 5.0
+albedo_source = 1
+albedo_color_array = PackedColorArray(0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.5, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0.75, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0, 0.25, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.5, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 0.25, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 1, 0.75, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0.75, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.5, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1, 0, 1, 0.25, 1)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_mntg6"]
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_kjqf1"]
+
+[node name="Room" type="Node4D"]
+script = ExtResource("1_g0jsc")
+
+[node name="Room" type="MeshInstance4D" parent="."]
+position = Vector4(0, 1.5, 0, 0)
+
+[node name="Bed" type="MeshInstance4D" parent="."]
+position = Vector4(-1.4, 0.375, 1.9, 0.4)
+mesh = SubResource("BoxWireMesh4D_dk1t0")
+
+[node name="Leg1" type="MeshInstance4D" parent="Bed"]
+position = Vector4(-0.45, -0.25, -0.45, -0.95)
+mesh = SubResource("BoxWireMesh4D_kfibr")
+
+[node name="Leg2" type="MeshInstance4D" parent="Bed"]
+position = Vector4(-0.45, -0.25, 0.45, -0.95)
+mesh = SubResource("BoxWireMesh4D_kfibr")
+
+[node name="Leg3" type="MeshInstance4D" parent="Bed"]
+position = Vector4(0.45, -0.25, -0.45, -0.95)
+mesh = SubResource("BoxWireMesh4D_kfibr")
+
+[node name="Leg4" type="MeshInstance4D" parent="Bed"]
+position = Vector4(0.45, -0.25, 0.45, -0.95)
+mesh = SubResource("BoxWireMesh4D_kfibr")
+
+[node name="Leg5" type="MeshInstance4D" parent="Bed"]
+position = Vector4(-0.45, -0.25, -0.45, 0.95)
+mesh = SubResource("BoxWireMesh4D_kfibr")
+
+[node name="Leg6" type="MeshInstance4D" parent="Bed"]
+position = Vector4(-0.45, -0.25, 0.45, 0.95)
+mesh = SubResource("BoxWireMesh4D_kfibr")
+
+[node name="Leg7" type="MeshInstance4D" parent="Bed"]
+position = Vector4(0.45, -0.25, -0.45, 0.95)
+mesh = SubResource("BoxWireMesh4D_kfibr")
+
+[node name="Leg8" type="MeshInstance4D" parent="Bed"]
+position = Vector4(0.45, -0.25, 0.45, 0.95)
+mesh = SubResource("BoxWireMesh4D_kfibr")
+
+[node name="DoorFrame" type="MeshInstance4D" parent="."]
+position = Vector4(1.4, 1.125, 2.5, 0.9)
+mesh = SubResource("BoxWireMesh4D_arjas")
+
+[node name="Hinge" type="Node4D" parent="."]
+position = Vector4(0.9, 0, 2.5, 0.9)
+
+[node name="Door" type="MeshInstance4D" parent="Hinge"]
+position = Vector4(0.5, 1.125, 0, 0)
+mesh = SubResource("BoxWireMesh4D_arjas")
+
+[node name="Windows" type="Node4D" parent="."]
+position = Vector4(2, 1.5, 0, 0)
+basis = Projection(1, 0, 0, 0, 0, 1.5, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1.5)
+
+[node name="Window1" type="MeshInstance4D" parent="Windows"]
+position = Vector4(0, -0.275, -0.275, -0.275)
+mesh = SubResource("BoxWireMesh4D_67y0a")
+
+[node name="Window2" type="MeshInstance4D" parent="Windows"]
+position = Vector4(0, -0.275, -0.275, 0.275)
+mesh = SubResource("BoxWireMesh4D_67y0a")
+
+[node name="Window3" type="MeshInstance4D" parent="Windows"]
+position = Vector4(0, -0.275, 0.275, -0.275)
+mesh = SubResource("BoxWireMesh4D_67y0a")
+
+[node name="Window4" type="MeshInstance4D" parent="Windows"]
+position = Vector4(0, -0.275, 0.275, 0.275)
+mesh = SubResource("BoxWireMesh4D_67y0a")
+
+[node name="Window5" type="MeshInstance4D" parent="Windows"]
+position = Vector4(0, 0.275, -0.275, -0.275)
+mesh = SubResource("BoxWireMesh4D_67y0a")
+
+[node name="Window6" type="MeshInstance4D" parent="Windows"]
+position = Vector4(0, 0.275, -0.275, 0.275)
+mesh = SubResource("BoxWireMesh4D_67y0a")
+
+[node name="Window7" type="MeshInstance4D" parent="Windows"]
+position = Vector4(0, 0.275, 0.275, -0.275)
+mesh = SubResource("BoxWireMesh4D_67y0a")
+
+[node name="Window8" type="MeshInstance4D" parent="Windows"]
+position = Vector4(0, 0.275, 0.275, 0.275)
+mesh = SubResource("BoxWireMesh4D_67y0a")
+
+[node name="Painting" type="Node4D" parent="."]
+position = Vector4(0, 1.7, 1, -1.5)
+
+[node name="OuterFrame" type="MeshInstance4D" parent="Painting"]
+position = Vector4(0, 0, 0, 0.025)
+mesh = SubResource("BoxWireMesh4D_wumr2")
+
+[node name="InnerFrame" type="MeshInstance4D" parent="Painting"]
+position = Vector4(0, 0, 0, 0.025)
+mesh = SubResource("BoxWireMesh4D_sltnf")
+
+[node name="Flattener" type="Node4D" parent="Painting"]
+basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0)
+
+[node name="Content" type="MeshInstance4D" parent="Painting/Flattener"]
+basis = Projection(0.072528, 0.0185918, 0.0662875, 0, -0.0242989, -0.083175, 0.0499148, 0, 0.0644146, -0.0523094, -0.0558076, 0, 0, 0, 0, 0.1)
+material_override = SubResource("WireMaterial4D_e36q5")
+mesh = ExtResource("3_2mpeo")
+
+[node name="Painting2" type="Node4D" parent="."]
+position = Vector4(-1, 1.7, -0.732, -1.5)
+basis = Projection(0.5, 0, -0.866025, 0, 0, 1, 0, 0, 0.866025, 0, 0.5, 0, 0, 0, 0, 1)
+
+[node name="OuterFrame" type="MeshInstance4D" parent="Painting2"]
+position = Vector4(0, 0, 0, 0.025)
+mesh = SubResource("BoxWireMesh4D_wumr2")
+
+[node name="InnerFrame" type="MeshInstance4D" parent="Painting2"]
+position = Vector4(0, 0, 0, 0.025)
+mesh = SubResource("BoxWireMesh4D_sltnf")
+
+[node name="Flattener" type="Node4D" parent="Painting2"]
+basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0)
+rotation_edit_mode = 2
+
+[node name="Content" type="MeshInstance4D" parent="Painting2/Flattener"]
+basis = Projection(0.353553, 0, -0.353553, 0, 0, 0.353553, 0, -0.353553, 0.353553, 0, 0.353553, 0, 0, 0.353554, 0, 0.353554)
+material_override = SubResource("WireMaterial4D_n4swk")
+mesh = ExtResource("4_ac7ja")
+
+[node name="Painting3" type="Node4D" parent="."]
+position = Vector4(1, 1.7, -0.732, -1.5)
+basis = Projection(0.5, 0, 0.866025, 0, 0, 1, 0, 0, -0.866025, 0, 0.5, 0, 0, 0, 0, 1)
+
+[node name="OuterFrame" type="MeshInstance4D" parent="Painting3"]
+position = Vector4(0, 0, 0, 0.025)
+mesh = SubResource("BoxWireMesh4D_wumr2")
+
+[node name="InnerFrame" type="MeshInstance4D" parent="Painting3"]
+position = Vector4(0, 0, 0, 0.025)
+mesh = SubResource("BoxWireMesh4D_sltnf")
+
+[node name="Flattener" type="Node4D" parent="Painting3"]
+basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0)
+rotation_edit_mode = 2
+
+[node name="Content" type="MeshInstance4D" parent="Painting3/Flattener"]
+basis = Projection(0.259808, 0, 0, 0.15, 0, 0.15, 0.259808, 0, 0, -0.259808, 0.15, 0, -0.15, 0, 0, 0.259808)
+material_override = SubResource("WireMaterial4D_gmqgp")
+mesh = ExtResource("5_ixcte")
+
+[node name="Hexadecachoron" type="MeshInstance4D" parent="."]
+position = Vector4(-1, 0.25, -2, -1)
+basis = Projection(0.365413, 0.499822, 0.463889, -0.633607, 0.3978, 0.500089, -0.766645, 0.0626238, -0.0751919, -0.5, -0.426434, -0.75, -0.838197, 0.500089, -0.123356, -0.179221)
+mesh = ExtResource("6_28wua")
+
+[node name="Klein Bottle" type="MeshInstance4D" parent="."]
+position = Vector4(-1, 0.5, -2, -1)
+basis = Projection(0.24131, 0, -0.0601459, 0.0255339, 0, 0.25, 0, 0, -0.0135539, 0, 0.0494939, 0.244677, -0.0639202, 0, -0.237556, 0.0445126)
+material_override = SubResource("WireMaterial4D_mntg6")
+mesh = ExtResource("7_tt2mc")
+
+[node name="Stand" type="MeshInstance4D" parent="Klein Bottle"]
+basis = Projection(0.1, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_kjqf1")
+mesh = ExtResource("8_pdmry")

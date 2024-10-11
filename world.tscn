@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://clanektq2lf1t"]
+[gd_scene load_steps=17 format=3 uid="uid://clanektq2lf1t"]
 
 [ext_resource type="Script" path="res://world.gd" id="1_by7dh"]
 [ext_resource type="PackedScene" uid="uid://pk3y18vt3ck5" path="res://player.tscn" id="1_na2rm"]
@@ -11,6 +11,9 @@
 [ext_resource type="ArrayWireMesh4D" path="res://120-cell.tres" id="9_0jaou"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://m8ceic6v2u6v" path="res://axes.tres" id="10_057n1"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://14im16ugtr7s" path="res://rainbow_duocylinder_high_poly.tres" id="11_5ijq4"]
+[ext_resource type="PackedScene" uid="uid://cd7r3udtos8ln" path="res://room.tscn" id="12_iagy2"]
+[ext_resource type="ArrayWireMesh4D" path="res://Duostar.tres" id="13_2r3dn"]
+[ext_resource type="Script" path="res://label_4d.gd" id="14_pq47u"]
 
 [sub_resource type="WireMaterial4D" id="WireMaterial4D_jbwmy"]
 line_thickness = 2.0
@@ -105,11 +108,32 @@ script = ExtResource("8_t0a02")
 [node name="Axes" type="MeshInstance4D" parent="."]
 mesh = ExtResource("10_057n1")
 
+[node name="DuocylinderLabel" type="Node4D" parent="."]
+position = Vector4(-0.32, 2.5, 4, 2.2)
+script = ExtResource("14_pq47u")
+text = "If you place a circle at every point>of another circle, perpendicular to that circle,>you get this shape."
+character_height = 0.05
+
 [node name="Duocylinder" type="MeshInstance4D" parent="."]
 position = Vector4(0.155, 1.5, 4.035, 2.19)
 basis = Projection(0.682597, 0.631685, 0.328558, 0.164577, -0.607902, 0.515463, 0.46498, -0.385417, 0.246936, -0.57422, 0.72975, -0.277056, -0.321775, -0.074463, 0.378561, 0.864643)
 mesh = ExtResource("11_5ijq4")
 script = ExtResource("8_t0a02")
+
+[node name="Room" parent="." instance=ExtResource("12_iagy2")]
+position = Vector4(-20, 0, 10, -20)
+basis = Projection(0.802813, 0, 0.590863, 0.0798291, 0, 1, 0, 0, -0.227284, 0, 0.179498, 0.957143, 0.551211, 0, -0.786551, 0.278397)
+
+[node name="Duostar" type="MeshInstance4D" parent="."]
+position = Vector4(-0.99, 0.406, -4.595, -5.14)
+basis = Projection(0.954631, 0.297791, 0, 0, -0.297791, 0.954631, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+mesh = ExtResource("13_2r3dn")
+
+[node name="Label4D" type="Node4D" parent="Duostar"]
+position = Vector4(0.127, 1, 0, 0)
+basis = Projection(0.955098, -0.296292, 0, 0, 0.296292, 0.955098, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+script = ExtResource("14_pq47u")
+text = "This is the cartesian product of two>stars. I call it the duostar."
 
 [connection signal="pressed" from="UI/Control/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="UI/Control/Host" to="." method="_on_host_pressed"]

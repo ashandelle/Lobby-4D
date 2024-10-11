@@ -14,6 +14,17 @@ var peer = ENetMultiplayerPeer.new()
 
 func _ready():
 	ip_line.text = "localhost"
+	
+	seed(0)
+	for i in 20:
+		var mesh: ArrayWireMesh4D = Model.create_tree()
+		
+		var tree := MeshInstance4D.new()
+		var floor_position = Math.random_point_in_sphere(15.0)
+		tree.position = Vector4(floor_position.x, 0.0, floor_position.y, floor_position.z) + Vector4(30.0, 0.0, 10.0, -10.0)
+		tree.name = "Tree" + str(i+1)
+		tree.mesh = mesh
+		add_child(tree)
 
 func _on_host_pressed():
 	peer.create_server(port)
