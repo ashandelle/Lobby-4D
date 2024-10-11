@@ -78,7 +78,7 @@ func _process(delta):
 				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
 				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
-	var time = float(Time.get_ticks_msec() + (get_multiplayer_authority() % 1000)) / 1000.0
+	var time = float(Time.get_ticks_msec() + (multiplayer.get_unique_id() % 1000)) / 1000.0
 	
 	if flapping_arms > 0.0:
 		shoulder_angle = (sin(time * 12.0) * 0.65) + 0.2
@@ -126,3 +126,7 @@ func _set_camera_basis_from_angle() -> void:
 
 func _on_tree_entered():
 	set_multiplayer_authority(name.to_int())
+
+func _notification(what):
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		get_parent().delete_player.rpc(multiplayer.get_unique_id())

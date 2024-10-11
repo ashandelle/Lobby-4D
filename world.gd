@@ -27,6 +27,7 @@ func add_player(id):
 	player.name = str(id)
 	call_deferred("add_child", player)
 
+@rpc("any_peer", "call_local", "reliable")
 func delete_player(id):
 	if is_instance_valid(get_node(str(id))):
 		get_node(str(id)).queue_free()
