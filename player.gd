@@ -137,10 +137,8 @@ func _set_camera_basis_from_angle() -> void:
 			Vector4(0, 0, 1, 0),
 			Vector4(0, -1, 0, 0),
 		)
-		#camera.position.y = 0.0
 	else:
 		camera.basis = Basis4D.from_yz(camera_pitch)
-		camera.position.y = 1.75
 
 
 func _on_tree_entered():

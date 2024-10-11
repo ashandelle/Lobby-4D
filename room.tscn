@@ -1,12 +1,12 @@
 [gd_scene load_steps=19 format=3 uid="uid://cd7r3udtos8ln"]
 
 [ext_resource type="Script" path="res://room.gd" id="1_g0jsc"]
-[ext_resource type="ArrayWireMesh4D" path="res://torus.tres" id="3_2mpeo"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://ccl74dv6fxd8l" path="res://torus.tres" id="3_2mpeo"]
 [ext_resource type="ArrayWireMesh4D" path="res://24-cell.tres" id="4_ac7ja"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://ckqqih0si41be" path="res://rainbow_duocylinder_low_poly.tres" id="5_ixcte"]
-[ext_resource type="ArrayWireMesh4D" path="res://16-cell.tres" id="6_28wua"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://dtsuy8sucfeb" path="res://16-cell.tres" id="6_28wua"]
 [ext_resource type="ArrayWireMesh4D" path="res://Klein Bottle.tres" id="7_tt2mc"]
-[ext_resource type="ArrayWireMesh4D" path="res://tesseract.tres" id="8_pdmry"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://d2tsmtqrnq1c2" path="res://tesseract.tres" id="8_pdmry"]
 
 [sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_dk1t0"]
 size = Vector4(1, 0.25, 1, 2)
