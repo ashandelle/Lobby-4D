@@ -43,7 +43,7 @@ rotation_edit_mode = 2
 script = ExtResource("1_til5d")
 
 [node name="Camera4D" type="Camera4D" parent="."]
-position = Vector4(0, 1.5, 0, 0)
+position = Vector4(0, 1.6, 0, 0)
 rotation_edit_mode = 2
 w_fade_mode = 3
 w_fade_color_negative = Color(0, 0.498039, 1, 1)
@@ -51,6 +51,7 @@ w_fade_color_positive = Color(1, 0.498039, 0, 1)
 w_fade_distance = 0.5
 
 [node name="Head" type="MeshInstance4D" parent="Camera4D"]
+position = Vector4(0, -0.1, 0, 0)
 rotation_edit_mode = 2
 mesh = SubResource("BoxWireMesh4D_sjp0u")
 
@@ -299,14 +300,22 @@ mesh = SubResource("BoxWireMesh4D_6gm0v")
 replication_config = SubResource("SceneReplicationConfig_u5jju")
 
 [node name="UI" type="CanvasLayer" parent="."]
-visible = false
 
-[node name="Background" type="ColorRect" parent="UI"]
+[node name="UsernameMenu" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Background" type="ColorRect" parent="UI/UsernameMenu"]
+layout_mode = 0
 offset_right = 2560.0
 offset_bottom = 1440.0
 color = Color(0.153778, 0.0886368, 0.0586853, 1)
 
-[node name="UsernameSelector" type="LineEdit" parent="UI"]
+[node name="UsernameSelector" type="LineEdit" parent="UI/UsernameMenu"]
+layout_mode = 0
 offset_left = 94.0
 offset_top = 651.0
 offset_right = 2454.0
@@ -316,9 +325,37 @@ theme_override_font_sizes/font_size = 128
 placeholder_text = "Enter your username"
 max_length = 16
 
+[node name="Chat" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ChatBox" type="RichTextLabel" parent="UI/Chat"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 1016.0
+offset_right = 802.0
+offset_bottom = 1377.0
+theme_override_fonts/normal_font = ExtResource("4_va2iu")
+theme_override_font_sizes/normal_font_size = 32
+scroll_following = true
+
+[node name="ChatLine" type="LineEdit" parent="UI/Chat"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 1386.0
+offset_right = 802.0
+offset_bottom = 1430.0
+theme_override_fonts/font = ExtResource("4_va2iu")
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Chat"
+flat = true
+
 [node name="UsernameLabel" parent="." instance=ExtResource("5_yxi3q")]
 position = Vector4(0, 2, 0, 0)
 text = "Player"
 
 [connection signal="tree_entered" from="." to="." method="_on_tree_entered"]
-[connection signal="text_submitted" from="UI/UsernameSelector" to="." method="_on_username_selector_text_submitted"]
+[connection signal="text_submitted" from="UI/UsernameMenu/UsernameSelector" to="." method="_on_username_selector_text_submitted"]
+[connection signal="text_submitted" from="UI/Chat/ChatLine" to="." method="_chat_message_entered"]

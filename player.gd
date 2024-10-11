@@ -7,14 +7,15 @@ extends Node4D
 @onready var ana_shoulder = $Visual/AnaArm/Shoulder
 @onready var kata_shoulder = $Visual/KataArm/Shoulder
 
-@onready var ui = $UI
-
 @export var speed := 4.0
 
 @export var running_speed := 8.0
 
 # If the player is locked, it can't move
 var locked := false
+
+# If player is in chat. If they are, lock movement.
+var in_chat := false
 
 @export var mouseSensitivity := 0.004
 
@@ -33,6 +34,14 @@ var camera_pitch: float = 0.0
 @export var username := "Player"
 
 @onready var username_label = $UsernameLabel
+@onready var username_selector = $UI/UsernameMenu/UsernameSelector
+@onready var username_menu = $UI/UsernameMenu
+
+@onready var chat = $UI/Chat
+@onready var chat_box = $UI/Chat/ChatBox
+@onready var chat_line = $UI/Chat/ChatLine
+
+@onready var head = $Camera4D/Head
 
 ## Velocity on the Y axis.
 var vertical_velocity := 0.0
@@ -43,55 +52,61 @@ func _ready():
 		$Visual.visible = false
 		$Camera4D/Head.visible = false
 		username_label.visible = false
-		ui.visible = true
+		username_menu.visible = true
 		locked = true
+		chat.visible = false
+		camera.position.y = 1.65
 	else:
 		camera.clear_current(true)
 		$Visual.visible = true
 		$Camera4D/Head.visible = true
-		ui.visible = false
+		username_menu.visible = false
 		username_label.visible = true
 		locked = false
+		chat.visible = false
+		camera.position.y = 1.25
+		head.position.y = 0.25
 
 func _process(delta):
 	if is_multiplayer_authority() and !locked:
-		flapping_arms -= delta
-		if Input.is_action_just_pressed("emote_1"):
-			flapping_arms = 2.0
-		
-		if Input.is_action_pressed("forward"):
-			position -= basis.z * (running_speed if Input.is_action_pressed("run") else speed) * delta
-		if Input.is_action_pressed("backward"):
-			position += basis.z * (running_speed if Input.is_action_pressed("run") else speed) * delta
-		if Input.is_action_pressed("right"):
-			position += basis.x * (running_speed if Input.is_action_pressed("run") else speed) * delta
-		if Input.is_action_pressed("left"):
-			position -= basis.x * (running_speed if Input.is_action_pressed("run") else speed) * delta
-		if Input.is_action_pressed("ana"):
-			position += basis.w * (running_speed if Input.is_action_pressed("run") else speed) * delta
-		if Input.is_action_pressed("kata"):
-			position -= basis.w * (running_speed if Input.is_action_pressed("run") else speed) * delta
-		
-		if Input.is_action_just_pressed("ground view"):
-			use_ground_view = not use_ground_view
-			_set_camera_basis_from_angle()
-		
 		if is_equal_approx(position.y, 0.0) or position.y < 0.0:
 			vertical_velocity = maxf(vertical_velocity, 0.0)
 			position.y = maxf(0.0, position.y)
-			if Input.is_action_pressed("jump"):
+			if Input.is_action_pressed("jump") and !in_chat:
 				vertical_velocity = jump_force
 		else:
 			vertical_velocity -= gravity * delta
 		position.y += vertical_velocity * delta
 		
-		if Input.is_action_just_pressed("fullscreen"):
-			if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
-				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-			else:
-				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
-				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		flapping_arms -= delta
+		if !in_chat:
+			if Input.is_action_just_pressed("emote_1"):
+				flapping_arms = 2.0
+			
+			if Input.is_action_pressed("forward"):
+				position -= basis.z * (running_speed if Input.is_action_pressed("run") else speed) * delta
+			if Input.is_action_pressed("backward"):
+				position += basis.z * (running_speed if Input.is_action_pressed("run") else speed) * delta
+			if Input.is_action_pressed("right"):
+				position += basis.x * (running_speed if Input.is_action_pressed("run") else speed) * delta
+			if Input.is_action_pressed("left"):
+				position -= basis.x * (running_speed if Input.is_action_pressed("run") else speed) * delta
+			if Input.is_action_pressed("ana"):
+				position += basis.w * (running_speed if Input.is_action_pressed("run") else speed) * delta
+			if Input.is_action_pressed("kata"):
+				position -= basis.w * (running_speed if Input.is_action_pressed("run") else speed) * delta
+			
+			if Input.is_action_just_pressed("ground view"):
+				use_ground_view = not use_ground_view
+				_set_camera_basis_from_angle()
+			
+			if Input.is_action_just_pressed("fullscreen"):
+				if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
+					DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+					Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+				else:
+					DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
+					Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	else:
 		if username_label.text != username:
 			username_label.text = username
@@ -111,7 +126,7 @@ func _process(delta):
 
 
 func _input(event):
-	if event is InputEventMouseMotion and is_multiplayer_authority() and !locked:
+	if event is InputEventMouseMotion and is_multiplayer_authority() and !locked and !in_chat:
 		var change: Vector2 = event.relative * mouseSensitivity
 		var rot := Projection.IDENTITY
 		if use_ground_view:
@@ -151,6 +166,36 @@ func _notification(what):
 
 func _on_username_selector_text_submitted(new_text):
 	if is_multiplayer_authority():
-		username = new_text
-		ui.visible = false
+		if new_text == "":
+			username = "Player" + str(randi() % 100)
+		else:
+			username = new_text
+		username_menu.visible = false
 		locked = false
+		chat.visible = true
+
+@rpc("any_peer", "call_local", "reliable")
+func send_message(sender: String, message: String):
+	chat_box.text += "\n" + sender + ": " + message
+
+func _chat_message_entered(new_text):
+	if new_text == "":
+		hide_chat()
+	else:
+		send_message.rpc(username, new_text)
+		chat_line.text = ""
+
+func _unhandled_input(event):
+	if Input.is_action_just_pressed("chat") and is_multiplayer_authority():
+		if !in_chat:
+			in_chat = true
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			chat_line.grab_focus()
+		else:
+			hide_chat()
+
+func hide_chat():
+	in_chat = false
+	chat_line.release_focus()
+	if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
