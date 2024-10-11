@@ -13,7 +13,7 @@ var peer = ENetMultiplayerPeer.new()
 @onready var ip_line = $UI/Control/IPAddress
 
 func _ready():
-	ip_line.text = publicIP
+	ip_line.text = "localhost"
 
 func _on_host_pressed():
 	peer.create_server(port)

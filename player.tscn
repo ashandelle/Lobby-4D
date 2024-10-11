@@ -293,4 +293,6 @@ mesh = SubResource("BoxWireMesh4D_6gm0v")
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_u5jju")
 
+[node name="UI" type="CanvasLayer" parent="."]
+
 [connection signal="tree_entered" from="." to="." method="_on_tree_entered"]

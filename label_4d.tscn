@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://c3lq6rvlmja4u"]
+
+[ext_resource type="Script" path="res://label_4d.gd" id="1_s5a6x"]
+
+[node name="Label4D" type="Node4D"]
+script = ExtResource("1_s5a6x")
+
+[node name="Mesh" type="MeshInstance4D" parent="."]
