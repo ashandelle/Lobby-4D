@@ -2,11 +2,18 @@ extends Node4D
 
 @onready var camera: Camera4D = $Camera4D
 
+@onready var left_shoulder = $Visual/LeftArm/Shoulder
+@onready var right_shoulder = $Visual/RightArm/Shoulder
+@onready var ana_shoulder = $Visual/AnaArm/Shoulder
+@onready var kata_shoulder = $Visual/KataArm/Shoulder
+
 @export var speed := 4.0
 
 @export var running_speed := 8.0
 
 @export var mouseSensitivity := 0.004
+
+@export var shoulder_angle = -1.35
 
 @export var jump_force := 4.0
 
@@ -14,7 +21,9 @@ extends Node4D
 
 var camera_pitch: float = 0.0
 
-@export var use_ground_view: bool = false
+@export var use_ground_view := false
+
+@export var flapping_arms := 0.0
 
 ## Velocity on the Y axis.
 var vertical_velocity := 0.0
@@ -23,18 +32,18 @@ func _ready():
 	if is_multiplayer_authority():
 		camera.make_current()
 		$Visual.visible = false
+		$Camera4D/Head.visible = false
 	else:
 		camera.clear_current(true)
 		$Visual.visible = true
+		$Camera4D/Head.visible = true
 
 func _process(delta):
 	if is_multiplayer_authority():
-		camera.make_current()
-		$Visual.visible = false
-	else:
-		camera.clear_current(true)
-		$Visual.visible = true
-	if is_multiplayer_authority():
+		flapping_arms -= delta
+		if Input.is_action_just_pressed("emote_1"):
+			flapping_arms = 2.0
+		
 		if Input.is_action_pressed("forward"):
 			position -= basis.z * (running_speed if Input.is_action_pressed("run") else speed) * delta
 		if Input.is_action_pressed("backward"):
@@ -68,6 +77,18 @@ func _process(delta):
 			else:
 				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
 				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+	var time = float(Time.get_ticks_msec() + (get_multiplayer_authority() % 1000)) / 1000.0
+	
+	if flapping_arms > 0.0:
+		shoulder_angle = (sin(time * 12.0) * 0.65) + 0.2
+	else:
+		shoulder_angle = (sin(time * 1.5) * 0.05) + -1.35
+	
+	left_shoulder.rotation.position.x = shoulder_angle
+	right_shoulder.rotation.position.x = shoulder_angle
+	ana_shoulder.rotation.position.x = shoulder_angle
+	kata_shoulder.rotation.position.x = shoulder_angle
 
 
 func _input(event):
