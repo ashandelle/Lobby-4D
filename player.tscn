@@ -1,0 +1,61 @@
+[gd_scene load_steps=6 format=3 uid="uid://pk3y18vt3ck5"]
+
+[ext_resource type="Script" path="res://player.gd" id="1_til5d"]
+[ext_resource type="ArrayWireMesh4D" path="res://Sphere.tres" id="2_b5sqb"]
+[ext_resource type="ArrayWireMesh4D" path="res://Cylinder.tres" id="3_cpcmy"]
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_5jhw1"]
+size = Vector4(0.5, 1.75, 0.5, 0.5)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_u5jju"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:basis")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Player" type="Node4D"]
+rotation_edit_mode = 2
+script = ExtResource("1_til5d")
+
+[node name="Camera4D" type="Camera4D" parent="."]
+position = Vector4(0, 1.75, 0, 0)
+w_fade_mode = 3
+w_fade_color_negative = Color(0, 0.498039, 1, 1)
+w_fade_color_positive = Color(1, 0.498039, 0, 1)
+w_fade_distance = 0.5
+
+[node name="Visual" type="MeshInstance4D" parent="."]
+position = Vector4(0, 0.875, 0, 0)
+mesh = SubResource("BoxWireMesh4D_5jhw1")
+
+[node name="LeftEye" type="MeshInstance4D" parent="Visual"]
+position = Vector4(-0.125, 0.7, -0.25, 0)
+basis = Projection(0.1, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, -4.37114e-09, 0.1, 0, 0, -1, -4.37114e-08)
+mesh = ExtResource("2_b5sqb")
+
+[node name="RightEye" type="MeshInstance4D" parent="Visual"]
+position = Vector4(0.125, 0.7, -0.25, 0)
+basis = Projection(0.1, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, -4.37114e-09, 0.1, 0, 0, -1, -4.37114e-08)
+mesh = ExtResource("2_b5sqb")
+
+[node name="MouthCenter" type="MeshInstance4D" parent="Visual"]
+position = Vector4(0, 0.45, -0.25, 0)
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, 0, 0.05, 0, 0, 0.1, 0, -4.37114e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="MouthLeft" type="MeshInstance4D" parent="Visual"]
+position = Vector4(-0.125, 0.483, -0.25, 0)
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, 0.025, 0.0433013, -1.09278e-09, 0, 0.0866025, -0.05, -3.78552e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="MouthRight" type="MeshInstance4D" parent="Visual"]
+position = Vector4(0.125, 0.483, -0.25, 0)
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, -0.025, 0.0433013, 1.09278e-09, 0, 0.0866025, 0.05, -3.78552e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_u5jju")
+
+[connection signal="tree_entered" from="." to="." method="_on_tree_entered"]

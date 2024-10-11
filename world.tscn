@@ -1,0 +1,115 @@
+[gd_scene load_steps=14 format=3 uid="uid://clanektq2lf1t"]
+
+[ext_resource type="Script" path="res://world.gd" id="1_by7dh"]
+[ext_resource type="PackedScene" uid="uid://pk3y18vt3ck5" path="res://player.tscn" id="1_na2rm"]
+[ext_resource type="ArrayWireMesh4D" path="res://Dodecahedral Prism.tres" id="4_73yne"]
+[ext_resource type="FontFile" uid="uid://df15ioou5vlv6" path="res://Helvetica.ttf" id="5_dy8ge"]
+[ext_resource type="ArrayWireMesh4D" path="res://24-cell.tres" id="5_jgjv1"]
+[ext_resource type="ArrayWireMesh4D" path="res://Klein Bottle.tres" id="6_n80y7"]
+[ext_resource type="ArrayWireMesh4D" path="res://Cylinder.tres" id="7_8v3dg"]
+[ext_resource type="Script" path="res://double rotate.gd" id="8_t0a02"]
+[ext_resource type="ArrayWireMesh4D" path="res://120-cell.tres" id="9_0jaou"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://m8ceic6v2u6v" path="res://axes.tres" id="10_057n1"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://14im16ugtr7s" path="res://rainbow_duocylinder_high_poly.tres" id="11_5ijq4"]
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_jbwmy"]
+line_thickness = 2.0
+albedo_color = Color(0.455521, 0.204321, 0.886954, 1)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_xorx3"]
+
+[node name="World" type="Node4D"]
+script = ExtResource("1_by7dh")
+player_scene = ExtResource("1_na2rm")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 2560.0
+offset_bottom = 1440.0
+
+[node name="Background" type="ColorRect" parent="UI/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.121984, 0.184571, 0.337072, 1)
+
+[node name="IPAddress" type="LineEdit" parent="UI/Control"]
+layout_mode = 2
+offset_left = 85.0
+offset_top = 656.0
+offset_right = 1564.0
+offset_bottom = 793.0
+theme_override_fonts/font = ExtResource("5_dy8ge")
+theme_override_font_sizes/font_size = 128
+
+[node name="Join" type="Button" parent="UI/Control"]
+layout_mode = 2
+offset_left = 1647.0
+offset_top = 656.0
+offset_right = 2002.0
+offset_bottom = 793.0
+theme_override_fonts/font = ExtResource("5_dy8ge")
+theme_override_font_sizes/font_size = 128
+text = "Join"
+
+[node name="Host" type="Button" parent="UI/Control"]
+layout_mode = 2
+offset_left = 2072.0
+offset_top = 655.0
+offset_right = 2483.0
+offset_bottom = 792.0
+theme_override_fonts/font = ExtResource("5_dy8ge")
+theme_override_font_sizes/font_size = 128
+text = "Host"
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://player.tscn")
+spawn_path = NodePath("..")
+
+[node name="Table" type="MeshInstance4D" parent="."]
+position = Vector4(1, 0, 1, -2)
+basis = Projection(0.533408, 0, -0.0462931, 0.84459, 0.592142, -4.37114e-08, -0.692588, -0.411934, 0.604023, 0, 0.719846, -0.34202, 2.58833e-08, 1, -3.0274e-08, -1.80062e-08)
+mesh = ExtResource("4_73yne")
+
+[node name="24 Cell" type="MeshInstance4D" parent="."]
+position = Vector4(1, 1.089, 1, -2)
+basis = Projection(0.236455, 0, -0.039226, -0.0710645, 0.0395203, 0.176777, 0.167868, 0.0388378, 0.0588654, 0, -0.0678364, 0.233309, -0.0395203, 0.176777, -0.167868, -0.0388378)
+material_override = SubResource("WireMaterial4D_jbwmy")
+mesh = ExtResource("5_jgjv1")
+
+[node name="Klein Bottle" type="MeshInstance4D" parent="."]
+position = Vector4(-2, 0, 3, 0)
+basis = Projection(0.84311, 0, -0.273692, 0.46288, 0, 1, 0, 0, 0, 0, 0.860786, 0.508966, -0.537741, 0, -0.429115, 0.725738)
+mesh = ExtResource("6_n80y7")
+
+[node name="MeshInstance4D" type="MeshInstance4D" parent="Klein Bottle"]
+basis = Projection(0.3, 0, 0, 0, 0, -1.31134e-08, 0.3, 1.31134e-08, 0, 0, -3.93403e-08, 0.9, 0, 1, 4.37114e-08, 1.91069e-15)
+mesh = ExtResource("7_8v3dg")
+
+[node name="Tesseract" type="MeshInstance4D" parent="."]
+position = Vector4(-2, 1.5, -2, 2)
+mesh = SubResource("BoxWireMesh4D_xorx3")
+script = ExtResource("8_t0a02")
+
+[node name="120 Cell" type="MeshInstance4D" parent="."]
+position = Vector4(2.245, 1.5, 1.17, 3.145)
+mesh = ExtResource("9_0jaou")
+script = ExtResource("8_t0a02")
+
+[node name="Axes" type="MeshInstance4D" parent="."]
+mesh = ExtResource("10_057n1")
+
+[node name="Duocylinder" type="MeshInstance4D" parent="."]
+position = Vector4(0.155, 1.5, 4.035, 2.19)
+basis = Projection(0.682597, 0.631685, 0.328558, 0.164577, -0.607902, 0.515463, 0.46498, -0.385417, 0.246936, -0.57422, 0.72975, -0.277056, -0.321775, -0.074463, 0.378561, 0.864643)
+mesh = ExtResource("11_5ijq4")
+script = ExtResource("8_t0a02")
+
+[connection signal="pressed" from="UI/Control/Join" to="." method="_on_join_pressed"]
+[connection signal="pressed" from="UI/Control/Host" to="." method="_on_host_pressed"]

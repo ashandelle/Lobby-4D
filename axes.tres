@@ -1,0 +1,11 @@
+[gd_resource type="ArrayWireMesh4D" load_steps=2 format=4 uid="uid://m8ceic6v2u6v"]
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_87w07"]
+line_thickness = 3.0
+albedo_source = 1
+albedo_color_array = PackedColorArray(1, 0, 0, 1, 0.5, 1, 0, 1, 0, 1, 1, 1, 0.5, 0, 1, 1)
+
+[resource]
+material = SubResource("WireMaterial4D_87w07")
+edge_indices = PackedInt32Array(0, 1, 0, 2, 0, 3, 0, 4)
+vertices = PackedVector4Array(0, 0, 0, 0, 0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 0.5)
