@@ -42,6 +42,7 @@ func _ready():
 		camera.make_current()
 		$Visual.visible = false
 		$Camera4D/Head.visible = false
+		username_label.visible = false
 		ui.visible = true
 		locked = true
 	else:
@@ -49,6 +50,7 @@ func _ready():
 		$Visual.visible = true
 		$Camera4D/Head.visible = true
 		ui.visible = false
+		username_label.visible = true
 		locked = false
 
 func _process(delta):
