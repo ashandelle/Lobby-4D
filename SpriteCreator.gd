@@ -67,7 +67,7 @@ func _process(delta):
 				for poly in drawnPolygons[p]:
 					mesh.append_vertex(screen_space_to_model_space(Vector4(poly.x, poly.y, 0.0, 0.0)))
 					if last != current:
-						var last_vertex_id = mesh.get_vertices().size() - 1
+						var last_vertex_id = mesh.get_vertices().size() - 1 # TODO: look into removing the minus one
 						mesh.append_edge_indices(last_vertex_id, last_vertex_id + 1)
 					current += 1
 				p += 1

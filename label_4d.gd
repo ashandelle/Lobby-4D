@@ -1,28 +1,72 @@
 extends Node4D
 
-@export var text := ""
+@export var text := "abcdefghijklmnopqrstuvwxyz, 0123456789.!?()* t's :3 600-cell"
 
 @onready var visual = $Mesh
+
+@export var character_spacing := 0.75
+
+@export var character_height := 0.1
 
 func update_mesh():
 	var mesh := ArrayWireMesh4D.new()
 	var offset = Vector4.ZERO
 	
 	for char in text:
-		mesh.merge_with(load("res://TextCharacters/" + sanitize_character(char) + ".tres"), offset)
+		if char != " ":
+			mesh.merge_with(load("res://TextCharacters/" + sanitize_character(char) + ".tres"), offset)
 		
-		offset.x += 1.0
+		offset.x += character_spacing
 	
-	Model.move_model(mesh, offset * 0.5)
+	Model.move_model(mesh, offset * -0.5)
 	
 	visual.mesh = mesh
+	visual.scale = Vector4.ONE * character_height
 
 func _ready():
 	update_mesh()
 
 func sanitize_character(character: String) -> String:
-	match character:
+	match character.to_lower():
 		".":
 			return "PERIOD"
-		_:
+		"(":
+			return "OPEN_PAREN"
+		")":
+			return "CLOSE_PAREN"
+		"?":
+			return "QUESTION"
+		"!":
+			return "EXCLAMATION"
+		"'":
+			return "APOSTROPHE"
+		":":
+			return "COLON"
+		",":
+			return "COMMA"
+		"-":
+			return "DASH"
+		"a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z":
 			return character.to_upper()
+		"0":
+			return "ZERO"
+		"1":
+			return "ONE"
+		"2":
+			return "TWO"
+		"3":
+			return "THREE"
+		"4":
+			return "FOUR"
+		"5":
+			return "FIVE"
+		"6":
+			return "SIX"
+		"7":
+			return "SEVEN"
+		"8":
+			return "EIGHT"
+		"9":
+			return "NINE"
+		_:
+			return "UNKNOWN"
