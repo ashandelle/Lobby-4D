@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://clanektq2lf1t"]
+[gd_scene load_steps=18 format=3 uid="uid://clanektq2lf1t"]
 
 [ext_resource type="Script" path="res://world.gd" id="1_by7dh"]
 [ext_resource type="PackedScene" uid="uid://pk3y18vt3ck5" path="res://player.tscn" id="1_na2rm"]
@@ -14,6 +14,10 @@
 [ext_resource type="PackedScene" uid="uid://cd7r3udtos8ln" path="res://room.tscn" id="12_iagy2"]
 [ext_resource type="ArrayWireMesh4D" path="res://Duostar.tres" id="13_2r3dn"]
 [ext_resource type="Script" path="res://label_4d.gd" id="14_pq47u"]
+
+[sub_resource type="Theme" id="Theme_rajfs"]
+default_font = ExtResource("5_dy8ge")
+default_font_size = 128
 
 [sub_resource type="WireMaterial4D" id="WireMaterial4D_jbwmy"]
 line_thickness = 2.0
@@ -50,6 +54,7 @@ offset_right = 1564.0
 offset_bottom = 793.0
 theme_override_fonts/font = ExtResource("5_dy8ge")
 theme_override_font_sizes/font_size = 128
+placeholder_text = "IP Address"
 
 [node name="Join" type="Button" parent="UI/Control"]
 layout_mode = 2
@@ -70,6 +75,27 @@ offset_bottom = 792.0
 theme_override_fonts/font = ExtResource("5_dy8ge")
 theme_override_font_sizes/font_size = 128
 text = "Host"
+
+[node name="PortBox" type="SpinBox" parent="UI/Control"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 462.0
+offset_right = 1560.0
+offset_bottom = 599.0
+theme = SubResource("Theme_rajfs")
+max_value = 9999.0
+value = 7283.0
+prefix = "Port:"
+
+[node name="Label" type="Label" parent="UI/Control"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 32.0
+offset_right = 2514.0
+offset_bottom = 97.0
+theme_override_fonts/font = ExtResource("5_dy8ge")
+theme_override_font_sizes/font_size = 64
+text = "If you don't know what something on this screen means, don't touch it. Just press join."
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
 _spawnable_scenes = PackedStringArray("res://player.tscn")

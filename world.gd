@@ -1,8 +1,6 @@
 extends Node4D
 
-const port = 7283
-
-const publicIP = "50.53.12.103"
+const defaultIP = "50.53.12.103"
 
 var peer = ENetMultiplayerPeer.new()
 
@@ -12,8 +10,10 @@ var peer = ENetMultiplayerPeer.new()
 
 @onready var ip_line = $UI/Control/IPAddress
 
+@onready var port_box = $UI/Control/PortBox
+
 func _ready():
-	ip_line.text = "localhost"
+	ip_line.text = defaultIP
 	
 	seed(0)
 	for i in 20:
@@ -27,7 +27,7 @@ func _ready():
 		add_child(tree)
 
 func _on_host_pressed():
-	peer.create_server(port)
+	peer.create_server(port_box.value)
 	multiplayer.multiplayer_peer = peer
 	multiplayer.peer_connected.connect(add_player)
 	add_player(multiplayer.get_unique_id())
@@ -48,6 +48,6 @@ func hide_ui():
 	ui.visible = false
 
 func _on_join_pressed():
-	peer.create_client(ip_line.text, port)
+	peer.create_client(ip_line.text, port_box.value)
 	multiplayer.multiplayer_peer = peer
 	hide_ui()
