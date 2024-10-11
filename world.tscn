@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://clanektq2lf1t"]
+[gd_scene load_steps=24 format=3 uid="uid://clanektq2lf1t"]
 
 [ext_resource type="Script" path="res://world.gd" id="1_by7dh"]
 [ext_resource type="PackedScene" uid="uid://pk3y18vt3ck5" path="res://player.tscn" id="1_na2rm"]
@@ -14,6 +14,8 @@
 [ext_resource type="PackedScene" uid="uid://cd7r3udtos8ln" path="res://room.tscn" id="12_iagy2"]
 [ext_resource type="ArrayWireMesh4D" path="res://Duostar.tres" id="13_2r3dn"]
 [ext_resource type="Script" path="res://label_4d.gd" id="14_pq47u"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://bsb2x5h8tu8y4" path="res://Cubinder.tres" id="15_atoe6"]
+[ext_resource type="ArrayWireMesh4D" path="res://Ramp.tres" id="16_llqga"]
 
 [sub_resource type="Theme" id="Theme_rajfs"]
 default_font = ExtResource("5_dy8ge")
@@ -24,6 +26,72 @@ line_thickness = 2.0
 albedo_color = Color(0.455521, 0.204321, 0.886954, 1)
 
 [sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_xorx3"]
+
+[sub_resource type="Animation" id="Animation_4oo6a"]
+resource_name = "move"
+length = 3.0
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RollingCubinder/Cubinder:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.2, 1.4),
+"transitions": PackedFloat32Array(2, 0.5, 2, 0),
+"update": 0,
+"values": [Vector4(0, 1, 0, 0), Vector4(0, 0, 2, 0), Vector4(0, 0.05, 1.9, 0), Vector4(0, 0, 2, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RollingCubinder/Cubinder:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.2, 1.4),
+"transitions": PackedFloat32Array(2, 0.5, 2, 1),
+"update": 0,
+"values": [AABB(0, 90, 0, 0, 0, 0), AABB(0, 90, 180, 0, 0, 0), AABB(0, 90, 169.938, 0, 0, 0), AABB(0, 90, 180, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_e8efa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RollingCubinder/Cubinder:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector4(500, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RollingCubinder/Cubinder:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [AABB(0, 90, 0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_aeh0b"]
+_data = {
+"RESET": SubResource("Animation_e8efa"),
+"move": SubResource("Animation_4oo6a")
+}
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_syd15"]
+size = Vector4(1, 1, 0.5, 1)
 
 [node name="World" type="Node4D"]
 script = ExtResource("1_by7dh")
@@ -160,6 +228,30 @@ position = Vector4(0.127, 1, 0, 0)
 basis = Projection(0.955098, -0.296292, 0, 0, 0.296292, 0.955098, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 script = ExtResource("14_pq47u")
 text = "This is the cartesian product of two>stars. I call it the duostar."
+
+[node name="RollingCubinder" type="Node4D" parent="."]
+position = Vector4(20, 0.5, 0, -20)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="RollingCubinder"]
+root_node = NodePath("../..")
+libraries = {
+"": SubResource("AnimationLibrary_aeh0b")
+}
+autoplay = "move"
+
+[node name="Cubinder" type="MeshInstance4D" parent="RollingCubinder"]
+position = Vector4(500, 0, 0, 0)
+basis = Projection(-4.37114e-08, 0, -1, 0, 0, 1, 0, 0, 1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
+mesh = ExtResource("15_atoe6")
+
+[node name="Ramp" type="MeshInstance4D" parent="RollingCubinder"]
+position = Vector4(1, -0.5, -0.112, -1)
+basis = Projection(-4.37114e-08, 0, 1, 0, 0, 1, 0, 0, -1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
+mesh = ExtResource("16_llqga")
+
+[node name="Stop" type="MeshInstance4D" parent="RollingCubinder"]
+position = Vector4(0, 0, 2.753, 0)
+mesh = SubResource("BoxWireMesh4D_syd15")
 
 [connection signal="pressed" from="UI/Control/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="UI/Control/Host" to="." method="_on_host_pressed"]
