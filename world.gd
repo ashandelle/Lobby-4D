@@ -40,7 +40,6 @@ func add_player(id):
 
 @rpc("any_peer", "call_remote", "reliable")
 func delete_player(id):
-	print("attempted to remove player")
 	if is_instance_valid(get_node(str(id))):
 		get_node(str(id)).queue_free()
 
