@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://b86pb1r7qj8mv"]
+
+[ext_resource type="Script" path="res://chat_system.gd" id="1_uofi8"]
+[ext_resource type="FontFile" uid="uid://df15ioou5vlv6" path="res://Helvetica.ttf" id="1_wult6"]
+
+[node name="ChatSystem" type="CanvasLayer"]
+script = ExtResource("1_uofi8")
+
+[node name="ChatBox" type="RichTextLabel" parent="."]
+offset_left = 12.0
+offset_top = 1016.0
+offset_right = 802.0
+offset_bottom = 1377.0
+theme_override_fonts/normal_font = ExtResource("1_wult6")
+theme_override_font_sizes/normal_font_size = 32
+scroll_following = true
+
+[node name="ChatLine" type="LineEdit" parent="."]
+offset_left = 12.0
+offset_top = 1386.0
+offset_right = 802.0
+offset_bottom = 1430.0
+theme_override_fonts/font = ExtResource("1_wult6")
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Chat"
+flat = true

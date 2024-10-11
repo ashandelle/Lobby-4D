@@ -37,10 +37,6 @@ var camera_pitch: float = 0.0
 @onready var username_selector = $UI/UsernameMenu/UsernameSelector
 @onready var username_menu = $UI/UsernameMenu
 
-@onready var chat = $UI/Chat
-@onready var chat_box = $UI/Chat/ChatBox
-@onready var chat_line = $UI/Chat/ChatLine
-
 @onready var head = $Camera4D/Head
 
 ## Velocity on the Y axis.
@@ -54,8 +50,9 @@ func _ready():
 		username_label.visible = false
 		username_menu.visible = true
 		locked = true
-		chat.visible = false
+		ChatSystem.visible = false
 		camera.position.y = 1.65
+		ChatSystem.chat_line.text_submitted.connect(_chat_message_entered)
 	else:
 		camera.clear_current(true)
 		$Visual.visible = true
@@ -63,7 +60,6 @@ func _ready():
 		username_menu.visible = false
 		username_label.visible = true
 		locked = false
-		chat.visible = false
 		camera.position.y = 1.25
 		head.position.y = 0.25
 
@@ -172,30 +168,30 @@ func _on_username_selector_text_submitted(new_text):
 			username = new_text
 		username_menu.visible = false
 		locked = false
-		chat.visible = true
+		ChatSystem.visible = true
 
 @rpc("any_peer", "call_local", "reliable")
 func send_message(sender: String, message: String):
-	chat_box.text += "\n" + sender + ": " + message
+	ChatSystem.chat_box.text += "\n" + sender + ": " + message
 
 func _chat_message_entered(new_text):
 	if new_text == "":
 		hide_chat()
 	else:
 		send_message.rpc(username, new_text)
-		chat_line.text = ""
+		ChatSystem.chat_line.text = ""
 
 func _unhandled_input(event):
 	if Input.is_action_just_pressed("chat") and is_multiplayer_authority():
 		if !in_chat:
 			in_chat = true
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-			chat_line.grab_focus()
+			ChatSystem.chat_line.grab_focus()
 		else:
 			hide_chat()
 
 func hide_chat():
 	in_chat = false
-	chat_line.release_focus()
+	ChatSystem.chat_line.release_focus()
 	if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

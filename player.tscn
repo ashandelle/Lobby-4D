@@ -325,37 +325,9 @@ theme_override_font_sizes/font_size = 128
 placeholder_text = "Enter your username"
 max_length = 16
 
-[node name="Chat" type="Control" parent="UI"]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="ChatBox" type="RichTextLabel" parent="UI/Chat"]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 1016.0
-offset_right = 802.0
-offset_bottom = 1377.0
-theme_override_fonts/normal_font = ExtResource("4_va2iu")
-theme_override_font_sizes/normal_font_size = 32
-scroll_following = true
-
-[node name="ChatLine" type="LineEdit" parent="UI/Chat"]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 1386.0
-offset_right = 802.0
-offset_bottom = 1430.0
-theme_override_fonts/font = ExtResource("4_va2iu")
-theme_override_font_sizes/font_size = 32
-placeholder_text = "Chat"
-flat = true
-
 [node name="UsernameLabel" parent="." instance=ExtResource("5_yxi3q")]
 position = Vector4(0, 2, 0, 0)
 text = "Player"
 
 [connection signal="tree_entered" from="." to="." method="_on_tree_entered"]
 [connection signal="text_submitted" from="UI/UsernameMenu/UsernameSelector" to="." method="_on_username_selector_text_submitted"]
-[connection signal="text_submitted" from="UI/Chat/ChatLine" to="." method="_chat_message_entered"]

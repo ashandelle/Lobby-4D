@@ -15,12 +15,16 @@ run/main_scene="res://world.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+ChatSystem="*res://chat_system.tscn"
+
 [display]
 
 window/size/viewport_width=2560
 window/size/viewport_height=1440
-window/size/window_width_override=1280
-window/size/window_height_override=720
+window/size/window_width_override=960
+window/size/window_height_override=540
 window/stretch/mode="canvas_items"
 
 [input]
