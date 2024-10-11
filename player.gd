@@ -7,9 +7,14 @@ extends Node4D
 @onready var ana_shoulder = $Visual/AnaArm/Shoulder
 @onready var kata_shoulder = $Visual/KataArm/Shoulder
 
+@onready var ui = $UI
+
 @export var speed := 4.0
 
 @export var running_speed := 8.0
+
+# If the player is locked, it can't move
+var locked := false
 
 @export var mouseSensitivity := 0.004
 
@@ -25,6 +30,10 @@ var camera_pitch: float = 0.0
 
 @export var flapping_arms := 0.0
 
+@export var username := "Player"
+
+@onready var username_label = $UsernameLabel
+
 ## Velocity on the Y axis.
 var vertical_velocity := 0.0
 
@@ -33,13 +42,17 @@ func _ready():
 		camera.make_current()
 		$Visual.visible = false
 		$Camera4D/Head.visible = false
+		ui.visible = true
+		locked = true
 	else:
 		camera.clear_current(true)
 		$Visual.visible = true
 		$Camera4D/Head.visible = true
+		ui.visible = false
+		locked = false
 
 func _process(delta):
-	if is_multiplayer_authority():
+	if is_multiplayer_authority() and !locked:
 		flapping_arms -= delta
 		if Input.is_action_just_pressed("emote_1"):
 			flapping_arms = 2.0
@@ -77,6 +90,10 @@ func _process(delta):
 			else:
 				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
 				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	else:
+		if username_label.text != username:
+			username_label.text = username
+			username_label.update_mesh()
 	
 	var time = float(Time.get_ticks_msec() + (get_multiplayer_authority() % 1000)) / 1000.0
 	
@@ -92,7 +109,7 @@ func _process(delta):
 
 
 func _input(event):
-	if event is InputEventMouseMotion and is_multiplayer_authority():
+	if event is InputEventMouseMotion and is_multiplayer_authority() and !locked:
 		var change: Vector2 = event.relative * mouseSensitivity
 		var rot := Projection.IDENTITY
 		if use_ground_view:
@@ -130,3 +147,10 @@ func _on_tree_entered():
 func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		get_parent().delete_player.rpc(multiplayer.get_unique_id())
+
+
+func _on_username_selector_text_submitted(new_text):
+	if is_multiplayer_authority():
+		username = new_text
+		ui.visible = false
+		locked = false

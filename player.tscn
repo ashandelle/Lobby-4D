@@ -1,8 +1,10 @@
-[gd_scene load_steps=10 format=3 uid="uid://pk3y18vt3ck5"]
+[gd_scene load_steps=12 format=3 uid="uid://pk3y18vt3ck5"]
 
 [ext_resource type="Script" path="res://player.gd" id="1_til5d"]
 [ext_resource type="ArrayWireMesh4D" path="res://Sphere.tres" id="2_b5sqb"]
 [ext_resource type="ArrayWireMesh4D" path="res://Cylinder.tres" id="3_cpcmy"]
+[ext_resource type="FontFile" uid="uid://df15ioou5vlv6" path="res://Helvetica.ttf" id="4_va2iu"]
+[ext_resource type="PackedScene" uid="uid://c3lq6rvlmja4u" path="res://label_4d.tscn" id="5_yxi3q"]
 
 [sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_sjp0u"]
 size = Vector4(0.5, 0.5, 0.5, 0.5)
@@ -32,6 +34,9 @@ properties/2/replication_mode = 1
 properties/3/path = NodePath(".:flapping_arms")
 properties/3/spawn = true
 properties/3/replication_mode = 1
+properties/4/path = NodePath(".:username")
+properties/4/spawn = true
+properties/4/replication_mode = 2
 
 [node name="Player" type="Node4D"]
 rotation_edit_mode = 2
@@ -294,5 +299,26 @@ mesh = SubResource("BoxWireMesh4D_6gm0v")
 replication_config = SubResource("SceneReplicationConfig_u5jju")
 
 [node name="UI" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Background" type="ColorRect" parent="UI"]
+offset_right = 2560.0
+offset_bottom = 1440.0
+color = Color(0.153778, 0.0886368, 0.0586853, 1)
+
+[node name="UsernameSelector" type="LineEdit" parent="UI"]
+offset_left = 94.0
+offset_top = 651.0
+offset_right = 2454.0
+offset_bottom = 855.0
+theme_override_fonts/font = ExtResource("4_va2iu")
+theme_override_font_sizes/font_size = 128
+placeholder_text = "Enter your username"
+max_length = 16
+
+[node name="UsernameLabel" parent="." instance=ExtResource("5_yxi3q")]
+position = Vector4(0, 2, 0, 0)
+text = "Player"
 
 [connection signal="tree_entered" from="." to="." method="_on_tree_entered"]
+[connection signal="text_submitted" from="UI/UsernameSelector" to="." method="_on_username_selector_text_submitted"]
