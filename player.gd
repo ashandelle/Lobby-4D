@@ -121,6 +121,9 @@ func _process(delta):
 	right_shoulder.rotation.position.x = shoulder_angle
 	ana_shoulder.rotation.position.x = shoulder_angle
 	kata_shoulder.rotation.position.x = shoulder_angle
+	
+	if in_chat:
+		ChatSystem.show_chat_box()
 
 
 func _input(event):
@@ -166,6 +169,7 @@ func _notification(what):
 func _on_username_selector_text_submitted(new_text):
 	if is_multiplayer_authority():
 		if new_text == "":
+			randomize()
 			username = "Player" + str(randi() % 100)
 		else:
 			username = new_text

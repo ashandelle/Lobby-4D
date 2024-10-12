@@ -288,6 +288,28 @@ static func extrude_side_along_normal(mesh: ArrayWireMesh4D, vertices_of_side: A
 static func create_polygon(mesh: ArrayWireMesh4D, polygon = 5, vertex_radius = 1.0, x_axis = Vector4(1.0, 0.0, 0.0, 0.0), y_axis = Vector4(0.0, 1.0, 0.0, 0.0), at_position = Vector4.ZERO, central_vertex := false):
 	create_stellated_polygon(mesh, polygon, 1, vertex_radius, x_axis, y_axis, at_position, central_vertex)
 
+## Creates a regular polygon but with the top part cut off.
+static func create_polygon_sliced(mesh: ArrayWireMesh4D, polygon = 5, skip = 1, vertex_radius = 1.0, x_axis = Vector4(1.0, 0.0, 0.0, 0.0), y_axis = Vector4(0.0, 1.0, 0.0, 0.0), at_position = Vector4.ZERO, central_vertex := false):
+	var angle = 0.0
+	var wind = TAU / float(polygon)
+	var start_point = mesh.vertices.size()
+	
+	var id = 0
+	for i in polygon:
+		var x = cos(angle) * vertex_radius
+		var y = sin(angle) * vertex_radius
+		if y < -0.35:
+			mesh.append_vertex(Vector4((x * x_axis.x) + (y * y_axis.x), (x * x_axis.y) + (y * y_axis.y), (x * x_axis.z) + (y * y_axis.z), (x * x_axis.w) + (y * y_axis.w)) + at_position)
+			if sin(angle + wind) * vertex_radius < -0.35:
+				mesh.append_edge_indices(id + start_point, (wrapi(id + skip, 0, polygon)) + start_point)
+			if central_vertex:
+				mesh.append_edge_indices(id + start_point, start_point + polygon)
+			id += 1
+		angle += wind
+	
+	if central_vertex:
+		mesh.append_vertex(at_position)
+
 ## Creates a regular star polygon.
 static func create_stellated_polygon(mesh: ArrayWireMesh4D, polygon = 5, skip = 2, vertex_radius = 1.0, x_axis = Vector4(1.0, 0.0, 0.0, 0.0), y_axis = Vector4(0.0, 1.0, 0.0, 0.0), at_position = Vector4.ZERO, central_vertex := false):
 	var angle = 0.0

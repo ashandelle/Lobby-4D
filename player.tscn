@@ -1,8 +1,9 @@
-[gd_scene load_steps=12 format=3 uid="uid://pk3y18vt3ck5"]
+[gd_scene load_steps=13 format=3 uid="uid://pk3y18vt3ck5"]
 
 [ext_resource type="Script" path="res://player.gd" id="1_til5d"]
 [ext_resource type="ArrayWireMesh4D" path="res://Sphere.tres" id="2_b5sqb"]
 [ext_resource type="ArrayWireMesh4D" path="res://Cylinder.tres" id="3_cpcmy"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://da7qvo7wp2dtp" path="res://Bowl Mouth.tres" id="4_qs6na"]
 [ext_resource type="FontFile" uid="uid://df15ioou5vlv6" path="res://Helvetica.ttf" id="4_va2iu"]
 [ext_resource type="PackedScene" uid="uid://c3lq6rvlmja4u" path="res://label_4d.tscn" id="5_yxi3q"]
 
@@ -65,20 +66,156 @@ position = Vector4(0.125, 0.125, -0.25, 0)
 basis = Projection(0.1, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, -4.37114e-09, 0.1, 0, 0, -1, -4.37114e-08)
 mesh = ExtResource("2_b5sqb")
 
-[node name="MouthCenter" type="MeshInstance4D" parent="Camera4D/Head"]
+[node name="Classical Mouth" type="Node4D" parent="Camera4D/Head"]
+visible = false
+
+[node name="Mouth1" type="Node4D" parent="Camera4D/Head/Classical Mouth"]
 position = Vector4(0, -0.133, -0.25, 0)
+
+[node name="MouthCenter" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth1"]
 basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, 0, 0.05, 0, 0, 0.1, 0, -4.37114e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
 mesh = ExtResource("3_cpcmy")
 
-[node name="MouthLeft" type="MeshInstance4D" parent="Camera4D/Head"]
-position = Vector4(-0.125, -0.1, -0.25, 0)
+[node name="MouthLeft" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth1"]
+position = Vector4(-0.125, 0.033, 0, 0)
 basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, 0.025, 0.0433013, -1.09278e-09, 0, 0.0866025, -0.05, -3.78552e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
 mesh = ExtResource("3_cpcmy")
 
-[node name="MouthRight" type="MeshInstance4D" parent="Camera4D/Head"]
-position = Vector4(0.125, -0.1, -0.25, 0)
+[node name="MouthRight" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth1"]
+position = Vector4(0.125, 0.033, 0, 0)
 basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, -0.025, 0.0433013, 1.09278e-09, 0, 0.0866025, 0.05, -3.78552e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
 mesh = ExtResource("3_cpcmy")
+
+[node name="Mouth2" type="Node4D" parent="Camera4D/Head/Classical Mouth"]
+position = Vector4(0, -0.133, -0.25, 0)
+basis = Projection(0.707107, 0, 0, 0.707107, 0, 1, 0, 0, 0, 0, 1, 0, -0.707107, 0, 0, 0.707107)
+
+[node name="MouthCenter" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth2"]
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, 0, 0.05, 0, 0, 0.1, 0, -4.37114e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="MouthLeft" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth2"]
+position = Vector4(-0.125, 0.033, 0, 0)
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, 0.025, 0.0433013, -1.09278e-09, 0, 0.0866025, -0.05, -3.78552e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="MouthRight" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth2"]
+position = Vector4(0.125, 0.033, 0, 0)
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, -0.025, 0.0433013, 1.09278e-09, 0, 0.0866025, 0.05, -3.78552e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="Mouth3" type="Node4D" parent="Camera4D/Head/Classical Mouth"]
+position = Vector4(0, -0.133, -0.25, 0)
+basis = Projection(-4.37114e-08, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -4.37114e-08)
+
+[node name="MouthCenter" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth3"]
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, 0, 0.05, 0, 0, 0.1, 0, -4.37114e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="MouthLeft" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth3"]
+position = Vector4(-0.125, 0.033, 0, 0)
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, 0.025, 0.0433013, -1.09278e-09, 0, 0.0866025, -0.05, -3.78552e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="MouthRight" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth3"]
+position = Vector4(0.125, 0.033, 0, 0)
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, -0.025, 0.0433013, 1.09278e-09, 0, 0.0866025, 0.05, -3.78552e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="Mouth4" type="Node4D" parent="Camera4D/Head/Classical Mouth"]
+position = Vector4(0, -0.133, -0.25, 0)
+basis = Projection(-0.707107, 0, 0, 0.707107, 0, 1, 0, 0, 0, 0, 1, 0, -0.707107, 0, 0, -0.707107)
+
+[node name="MouthCenter" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth4"]
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, 0, 0.05, 0, 0, 0.1, 0, -4.37114e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="MouthLeft" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth4"]
+position = Vector4(-0.125, 0.033, 0, 0)
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, 0.025, 0.0433013, -1.09278e-09, 0, 0.0866025, -0.05, -3.78552e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="MouthRight" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth4"]
+position = Vector4(0.125, 0.033, 0, 0)
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, -0.025, 0.0433013, 1.09278e-09, 0, 0.0866025, 0.05, -3.78552e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="Mouth5" type="Node4D" parent="Camera4D/Head/Classical Mouth"]
+position = Vector4(0, -0.133, -0.25, 0)
+basis = Projection(0.92388, 0, 0, 0.382683, 0, 1, 0, 0, 0, 0, 1, 0, -0.382683, 0, 0, 0.92388)
+
+[node name="MouthCenter" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth5"]
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, 0, 0.05, 0, 0, 0.1, 0, -4.37114e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="MouthLeft" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth5"]
+position = Vector4(-0.125, 0.033, 0, 0)
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, 0.025, 0.0433013, -1.09278e-09, 0, 0.0866025, -0.05, -3.78552e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="MouthRight" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth5"]
+position = Vector4(0.125, 0.033, 0, 0)
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, -0.025, 0.0433013, 1.09278e-09, 0, 0.0866025, 0.05, -3.78552e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="Mouth6" type="Node4D" parent="Camera4D/Head/Classical Mouth"]
+position = Vector4(0, -0.133, -0.25, 0)
+basis = Projection(0.382683, 0, 0, 0.923879, 0, 1, 0, 0, 0, 0, 1, 0, -0.923879, 0, 0, 0.382683)
+
+[node name="MouthCenter" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth6"]
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, 0, 0.05, 0, 0, 0.1, 0, -4.37114e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="MouthLeft" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth6"]
+position = Vector4(-0.125, 0.033, 0, 0)
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, 0.025, 0.0433013, -1.09278e-09, 0, 0.0866025, -0.05, -3.78552e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="MouthRight" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth6"]
+position = Vector4(0.125, 0.033, 0, 0)
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, -0.025, 0.0433013, 1.09278e-09, 0, 0.0866025, 0.05, -3.78552e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="Mouth7" type="Node4D" parent="Camera4D/Head/Classical Mouth"]
+position = Vector4(0, -0.133, -0.25, 0)
+basis = Projection(-0.382683, 0, 0, 0.92388, 0, 1, 0, 0, 0, 0, 1, 0, -0.92388, 0, 0, -0.382683)
+
+[node name="MouthCenter" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth7"]
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, 0, 0.05, 0, 0, 0.1, 0, -4.37114e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="MouthLeft" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth7"]
+position = Vector4(-0.125, 0.033, 0, 0)
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, 0.025, 0.0433013, -1.09278e-09, 0, 0.0866025, -0.05, -3.78552e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="MouthRight" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth7"]
+position = Vector4(0.125, 0.033, 0, 0)
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, -0.025, 0.0433013, 1.09278e-09, 0, 0.0866025, 0.05, -3.78552e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="Mouth8" type="Node4D" parent="Camera4D/Head/Classical Mouth"]
+position = Vector4(0, -0.133, -0.25, 0)
+basis = Projection(-0.923879, 0, 0, 0.382683, 0, 1, 0, 0, 0, 0, 1, 0, -0.382683, 0, 0, -0.923879)
+
+[node name="MouthCenter" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth8"]
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, 0, 0.05, 0, 0, 0.1, 0, -4.37114e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="MouthLeft" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth8"]
+position = Vector4(-0.125, 0.033, 0, 0)
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, 0.025, 0.0433013, -1.09278e-09, 0, 0.0866025, -0.05, -3.78552e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="MouthRight" type="MeshInstance4D" parent="Camera4D/Head/Classical Mouth/Mouth8"]
+position = Vector4(0.125, 0.033, 0, 0)
+basis = Projection(9.55343e-17, 0, 2.18557e-09, 0.05, -0.025, 0.0433013, 1.09278e-09, 0, 0.0866025, 0.05, -3.78552e-09, 0, 4.37114e-08, 0, 1, -4.37114e-08)
+mesh = ExtResource("3_cpcmy")
+
+[node name="MeshInstance4D" type="MeshInstance4D" parent="Camera4D/Head"]
+position = Vector4(0, 0.085, -0.25, 0)
+basis = Projection(0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, -2.18557e-08, 0.5, 0, 0, -0.5, -2.18557e-08)
+mesh = ExtResource("4_qs6na")
 
 [node name="Visual" type="MeshInstance4D" parent="."]
 position = Vector4(0, 0.625, 0, 0)
