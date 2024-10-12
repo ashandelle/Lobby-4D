@@ -54,6 +54,7 @@ func _ready():
 		ChatSystem.visible = false
 		camera.position.y = 1.65
 		ChatSystem.chat_line.text_submitted.connect(_chat_message_entered)
+		send_message.rpc("[color=yellow]Player connecting...[/color]")
 	else:
 		camera.clear_current(true)
 		$Visual.visible = true
@@ -158,6 +159,7 @@ func _on_tree_entered():
 
 func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		send_message.rpc("[color=yellow]" + username + " disconnected.", true)
 		get_parent().delete_player.rpc(multiplayer.get_unique_id())
 
 
@@ -170,16 +172,18 @@ func _on_username_selector_text_submitted(new_text):
 		username_menu.visible = false
 		locked = false
 		ChatSystem.visible = true
+		send_message.rpc("[color=yellow]" + username + " has joined the game.[/color]")
 
 @rpc("any_peer", "call_local", "reliable")
-func send_message(sender: String, message: String):
-	ChatSystem.chat_box.text += "\n" + sender + ": " + message
+func send_message(message: String, exclude_self = false):
+	if !exclude_self or !is_multiplayer_authority():
+		ChatSystem.chat_box.text += "\n" + message
 
 func _chat_message_entered(new_text):
 	if new_text == "":
 		hide_chat()
 	else:
-		send_message.rpc(username, new_text)
+		send_message.rpc(username + ": " + new_text)
 		ChatSystem.chat_line.text = ""
 
 func _unhandled_input(event):

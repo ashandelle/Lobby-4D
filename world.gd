@@ -13,7 +13,7 @@ var peer = ENetMultiplayerPeer.new()
 @onready var port_box = $UI/Control/PortBox
 
 func _ready():
-	ip_line.text = defaultIP
+	ip_line.text = "localhost"
 	
 	seed(0)
 	for i in 20:
@@ -41,7 +41,8 @@ func add_player(id):
 @rpc("any_peer", "call_remote", "reliable")
 func delete_player(id):
 	if is_instance_valid(get_node(str(id))):
-		get_node(str(id)).queue_free()
+		var player = get_node(str(id))
+		player.queue_free()
 
 func hide_ui():
 	ui.visible = false
