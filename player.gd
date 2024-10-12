@@ -56,9 +56,10 @@ func _ready():
 		ChatSystem.visible = false
 		camera.position.y = 1.575
 		ChatSystem.chat_line.text_submitted.connect(_chat_message_entered)
-		send_message.rpc("[color=yellow]Player connecting...[/color]")
+		#send_message.rpc("[color=yellow]Player connecting...[/color]")
 	else:
 		camera.clear_current(true)
+		visible = false
 		$Visual.visible = true
 		$Camera4D/Head.visible = true
 		username_menu.visible = false
@@ -119,6 +120,7 @@ func _process(delta):
 		if username_label.text != username:
 			username_label.text = username
 			username_label.update_mesh()
+			visible = true
 	
 	var time = float(Time.get_ticks_msec() + (get_multiplayer_authority() % 1000)) / 1000.0
 	
