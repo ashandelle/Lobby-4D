@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://clanektq2lf1t"]
+[gd_scene load_steps=28 format=3 uid="uid://clanektq2lf1t"]
 
 [ext_resource type="Script" path="res://world.gd" id="1_by7dh"]
 [ext_resource type="PackedScene" uid="uid://pk3y18vt3ck5" path="res://player.tscn" id="1_na2rm"]
@@ -17,6 +17,8 @@
 [ext_resource type="ArrayWireMesh4D" uid="uid://bsb2x5h8tu8y4" path="res://Cubinder.tres" id="15_atoe6"]
 [ext_resource type="ArrayWireMesh4D" path="res://Ramp.tres" id="16_llqga"]
 [ext_resource type="PackedScene" uid="uid://butl2ec2t2548" path="res://bush_1.tscn" id="17_8ctd8"]
+[ext_resource type="WireMaterial4D" uid="uid://bpn5lj8lqhiqc" path="res://Water.tres" id="18_fo34g"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://cm028tbimt7fu" path="res://River3.tres" id="18_vtb5n"]
 
 [sub_resource type="Theme" id="Theme_rajfs"]
 default_font = ExtResource("5_dy8ge")
@@ -27,6 +29,36 @@ line_thickness = 2.0
 albedo_color = Color(0.455521, 0.204321, 0.886954, 1)
 
 [sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_xorx3"]
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_w4nvl"]
+line_thickness = 2.0
+
+[sub_resource type="Animation" id="Animation_e8efa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RollingCubinder/Cubinder:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector4(500, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RollingCubinder/Cubinder:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [AABB(0, 90, 0, 0, 0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_4oo6a"]
 resource_name = "move"
@@ -56,33 +88,6 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(2, 0.5, 2, 1),
 "update": 0,
 "values": [AABB(0, 90, 0, 0, 0, 0), AABB(0, 90, 180, 0, 0, 0), AABB(0, 90, 169.938, 0, 0, 0), AABB(0, 90, 180, 0, 0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_e8efa"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("RollingCubinder/Cubinder:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector4(500, 0, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("RollingCubinder/Cubinder:rotation_degrees")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [AABB(0, 90, 0, 0, 0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aeh0b"]
@@ -209,6 +214,9 @@ script = ExtResource("14_pq47u")
 text = "If you place a circle at every point>of another circle, perpendicular to that circle,>you get this shape."
 character_height = 0.05
 
+[node name="Mesh" type="MeshInstance4D" parent="DuocylinderLabel"]
+material_override = SubResource("WireMaterial4D_w4nvl")
+
 [node name="Duocylinder" type="MeshInstance4D" parent="."]
 position = Vector4(0.155, 1.5, 4.035, 2.19)
 basis = Projection(0.682597, 0.631685, 0.328558, 0.164577, -0.607902, 0.515463, 0.46498, -0.385417, 0.246936, -0.57422, 0.72975, -0.277056, -0.321775, -0.074463, 0.378561, 0.864643)
@@ -229,6 +237,9 @@ position = Vector4(0.127, 1, 0, 0)
 basis = Projection(0.955098, -0.296292, 0, 0, 0.296292, 0.955098, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 script = ExtResource("14_pq47u")
 text = "This is the cartesian product of two>stars. I call it the duostar."
+
+[node name="Mesh" type="MeshInstance4D" parent="Duostar/Label4D"]
+material_override = SubResource("WireMaterial4D_w4nvl")
 
 [node name="RollingCubinder" type="Node4D" parent="."]
 position = Vector4(20, 0.5, 0, -20)
@@ -265,6 +276,20 @@ position = Vector4(24.695, 0, 14.435, -3.74)
 
 [node name="Bush2" parent="." instance=ExtResource("17_8ctd8")]
 position = Vector4(39.47, 0, 9.14, -7.845)
+
+[node name="River" type="MeshInstance4D" parent="."]
+position = Vector4(-33.225, 0, -1.015, 5.74)
+material_override = ExtResource("18_fo34g")
+mesh = ExtResource("18_vtb5n")
+
+[node name="RiverLabel" type="Node4D" parent="."]
+position = Vector4(-33, 1.5, -1, 4.55)
+script = ExtResource("14_pq47u")
+text = "In 3D, the ground is 2D, and 1D manifolds divide it. In 4D,>the ground is 3D, and so 1D manifolds do not divide it.>You can walk around this river. Also, rivers look very cool>twisting in 3 dimensions. Activate ground view by pressing G."
+character_height = 0.2
+
+[node name="Mesh" type="MeshInstance4D" parent="RiverLabel"]
+material_override = SubResource("WireMaterial4D_w4nvl")
 
 [connection signal="pressed" from="UI/Control/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="UI/Control/Host" to="." method="_on_host_pressed"]

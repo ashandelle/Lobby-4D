@@ -1,6 +1,6 @@
 class_name Label4D extends Node4D
 
-@export var text := "abcdefghijklmnopqrstuvwxyz, 0123456789.!?()* t's :3 600-cell"
+@export_multiline var text := "abcdefghijklmnopqrstuvwxyz, 0123456789.!?()* t's :3 600-cell"
 
 @onready var visual = $Mesh
 

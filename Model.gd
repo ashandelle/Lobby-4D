@@ -374,6 +374,12 @@ static func rotate_last(mesh: ArrayWireMesh4D, last_points: int, plane: String, 
 	for i in range(mesh.vertices.size() - last_points, mesh.vertices.size()):
 		mesh.vertices[i] = Math.rotate_4D(mesh.vertices[i] - average_position, plane, angle) + average_position
 
+## Rotates the last last_points points of the mesh with a basis, to rotate them locally.
+static func rotate_last_local(mesh: ArrayWireMesh4D, last_points: int, basis: Projection):
+	var average_position = get_average_position_of_last_points(mesh, last_points)
+	for i in range(mesh.vertices.size() - last_points, mesh.vertices.size()):
+		mesh.vertices[i] = ((mesh.vertices[i] - average_position) * basis) + average_position
+
 ## Rotates the model on a string specified plane, like "XY". If you reverse it like "YX", the rotation will be flipped.
 static func rotate_model(mesh: ArrayWireMesh4D, plane: String, angle: float):
 	for i in mesh.vertices.size():

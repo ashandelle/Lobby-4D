@@ -49,6 +49,7 @@ func _ready():
 		$Camera4D/Head.visible = false
 		username_label.visible = false
 		username_menu.visible = true
+		username_selector.grab_focus()
 		locked = true
 		ChatSystem.visible = false
 		camera.position.y = 1.65

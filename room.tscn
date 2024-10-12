@@ -1,7 +1,6 @@
-[gd_scene load_steps=20 format=3 uid="uid://cd7r3udtos8ln"]
+[gd_scene load_steps=19 format=3 uid="uid://cd7r3udtos8ln"]
 
 [ext_resource type="Script" path="res://room.gd" id="1_g0jsc"]
-[ext_resource type="Script" path="res://hinge.gd" id="2_7kvnx"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://ccl74dv6fxd8l" path="res://torus.tres" id="3_2mpeo"]
 [ext_resource type="ArrayWireMesh4D" path="res://24-cell.tres" id="4_ac7ja"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://ckqqih0si41be" path="res://rainbow_duocylinder_low_poly.tres" id="5_ixcte"]
@@ -92,7 +91,6 @@ mesh = SubResource("BoxWireMesh4D_arjas")
 
 [node name="Hinge" type="Node4D" parent="."]
 position = Vector4(0.9, 0, 2.5, 0.9)
-script = ExtResource("2_7kvnx")
 
 [node name="Door" type="MeshInstance4D" parent="Hinge"]
 position = Vector4(0.5, 1.125, 0, 0)
