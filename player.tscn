@@ -1,8 +1,7 @@
-[gd_scene load_steps=18 format=3 uid="uid://pk3y18vt3ck5"]
+[gd_scene load_steps=17 format=3 uid="uid://pk3y18vt3ck5"]
 
 [ext_resource type="Script" path="res://player.gd" id="1_til5d"]
 [ext_resource type="ArrayWireMesh4D" path="res://Sphere.tres" id="2_b5sqb"]
-[ext_resource type="ArrayWireMesh4D" path="res://Spherinder.tres" id="4_2qeip"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://da7qvo7wp2dtp" path="res://Bowl Mouth.tres" id="4_qs6na"]
 [ext_resource type="FontFile" uid="uid://df15ioou5vlv6" path="res://Helvetica.ttf" id="4_va2iu"]
 [ext_resource type="PackedScene" uid="uid://c3lq6rvlmja4u" path="res://label_4d.tscn" id="5_yxi3q"]
@@ -237,12 +236,6 @@ mesh = ExtResource("2_b5sqb")
 position = Vector4(0, 0.085, -0.25, 0)
 basis = Projection(0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, -2.18557e-08, 0.5, 0, 0, -0.5, -2.18557e-08)
 mesh = ExtResource("4_qs6na")
-
-[node name="Nose" type="MeshInstance4D" parent="Camera4D/Head"]
-position = Vector4(0, 0, -0.26, 0)
-basis = Projection(0.05, 0, 0, 0, 0, -2.18557e-09, -2.18557e-09, 0.05, 0, -0.05, 9.55343e-17, -2.18557e-09, 0, 0, -0.02, -8.74228e-10)
-visible = false
-mesh = ExtResource("4_2qeip")
 
 [node name="Visual" type="MeshInstance4D" parent="."]
 position = Vector4(0, 0.906, 0, 0)
