@@ -13,7 +13,7 @@ var peer = ENetMultiplayerPeer.new()
 @onready var port_box = $UI/Control/PortBox
 
 func _ready():
-	ip_line.text = "localhost"
+	ip_line.text = defaultIP
 	
 	seed(0)
 	for i in 20:
