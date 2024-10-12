@@ -39,6 +39,8 @@ var camera_pitch: float = 0.0
 
 @onready var head = $Camera4D/Head
 
+@onready var anim = $Visual/AnimationPlayer
+
 ## Velocity on the Y axis.
 var vertical_velocity := 0.0
 
@@ -52,7 +54,7 @@ func _ready():
 		username_selector.grab_focus()
 		locked = true
 		ChatSystem.visible = false
-		camera.position.y = 1.65
+		camera.position.y = 1.575
 		ChatSystem.chat_line.text_submitted.connect(_chat_message_entered)
 		send_message.rpc("[color=yellow]Player connecting...[/color]")
 	else:
@@ -81,18 +83,26 @@ func _process(delta):
 			if Input.is_action_just_pressed("emote_1"):
 				flapping_arms = 2.0
 			
+			var movement = Vector4.ZERO
 			if Input.is_action_pressed("forward"):
-				position -= basis.z * (running_speed if Input.is_action_pressed("run") else speed) * delta
+				movement -= basis.z
+				play_anim.rpc("walk forward")
 			if Input.is_action_pressed("backward"):
-				position += basis.z * (running_speed if Input.is_action_pressed("run") else speed) * delta
+				movement += basis.z
+				play_anim.rpc("walk forward", true)
 			if Input.is_action_pressed("right"):
-				position += basis.x * (running_speed if Input.is_action_pressed("run") else speed) * delta
+				movement += basis.x
 			if Input.is_action_pressed("left"):
-				position -= basis.x * (running_speed if Input.is_action_pressed("run") else speed) * delta
+				movement -= basis.x
 			if Input.is_action_pressed("ana"):
-				position += basis.w * (running_speed if Input.is_action_pressed("run") else speed) * delta
+				movement += basis.w
 			if Input.is_action_pressed("kata"):
-				position -= basis.w * (running_speed if Input.is_action_pressed("run") else speed) * delta
+				movement -= basis.w
+			
+			if movement == Vector4.ZERO:
+				play_anim.rpc("RESET")
+			else:
+				position += movement.normalized() * delta * (running_speed if Input.is_action_pressed("run") else speed)
 			
 			if Input.is_action_just_pressed("ground view"):
 				use_ground_view = not use_ground_view
@@ -208,3 +218,10 @@ func hide_chat():
 	ChatSystem.chat_line.release_focus()
 	if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+@rpc("any_peer", "call_remote", "unreliable_ordered", 19)
+func play_anim(animation_title: String, reversed := false):
+	if reversed:
+		anim.play_backwards(animation_title, 0.5)
+	else:
+		anim.play(animation_title, 0.5)
