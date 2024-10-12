@@ -178,6 +178,7 @@ func _on_username_selector_text_submitted(new_text):
 func send_message(message: String, exclude_self = false):
 	if !exclude_self or !is_multiplayer_authority():
 		ChatSystem.chat_box.text += "\n" + message
+		ChatSystem.show_chat_box()
 
 func _chat_message_entered(new_text):
 	if new_text == "":
@@ -187,6 +188,9 @@ func _chat_message_entered(new_text):
 		ChatSystem.chat_line.text = ""
 
 func _unhandled_input(event):
+	if event is InputEventKey and is_multiplayer_authority():
+		if event.keycode == KEY_ESCAPE:
+			hide_chat()
 	if Input.is_action_just_pressed("chat") and is_multiplayer_authority():
 		if !in_chat:
 			in_chat = true
