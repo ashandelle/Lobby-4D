@@ -84,26 +84,39 @@ func _process(delta):
 			if Input.is_action_just_pressed("emote_1"):
 				flapping_arms = 2.0
 			
-			var movement = Vector4.ZERO
-			if Input.is_action_pressed("forward"):
-				movement -= basis.z
-				play_anim.rpc("walk forward")
-			if Input.is_action_pressed("backward"):
-				movement += basis.z
-				play_anim.rpc("walk forward", true)
+			var reversed := false
+			var title := ""
+			var movement := Vector4.ZERO
 			if Input.is_action_pressed("right"):
 				movement += basis.x
+				title = "walk right"
+				reversed = false
 			if Input.is_action_pressed("left"):
 				movement -= basis.x
+				title = "walk right"
+				reversed = true
 			if Input.is_action_pressed("ana"):
 				movement += basis.w
+				title = "walk ana"
+				reversed = false
 			if Input.is_action_pressed("kata"):
 				movement -= basis.w
+				title = "walk ana"
+				reversed = true
+			if Input.is_action_pressed("forward"):
+				movement -= basis.z
+				title = "walk forward"
+				reversed = false
+			if Input.is_action_pressed("backward"):
+				movement += basis.z
+				title = "walk forward"
+				reversed = true
 			
 			if movement == Vector4.ZERO:
 				play_anim.rpc("RESET")
 			else:
 				position += movement.normalized() * delta * (running_speed if Input.is_action_pressed("run") else speed)
+				play_anim.rpc(title, reversed, 2.0 if Input.is_action_pressed("run") else 1.0)
 			
 			if Input.is_action_just_pressed("ground view"):
 				use_ground_view = not use_ground_view
@@ -222,8 +235,8 @@ func hide_chat():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 @rpc("any_peer", "call_remote", "unreliable_ordered", 19)
-func play_anim(animation_title: String, reversed := false):
+func play_anim(animation_title: String, reversed := false, speed := 1.0):
 	if reversed:
-		anim.play_backwards(animation_title, 0.5)
+		anim.play(animation_title, 0.5, -speed, true)
 	else:
-		anim.play(animation_title, 0.5)
+		anim.play(animation_title, 0.5, speed)
