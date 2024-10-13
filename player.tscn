@@ -270,10 +270,12 @@ script = ExtResource("1_til5d")
 [node name="Camera4D" type="Camera4D" parent="."]
 position = Vector4(0, 1.6, 0, 0)
 rotation_edit_mode = 2
+far = 20.0
 w_fade_mode = 3
 w_fade_color_negative = Color(0, 0.498039, 1, 1)
 w_fade_color_positive = Color(1, 0.498039, 0, 1)
 w_fade_distance = 0.5
+depth_fade_start = 19.0
 
 [node name="Head" type="MeshInstance4D" parent="Camera4D"]
 position = Vector4(0, -0.1, 0, 0)
