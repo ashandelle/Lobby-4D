@@ -10,6 +10,9 @@ class_name Label4D extends Node4D
 
 @export var line_spacing := 1.5
 
+## Max width the text can be in characters. Well actually, it does go above this and it will. The first space it finds that goes over this limit will make a return character.
+@export var max_width := 35.0
+
 func update_mesh():
 	if !is_instance_valid(visual):
 		var instance = MeshInstance4D.new()
@@ -28,6 +31,10 @@ func update_mesh():
 		else:
 			if character != " ":
 				mesh.merge_with(load("res://TextCharacters/" + sanitize_character(character) + ".tres"), offset)
+			else:
+				if offset.x > max_width:
+					offset.y -= line_spacing
+					offset.x = -character_spacing
 		
 		offset.x += character_spacing
 	

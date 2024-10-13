@@ -379,7 +379,7 @@ static func revolve_model(mesh: ArrayWireMesh4D, plane = "XZ", resolution = 12, 
 			for point in old_vertices.size():
 				mesh.append_edge_indices(point + (old_vertices.size() * i), point + (old_vertices.size() * (i - 1)))
 			for point in old_vertices.size():
-				mesh.append_vertex(Math.rotate_4D(old_vertices[point], plane, (PI / ((resolution / 2) - 1)) * i))
+				mesh.append_vertex(Math.rotate_4D(old_vertices[point], plane, (PI / ((resolution / 2) - 1)) * i), false)
 			for j in range(0, old_mesh_edges.size(), 2):
 				mesh.append_edge_indices(old_mesh_edges[j] + (old_vertices.size() * i), old_mesh_edges[j + 1] + (old_vertices.size() * i))
 		#else:
@@ -756,14 +756,14 @@ static func extrude(mesh: ArrayWireMesh4D, height = 3.0, axis = 3):
 	for i in shape_size:
 		second_shape[i] += Vector4(float(axis == 0), float(axis == 1), float(axis == 2), float(axis == 3)) * height
 	
-	mesh.append_vertices(second_shape)
+	mesh.append_vertices(second_shape, false)
 	
 	#var second_shape_edges = mesh.edge_indices.duplicate()
 	#for i in range(0, second_shape_edges.size(), 2):
 	#	second_shape_edges[i] += shape_size
 	#	second_shape_edges[i + 1] += shape_size
 	#mesh.append_edge_indices_array(second_shape_edges)
-	var edge_indices = mesh.edge_indices
+	var edge_indices = mesh.edge_indices.duplicate()
 	for i in range(0, edge_indices.size(), 2):
 		mesh.append_edge_indices(edge_indices[i] + shape_size, edge_indices[i + 1] + shape_size)
 	
