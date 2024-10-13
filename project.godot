@@ -21,6 +21,9 @@ ChatSystem="*res://chat_system.tscn"
 
 [debug]
 
+gdscript/warnings/shadowed_variable=2
+gdscript/warnings/shadowed_variable_base_class=2
+gdscript/warnings/shadowed_global_identifier=2
 gdscript/warnings/integer_division=0
 
 [display]

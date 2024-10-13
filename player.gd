@@ -313,8 +313,8 @@ func hide_chat():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 @rpc("any_peer", "call_remote", "unreliable_ordered", 19)
-func play_anim(animation_title: String, reversed := false, speed := 1.0):
+func play_anim(animation_title: String, reversed := false, anim_speed := 1.0):
 	if reversed:
-		anim.play(animation_title, 0.5, -speed, true)
+		anim.play(animation_title, 0.5, -anim_speed, true)
 	else:
-		anim.play(animation_title, 0.5, speed)
+		anim.play(animation_title, 0.5, anim_speed)
