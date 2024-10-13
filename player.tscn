@@ -1,10 +1,11 @@
-[gd_scene load_steps=16 format=3 uid="uid://pk3y18vt3ck5"]
+[gd_scene load_steps=17 format=3 uid="uid://pk3y18vt3ck5"]
 
 [ext_resource type="Script" path="res://player.gd" id="1_til5d"]
 [ext_resource type="ArrayWireMesh4D" path="res://Sphere.tres" id="2_b5sqb"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://da7qvo7wp2dtp" path="res://Bowl Mouth.tres" id="4_qs6na"]
 [ext_resource type="FontFile" uid="uid://df15ioou5vlv6" path="res://Helvetica.ttf" id="4_va2iu"]
 [ext_resource type="PackedScene" uid="uid://c3lq6rvlmja4u" path="res://label_4d.tscn" id="5_yxi3q"]
+[ext_resource type="Script" path="res://aabt.gd" id="6_in4ig"]
 
 [sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_sjp0u"]
 size = Vector4(0.5, 0.5, 0.5, 0.5)
@@ -412,6 +413,11 @@ max_length = 16
 [node name="UsernameLabel" parent="." instance=ExtResource("5_yxi3q")]
 position = Vector4(0, 2, 0, 0)
 text = "Player"
+
+[node name="Hitbox" type="Node4D" parent="."]
+position = Vector4(-0.15, -0.125, -0.15, -0.15)
+script = ExtResource("6_in4ig")
+size = Vector4(0.3, 1.75, 0.3, 0.3)
 
 [connection signal="tree_entered" from="." to="." method="_on_tree_entered"]
 [connection signal="text_submitted" from="UI/UsernameMenu/UsernameSelector" to="." method="_on_username_selector_text_submitted"]
