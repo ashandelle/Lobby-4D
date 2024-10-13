@@ -263,20 +263,19 @@ properties/5/path = NodePath(".:focusing")
 properties/5/spawn = true
 properties/5/replication_mode = 2
 
-[node name="Player" type="Node4D"]
+[node name="Player" type="Node4D" groups=["players"]]
 rotation_edit_mode = 2
 script = ExtResource("1_til5d")
 
 [node name="Camera4D" type="Camera4D" parent="."]
 position = Vector4(0, 1.6, 0, 0)
 rotation_edit_mode = 2
-far = 20.0
+far = 40.0
 w_fade_mode = 3
 w_fade_color_negative = Color(0, 0.498039, 1, 1)
 w_fade_color_positive = Color(1, 0.498039, 0, 1)
 w_fade_distance = 0.5
-depth_fade = true
-depth_fade_start = 19.0
+depth_fade_start = 35.0
 
 [node name="Head" type="MeshInstance4D" parent="Camera4D"]
 position = Vector4(0, -0.1, 0, 0)

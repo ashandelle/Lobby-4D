@@ -43,6 +43,8 @@ func delete_player(id):
 	if is_instance_valid(get_node(str(id))):
 		var player = get_node(str(id))
 		player.queue_free()
+		if player.is_multiplayer_authority():
+			get_tree().quit()
 
 func hide_ui():
 	ui.visible = false

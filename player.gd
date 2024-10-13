@@ -259,8 +259,29 @@ func _chat_message_entered(new_text: String):
 					else:
 						send_message("[color=green]Objects further away than " + str(camera.far) + " meters would be hidden, but depth fading is disabled. Use the command \"/toggle_depth_fade\".[/color]")
 				"username":
-					username = line.substr(first_space + 1)
-					send_message("[color=green]Username set to \"" + username + "\".[/color]")
+					if line.substr(first_space + 1).length() > 16:
+						send_message("[color=red]Username given is too long. The limit is 16 characters.[/color]")
+					else:
+						username = line.substr(first_space + 1)
+						send_message("[color=green]Username set to \"" + username + "\".[/color]")
+				"kick":
+					if multiplayer.get_unique_id() == 1:
+						var target = line.substr(first_space + 1).to_lower()
+						
+						var player_found := false
+						for player in get_tree().get_nodes_in_group("players"):
+							if player.username.to_lower() == target:
+								get_parent().delete_player.rpc(int(String(player.name)))
+								player_found = true
+								break
+						
+						if player_found:
+							send_message("[color=green]" + target + " was successfully kicked.[/color]")
+							send_message.rpc("[color=red]" + target + " was kicked.[/color]", true)
+						else:
+							send_message("[color=red]Could not find " + target + ". Typo perhaps?[/color]")
+					else:
+						send_message("[color=red]Only the host can kick players![/color]")
 				_:
 					send_message("[color=red]Error: unrecognized command \"" + command + "\". Consider using /help for the command list.[/color]")
 		else:
@@ -278,6 +299,12 @@ func _unhandled_input(event):
 			ChatSystem.chat_line.grab_focus()
 		else:
 			hide_chat()
+	if Input.is_action_just_pressed("command") and is_multiplayer_authority():
+		if !in_chat:
+			in_chat = true
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			ChatSystem.chat_line.grab_focus()
+			ChatSystem.chat_line.insert_text_at_caret("/")
 
 func hide_chat():
 	in_chat = false
