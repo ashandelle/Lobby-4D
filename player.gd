@@ -229,11 +229,42 @@ func send_message(message: String, exclude_self = false):
 		ChatSystem.chat_box.text += "\n" + message
 		ChatSystem.show_chat_box()
 
-func _chat_message_entered(new_text):
+func _chat_message_entered(new_text: String):
 	if new_text == "":
 		hide_chat()
 	else:
-		send_message.rpc(username + ": " + new_text)
+		if new_text.begins_with("/"):
+			send_message(username + ": " + new_text) # This won't send over the network, command should be invisible to other players.
+			
+			var line := new_text.substr(1) # Everything but the first character
+			var first_space := line.find(" ")
+			var command := line.substr(0, first_space)
+			
+			match command:
+				"help":
+					send_message("[color=green]Commands and their output are only visible to you. Here are all of the commands:\ntoggle_depth_fade - toggles whether far away objects fade out or not\ndepth_start - sets the distance at which depth fading begins\nusername - sets your username\nfar - sets how far you can see if depth fading is enabled")
+				"toggle_depth_fade":
+					camera.depth_fade = !camera.depth_fade
+					send_message("[color=green]Depth fade set to " + str(camera.depth_fade) + "![/color]")
+				"depth_start":
+					camera.depth_fade_start = float(line.substr(first_space + 1))
+					if camera.depth_fade:
+						send_message("[color=green]Depth fading will start at " + str(camera.depth_fade_start) + " meters.[/color]")
+					else:
+						send_message("[color=green]Depth fading would start at " + str(camera.depth_fade_start) + " meters, but depth fading is turned off. Use the command \"toggle_depth_fade\".[/color]")
+				"far":
+					camera.far = float(line.substr(first_space + 1))
+					if camera.depth_fade:
+						send_message("[color=green]Objects further away than " + str(camera.far) + " meters will be hidden.[/color]")
+					else:
+						send_message("[color=green]Objects further away than " + str(camera.far) + " meters would be hidden, but depth fading is disabled. Use the command \"/toggle_depth_fade\".[/color]")
+				"username":
+					username = line.substr(first_space + 1)
+					send_message("[color=green]Username set to \"" + username + "\".[/color]")
+				_:
+					send_message("[color=red]Error: unrecognized command \"" + command + "\". Consider using /help for the command list.[/color]")
+		else:
+			send_message.rpc(username + ": " + new_text)
 		ChatSystem.chat_line.text = ""
 
 func _unhandled_input(event):

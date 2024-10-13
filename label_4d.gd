@@ -21,13 +21,13 @@ func update_mesh():
 	var mesh := ArrayWireMesh4D.new()
 	var offset = Vector4.ZERO
 	
-	for char in text:
-		if char == ">":
+	for character in text:
+		if character == ">":
 			offset.y -= line_spacing
 			offset.x = -character_spacing
 		else:
-			if char != " ":
-				mesh.merge_with(load("res://TextCharacters/" + sanitize_character(char) + ".tres"), offset)
+			if character != " ":
+				mesh.merge_with(load("res://TextCharacters/" + sanitize_character(character) + ".tres"), offset)
 		
 		offset.x += character_spacing
 	
