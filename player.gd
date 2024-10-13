@@ -7,7 +7,7 @@ extends Node4D
 @onready var ana_shoulder = $Visual/AnaArm/Shoulder
 @onready var kata_shoulder = $Visual/KataArm/Shoulder
 
-@export var speed := 4.0
+@export var speed := 4.0 # changing this won't change the speed, as it's set every frame somewhere around line 80.
 
 @export var running_speed := 8.0
 
@@ -39,7 +39,11 @@ var camera_pitch: float = 0.0
 
 @onready var head = $Camera4D/Head
 
+@onready var eyes = $Camera4D/Head/Eyes
+
 @onready var anim = $Visual/AnimationPlayer
+
+@export var focusing := false
 
 ## Velocity on the Y axis.
 var vertical_velocity := 0.0
@@ -70,6 +74,17 @@ func _ready():
 
 func _process(delta):
 	if is_multiplayer_authority() and !locked:
+		if Input.is_action_pressed("focus"):
+			camera.w_fade_distance = lerp(camera.w_fade_distance, 0.0, 1.0 - pow(2.0, -delta / 0.075))
+			camera.w_fade_slope = lerp(camera.w_fade_slope, 0.2, 1.0 - pow(2.0, -delta / 0.075))
+			speed = 1.0
+			focusing = true
+		else:
+			camera.w_fade_distance = lerp(camera.w_fade_distance, 0.5, 1.0 - pow(2.0, -delta / 0.2))
+			camera.w_fade_slope = lerp(camera.w_fade_slope, 1.0, 1.0 - pow(2.0, -delta / 0.2))
+			speed = 4.0
+			focusing = false
+		
 		if is_equal_approx(position.y, 0.0) or position.y < 0.0:
 			vertical_velocity = maxf(vertical_velocity, 0.0)
 			position.y = maxf(0.0, position.y)
@@ -134,6 +149,11 @@ func _process(delta):
 			username_label.text = username
 			username_label.update_mesh()
 			visible = true
+		
+		if focusing:
+			eyes.scale.y = lerp(eyes.scale.y, 0.5, 1.0 - pow(2.0, -delta / 0.025))
+		else:
+			eyes.scale.y = lerp(eyes.scale.y, 1.0, 1.0 - pow(2.0, -delta / 0.025))
 	
 	var time = float(Time.get_ticks_msec() + (get_multiplayer_authority() % 1000)) / 1000.0
 	
