@@ -95,11 +95,11 @@ func _process(delta):
 					var normal = collider.get_collision_normal(hitbox)
 					if normal == Vector4.UP:
 						grounded = true
-						var floor_height = collider.get_aabt_position().y + collider.size.y
+						var floor_height = collider.get_aabt_position().y + collider.size.y * 0.5
 						if global_position.y < floor_height:
 							global_position.y = floor_height
 					elif normal == Vector4.DOWN:
-						var ceiling_height = collider.get_aabt_position().y
+						var ceiling_height = collider.get_aabt_position().y - collider.size.y * 0.5
 						if global_position.y + 1.75 > ceiling_height:
 							global_position.y = ceiling_height - 1.75
 							vertical_velocity = 0.0

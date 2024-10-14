@@ -307,12 +307,11 @@ text = "This is the penteract, or 5-cube. It has 10 tesseract sides, 40 cube rid
 character_height = 0.05
 
 [node name="AABT" type="Node4D" parent="Penteract"]
-position = Vector4(-1, -1, -1, -1)
 script = ExtResource("23_hebeu")
 size = Vector4(2, 2, 2, 2)
 
 [node name="Floor" type="Node4D" parent="." groups=["colliders"]]
-position = Vector4(-128, -1, -128, -128)
+position = Vector4(0, -0.5, 0, 0)
 script = ExtResource("23_hebeu")
 size = Vector4(256, 1, 256, 256)
 

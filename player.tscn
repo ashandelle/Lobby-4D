@@ -416,9 +416,9 @@ position = Vector4(0, 2, 0, 0)
 text = "Player"
 
 [node name="Hitbox" type="Node4D" parent="." groups=["colliders"]]
-position = Vector4(-0.15, -0.125, -0.15, -0.15)
+position = Vector4(0, 0.813, 0, 0)
 script = ExtResource("6_in4ig")
-size = Vector4(0.3, 1.75, 0.3, 0.3)
+size = Vector4(0.3, 1.875, 0.3, 0.3)
 
 [connection signal="tree_entered" from="." to="." method="_on_tree_entered"]
 [connection signal="text_submitted" from="UI/UsernameMenu/UsernameSelector" to="." method="_on_username_selector_text_submitted"]

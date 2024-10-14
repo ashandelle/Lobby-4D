@@ -1,6 +1,6 @@
 class_name AABT extends Node4D
 
-## The size of the AABT. The origin is at the back-left-bottom-kata corner of the tesseract.
+## The size of the AABT. The origin is at the center of the tesseract.
 @export var size := Vector4.ZERO
 
 ## If set to true, the AABT will ignore its parent rotation, meaning that if it's one unit to the left of its parent, no matter how the parent rotates, its position in global space will be one unit to the left of its parent.
@@ -13,19 +13,16 @@ func collides_with(other: AABT) -> bool:
 	var pos = get_aabt_position()
 	var other_pos = other.get_aabt_position()
 	
-	var x_collision: bool = pos.x + size.x > other_pos.x and other_pos.x + other.size.x > pos.x
-	var y_collision: bool = pos.y + size.y > other_pos.y and other_pos.y + other.size.y > pos.y
-	var z_collision: bool = pos.z + size.z > other_pos.z and other_pos.z + other.size.z > pos.z
-	var w_collision: bool = pos.w + size.w > other_pos.w and other_pos.w + other.size.w > pos.w
+	var x_collision: bool = pos.x + size.x * 0.5 > other_pos.x - other.size.x * 0.5 and other_pos.x + other.size.x * 0.5 > pos.x - size.x * 0.5
+	var y_collision: bool = pos.y + size.y * 0.5 > other_pos.y - other.size.y * 0.5 and other_pos.y + other.size.y * 0.5 > pos.y - size.y * 0.5
+	var z_collision: bool = pos.z + size.z * 0.5 > other_pos.z - other.size.z * 0.5 and other_pos.z + other.size.z * 0.5 > pos.z - size.z * 0.5
+	var w_collision: bool = pos.w + size.w * 0.5 > other_pos.w - other.size.w * 0.5 and other_pos.w + other.size.w * 0.5 > pos.w - size.w * 0.5
 	
 	return x_collision and y_collision and z_collision and w_collision
 
 ## Gets the collision normal of where other collides with self.
 func get_collision_normal(other: AABT) -> Vector4:
-	var center = get_aabt_position() + (size * 0.5)
-	var other_center = other.get_aabt_position() + (other.size * 0.5)
-	
-	var transformed_position = (other_center - center) * (Vector4.ONE / size)
+	var transformed_position = (other.get_aabt_position() - get_aabt_position()) * (Vector4.ONE / size)
 	var normal = Vector4.ZERO
 	var furthest_axis = furthest_axis_index(transformed_position)
 	normal[furthest_axis] = signf(transformed_position[furthest_axis])
