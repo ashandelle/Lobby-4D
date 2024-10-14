@@ -282,7 +282,7 @@ func _chat_message_entered(new_text: String):
 			
 			match command:
 				"help":
-					send_message("[color=green]Commands and their output are only visible to you. Here are all of the commands:\ntoggle_depth_fade - toggles whether far away objects fade out or not\ndepth_start - sets the distance at which depth fading begins\nusername - sets your username\nfar - sets how far you can see if depth fading is enabled")
+					send_message("[color=green]Commands and their output are only visible to you. Here are all of the commands:\ntoggle_depth_fade - toggles whether far away objects fade out or not\ndepth_start - sets the distance at which depth fading begins\nusername - sets your username\nfar - sets how far you can see if depth fading is enabled[/color]")
 				"toggle_depth_fade":
 					camera.depth_fade = !camera.depth_fade
 					send_message("[color=green]Depth fade set to " + str(camera.depth_fade) + "![/color]")
