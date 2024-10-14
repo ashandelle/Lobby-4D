@@ -259,7 +259,6 @@ properties/5/spawn = true
 properties/5/replication_mode = 2
 
 [node name="Player" type="Node4D" groups=["players"]]
-position = Vector4(0, 1, 0, 0)
 rotation_edit_mode = 2
 script = ExtResource("1_til5d")
 
