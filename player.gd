@@ -94,15 +94,21 @@ func _process(delta):
 				if collider.collides_with(hitbox):
 					var normal = collider.get_collision_normal(hitbox)
 					if normal == Vector4.UP:
-						grounded = true
-						var floor_height = collider.get_aabt_position().y + collider.size.y * 0.5
-						if global_position.y < floor_height:
-							global_position.y = floor_height
+						if hitbox.is_above(collider):
+							grounded = true
+							var floor_height = collider.get_aabt_position().y + collider.size.y * 0.5
+							if global_position.y < floor_height:
+								global_position.y = floor_height
+						else:
+							walls.append(collider)
 					elif normal == Vector4.DOWN:
-						var ceiling_height = collider.get_aabt_position().y - collider.size.y * 0.5
-						if global_position.y + 1.75 > ceiling_height:
-							global_position.y = ceiling_height - 1.75
-							vertical_velocity = 0.0
+						if hitbox.is_below(collider) and !grounded:
+							var ceiling_height = collider.get_aabt_position().y - collider.size.y * 0.5
+							if global_position.y + 1.875 > ceiling_height:
+								global_position.y = ceiling_height - 1.875
+								vertical_velocity = 0.0
+						else:
+							walls.append(collider)
 					else:
 						walls.append(collider)
 		
@@ -156,7 +162,7 @@ func _process(delta):
 				play_anim.rpc(title, reversed, 2.0 if Input.is_action_pressed("run") else 1.0)
 				
 				for box: AABT in walls:
-					var normal := box.get_collision_normal(hitbox)
+					var normal := box.get_collision_normal_flat(hitbox)
 					
 					position += abs(step_taken) * normal
 			

@@ -29,6 +29,15 @@ func get_collision_normal(other: AABT) -> Vector4:
 	
 	return normal
 
+## Gets the collision normal of where other collides with self, but excludes the Y axis.
+func get_collision_normal_flat(other: AABT) -> Vector4:
+	var transformed_position = (other.get_aabt_position() - get_aabt_position()) * (Vector4(1.0, 0.0, 1.0, 1.0) / size)
+	var normal = Vector4.ZERO
+	var furthest_axis = furthest_axis_index(transformed_position)
+	normal[furthest_axis] = signf(transformed_position[furthest_axis])
+	
+	return normal
+
 ## Returns the index of the axis with the highest absolute value.
 func furthest_axis_index(vector: Vector4) -> int:
 	var highest_abs_value = 0.0
@@ -38,6 +47,28 @@ func furthest_axis_index(vector: Vector4) -> int:
 			highest_abs_value = abs(vector[axis])
 			winning_axis = axis
 	return winning_axis
+
+## Returns if self is above other.
+func is_above(other: AABT) -> bool:
+	var pos = get_aabt_position()
+	var other_pos = other.get_aabt_position()
+	
+	var x_collision: bool = pos.x + size.x * 0.5 > other_pos.x - other.size.x * 0.5 and other_pos.x + other.size.x * 0.5 > pos.x - size.x * 0.5
+	var z_collision: bool = pos.z + size.z * 0.5 > other_pos.z - other.size.z * 0.5 and other_pos.z + other.size.z * 0.5 > pos.z - size.z * 0.5
+	var w_collision: bool = pos.w + size.w * 0.5 > other_pos.w - other.size.w * 0.5 and other_pos.w + other.size.w * 0.5 > pos.w - size.w * 0.5
+	
+	return x_collision and pos.y - size.y * 0.5 > other_pos.y and z_collision and w_collision
+
+## Returns if self is below other.
+func is_below(other: AABT) -> bool:
+	var pos = get_aabt_position()
+	var other_pos = other.get_aabt_position()
+	
+	var x_collision: bool = pos.x + size.x * 0.5 > other_pos.x - other.size.x * 0.5 and other_pos.x + other.size.x * 0.5 > pos.x - size.x * 0.5
+	var z_collision: bool = pos.z + size.z * 0.5 > other_pos.z - other.size.z * 0.5 and other_pos.z + other.size.z * 0.5 > pos.z - size.z * 0.5
+	var w_collision: bool = pos.w + size.w * 0.5 > other_pos.w - other.size.w * 0.5 and other_pos.w + other.size.w * 0.5 > pos.w - size.w * 0.5
+	
+	return x_collision and pos.y + size.y * 0.5 < other_pos.y and z_collision and w_collision
 
 func get_aabt_position():
 	if ignore_parent_rotation:

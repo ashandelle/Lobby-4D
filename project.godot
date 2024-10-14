@@ -39,6 +39,12 @@ window/stretch/mode="canvas_items"
 players=""
 colliders="Every AABT in the scene"
 
+[importer_defaults]
+
+godot_4d.off_geometry_format.array_wire_mesh_4d={
+"deduplicate_edges": true
+}
+
 [input]
 
 forward={
