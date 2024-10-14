@@ -1,7 +1,11 @@
-[gd_scene load_steps=10 format=3 uid="uid://c18ixaflgxmlu"]
+[gd_scene load_steps=11 format=3 uid="uid://c18ixaflgxmlu"]
 
 [ext_resource type="Script" path="res://aabt.gd" id="1_kpd8p"]
 [ext_resource type="Script" path="res://label_4d.gd" id="2_wr36i"]
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_hitgl"]
+line_thickness = 3.0
+albedo_color = Color(0.635773, 0.635773, 0.635773, 1)
 
 [sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_g2vgb"]
 size = Vector4(1.5, 0.5, 1.5, 1.5)
@@ -32,6 +36,7 @@ script = ExtResource("1_kpd8p")
 size = Vector4(1.5, 0.5, 1.5, 1.5)
 
 [node name="MeshInstance4D" type="MeshInstance4D" parent="AABT"]
+material_override = SubResource("WireMaterial4D_hitgl")
 mesh = SubResource("BoxWireMesh4D_g2vgb")
 
 [node name="AABT2" type="Node4D" parent="."]
@@ -40,6 +45,7 @@ script = ExtResource("1_kpd8p")
 size = Vector4(1.5, 0.5, 1.5, 1.5)
 
 [node name="MeshInstance4D" type="MeshInstance4D" parent="AABT2"]
+material_override = SubResource("WireMaterial4D_hitgl")
 mesh = SubResource("BoxWireMesh4D_dmrfg")
 
 [node name="AABT3" type="Node4D" parent="."]
@@ -48,6 +54,7 @@ script = ExtResource("1_kpd8p")
 size = Vector4(1.5, 0.5, 1.5, 1.5)
 
 [node name="MeshInstance4D" type="MeshInstance4D" parent="AABT3"]
+material_override = SubResource("WireMaterial4D_hitgl")
 mesh = SubResource("BoxWireMesh4D_dmrfg")
 
 [node name="AABT4" type="Node4D" parent="."]
@@ -56,6 +63,7 @@ script = ExtResource("1_kpd8p")
 size = Vector4(0.5, 0.5, 0.5, 0.5)
 
 [node name="MeshInstance4D" type="MeshInstance4D" parent="AABT4"]
+material_override = SubResource("WireMaterial4D_hitgl")
 mesh = SubResource("BoxWireMesh4D_6jrrk")
 
 [node name="AABT5" type="Node4D" parent="."]
@@ -64,6 +72,7 @@ script = ExtResource("1_kpd8p")
 size = Vector4(0.5, 0.5, 0.5, 1.5)
 
 [node name="MeshInstance4D" type="MeshInstance4D" parent="AABT5"]
+material_override = SubResource("WireMaterial4D_hitgl")
 mesh = SubResource("BoxWireMesh4D_rkp3o")
 
 [node name="AABT6" type="Node4D" parent="."]
@@ -72,6 +81,7 @@ script = ExtResource("1_kpd8p")
 size = Vector4(0.5, 0.5, 0.5, 1.5)
 
 [node name="MeshInstance4D" type="MeshInstance4D" parent="AABT6"]
+material_override = SubResource("WireMaterial4D_hitgl")
 mesh = SubResource("BoxWireMesh4D_rkp3o")
 
 [node name="AABT7" type="Node4D" parent="."]
@@ -80,6 +90,7 @@ script = ExtResource("1_kpd8p")
 size = Vector4(0.5, 0.5, 0.5, 1.5)
 
 [node name="MeshInstance4D" type="MeshInstance4D" parent="AABT7"]
+material_override = SubResource("WireMaterial4D_hitgl")
 mesh = SubResource("BoxWireMesh4D_rkp3o")
 
 [node name="AABT8" type="Node4D" parent="."]
@@ -88,6 +99,7 @@ script = ExtResource("1_kpd8p")
 size = Vector4(0.5, 0.5, 1.5, 0.5)
 
 [node name="MeshInstance4D" type="MeshInstance4D" parent="AABT8"]
+material_override = SubResource("WireMaterial4D_hitgl")
 mesh = SubResource("BoxWireMesh4D_vxlns")
 
 [node name="AABT9" type="Node4D" parent="."]
@@ -96,6 +108,7 @@ script = ExtResource("1_kpd8p")
 size = Vector4(2, 2, 2, 0.25)
 
 [node name="MeshInstance4D" type="MeshInstance4D" parent="AABT9"]
+material_override = SubResource("WireMaterial4D_hitgl")
 mesh = SubResource("BoxWireMesh4D_q32dj")
 
 [node name="AABT10" type="Node4D" parent="."]
@@ -104,6 +117,7 @@ script = ExtResource("1_kpd8p")
 size = Vector4(1, 0.2, 1, 1)
 
 [node name="MeshInstance4D" type="MeshInstance4D" parent="AABT10"]
+material_override = SubResource("WireMaterial4D_hitgl")
 mesh = SubResource("BoxWireMesh4D_10cp5")
 
 [node name="Label4D" type="Node4D" parent="."]
