@@ -30,6 +30,28 @@ func _ready():
 		collider.position = Vector4(floor_position.x, 1.5, floor_position.y, floor_position.z) + Vector4(30.0, 0.0, 10.0, -10.0)
 		collider.size = Vector4(0.5, 3.0, 0.5, 0.5)
 		add_child(collider)
+	
+	#var sheet_frame_tess := ArrayWireMesh4D.new()
+	#Model.create_tesseract(sheet_frame_tess)
+	#for i in 3:
+		#Model.subdivide_edges(sheet_frame_tess)
+	#var id_a = 0
+	#for point in sheet_frame_tess.get_vertices():
+		#var id_b = 0
+		#for potential_point in sheet_frame_tess.get_vertices():
+			#var x_alignment = 1 if point.x == potential_point.x else 0
+			#var y_alignment = 1 if point.y == potential_point.y else 0
+			#var z_alignment = 1 if point.z == potential_point.z else 0
+			#var w_alignment = 1 if point.w == potential_point.w else 0
+			#
+			#var alignment = x_alignment + y_alignment + z_alignment + w_alignment
+			#if alignment == 3:
+				#sheet_frame_tess.append_edge_indices(id_a, id_b)
+			#
+			#id_b += 1
+		#id_a += 1
+	#
+	#Model.save(sheet_frame_tess, "2D Surf Tesseract")
 
 func _on_host_pressed():
 	peer.create_server(port_box.value)
