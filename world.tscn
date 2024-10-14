@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=3 uid="uid://clanektq2lf1t"]
+[gd_scene load_steps=46 format=3 uid="uid://clanektq2lf1t"]
 
 [ext_resource type="Script" path="res://world.gd" id="1_by7dh"]
 [ext_resource type="PackedScene" uid="uid://pk3y18vt3ck5" path="res://player.tscn" id="1_na2rm"]
@@ -28,6 +28,8 @@
 [ext_resource type="PackedScene" uid="uid://c18ixaflgxmlu" path="res://parkour_course.tscn" id="24_nktov"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://fytyh2tf75rd" path="res://2D Surf Tesseract.tres" id="26_n5vxx"]
 [ext_resource type="Script" path="res://planar_tesseract.gd" id="27_4eb1m"]
+[ext_resource type="ArrayWireMesh4D" path="res://600-cell.tres" id="29_3e3u3"]
+[ext_resource type="Script" path="res://600_cell.gd" id="30_1ni61"]
 
 [sub_resource type="Theme" id="Theme_rajfs"]
 default_font = ExtResource("5_dy8ge")
@@ -126,6 +128,9 @@ size = Vector4(1, 1, 0.5, 1)
 
 [sub_resource type="WireMaterial4D" id="WireMaterial4D_3hvk8"]
 albedo_color = Color(1, 0.427658, 0.932612, 1)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_iaxtn"]
+albedo_color = Color(0, 1, 0.712642, 1)
 
 [node name="World" type="Node4D"]
 script = ExtResource("1_by7dh")
@@ -370,6 +375,12 @@ script = ExtResource("27_4eb1m")
 position = Vector4(-7.135, 2.5, -6.055, -2.29)
 basis = Projection(0.34202, 0, 0, -0.939693, 0, 1, 0, 0, 0, 0, 1, 0, 0.939693, 0, 0, 0.34202)
 text = "This is a tesseract with every square face filled in. This should hopefully make it look better, especially when focusing. (Hold right click to focus)"
+
+[node name="600 Cell" type="MeshInstance4D" parent="."]
+position = Vector4(5.235, 1.5, -3.71, -6.835)
+material_override = SubResource("WireMaterial4D_iaxtn")
+mesh = ExtResource("29_3e3u3")
+script = ExtResource("30_1ni61")
 
 [connection signal="pressed" from="UI/Control/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="UI/Control/Host" to="." method="_on_host_pressed"]
