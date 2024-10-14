@@ -259,6 +259,7 @@ properties/5/spawn = true
 properties/5/replication_mode = 2
 
 [node name="Player" type="Node4D" groups=["players"]]
+position = Vector4(0, 1, 0, 0)
 rotation_edit_mode = 2
 script = ExtResource("1_til5d")
 
@@ -414,7 +415,7 @@ max_length = 16
 position = Vector4(0, 2, 0, 0)
 text = "Player"
 
-[node name="Hitbox" type="Node4D" parent="."]
+[node name="Hitbox" type="Node4D" parent="." groups=["colliders"]]
 position = Vector4(-0.15, -0.125, -0.15, -0.15)
 script = ExtResource("6_in4ig")
 size = Vector4(0.3, 1.75, 0.3, 0.3)

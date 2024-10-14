@@ -43,6 +43,8 @@ var camera_pitch: float = 0.0
 
 @onready var anim = $Visual/AnimationPlayer
 
+@onready var hitbox = $Hitbox
+
 @export var focusing := false
 
 ## Velocity on the Y axis.
@@ -85,9 +87,27 @@ func _process(delta):
 			speed = 4.0
 			focusing = false
 		
-		if is_equal_approx(position.y, 0.0) or position.y < 0.0:
+		var grounded = false
+		var walls: Array[AABT] = []
+		for collider: AABT in get_tree().get_nodes_in_group("colliders"):
+			if collider != hitbox:
+				if collider.collides_with(hitbox):
+					var normal = collider.get_collision_normal(hitbox)
+					if normal == Vector4.UP:
+						grounded = true
+						var floor_height = collider.get_aabt_position().y + collider.size.y
+						if global_position.y < floor_height:
+							global_position.y = floor_height
+					elif normal == Vector4.DOWN:
+						var ceiling_height = collider.get_aabt_position().y
+						if global_position.y + 1.75 > ceiling_height:
+							global_position.y = ceiling_height - 1.75
+							vertical_velocity = 0.0
+					else:
+						walls.append(collider)
+		
+		if grounded:
 			vertical_velocity = maxf(vertical_velocity, 0.0)
-			position.y = maxf(0.0, position.y)
 			if Input.is_action_pressed("jump") and !in_chat:
 				vertical_velocity = jump_force
 		else:
@@ -127,11 +147,18 @@ func _process(delta):
 				title = "walk forward"
 				reversed = true
 			
+			var step_taken = Vector4.ZERO
 			if movement == Vector4.ZERO:
 				play_anim.rpc("RESET")
 			else:
-				position += movement.normalized() * delta * (running_speed if Input.is_action_pressed("run") else speed)
+				step_taken = movement.normalized() * delta * (running_speed if Input.is_action_pressed("run") else speed)
+				position += step_taken
 				play_anim.rpc(title, reversed, 2.0 if Input.is_action_pressed("run") else 1.0)
+				
+				for box: AABT in walls:
+					var normal := box.get_collision_normal(hitbox)
+					
+					position += abs(step_taken) * normal
 			
 			if Input.is_action_just_pressed("ground view"):
 				use_ground_view = not use_ground_view

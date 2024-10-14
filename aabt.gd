@@ -20,11 +20,12 @@ func collides_with(other: AABT) -> bool:
 	
 	return x_collision and y_collision and z_collision and w_collision
 
+## Gets the collision normal of where other collides with self.
 func get_collision_normal(other: AABT) -> Vector4:
-	var scaling_factor = Vector4.ONE / size
-	var subtraction_factor = get_aabt_position() + (size * 0.5)
+	var center = get_aabt_position() + (size * 0.5)
+	var other_center = other.get_aabt_position() + (other.size * 0.5)
 	
-	var transformed_position = ((other.get_aabt_position() + other.size * 0.5) - subtraction_factor) * scaling_factor
+	var transformed_position = (other_center - center) * (Vector4.ONE / size)
 	var normal = Vector4.ZERO
 	var furthest_axis = furthest_axis_index(transformed_position)
 	normal[furthest_axis] = signf(transformed_position[furthest_axis])
@@ -46,3 +47,6 @@ func get_aabt_position():
 		return get_parent().global_position + position
 	else:
 		return global_position
+
+func _ready():
+	add_to_group("colliders")
