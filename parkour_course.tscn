@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://c18ixaflgxmlu"]
+[gd_scene load_steps=10 format=3 uid="uid://c18ixaflgxmlu"]
 
 [ext_resource type="Script" path="res://aabt.gd" id="1_kpd8p"]
+[ext_resource type="Script" path="res://label_4d.gd" id="2_wr36i"]
 
 [sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_g2vgb"]
 size = Vector4(1.5, 0.5, 1.5, 1.5)
@@ -13,6 +14,15 @@ size = Vector4(0.5, 0.5, 0.5, 0.5)
 
 [sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_rkp3o"]
 size = Vector4(0.5, 0.5, 0.5, 1.5)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_vxlns"]
+size = Vector4(0.5, 0.5, 1.5, 0.5)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_q32dj"]
+size = Vector4(2, 2, 2, 0.25)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_10cp5"]
+size = Vector4(1, 0.2, 1, 1)
 
 [node name="ParkourCourse" type="Node4D"]
 
@@ -55,3 +65,50 @@ size = Vector4(0.5, 0.5, 0.5, 1.5)
 
 [node name="MeshInstance4D" type="MeshInstance4D" parent="AABT5"]
 mesh = SubResource("BoxWireMesh4D_rkp3o")
+
+[node name="AABT6" type="Node4D" parent="."]
+position = Vector4(-4, 2.5, 11, 5)
+script = ExtResource("1_kpd8p")
+size = Vector4(0.5, 0.5, 0.5, 1.5)
+
+[node name="MeshInstance4D" type="MeshInstance4D" parent="AABT6"]
+mesh = SubResource("BoxWireMesh4D_rkp3o")
+
+[node name="AABT7" type="Node4D" parent="."]
+position = Vector4(-4, 3, 13, 5)
+script = ExtResource("1_kpd8p")
+size = Vector4(0.5, 0.5, 0.5, 1.5)
+
+[node name="MeshInstance4D" type="MeshInstance4D" parent="AABT7"]
+mesh = SubResource("BoxWireMesh4D_rkp3o")
+
+[node name="AABT8" type="Node4D" parent="."]
+position = Vector4(-4, 3.5, 15, 5)
+script = ExtResource("1_kpd8p")
+size = Vector4(0.5, 0.5, 1.5, 0.5)
+
+[node name="MeshInstance4D" type="MeshInstance4D" parent="AABT8"]
+mesh = SubResource("BoxWireMesh4D_vxlns")
+
+[node name="AABT9" type="Node4D" parent="."]
+position = Vector4(-5.25, 5, 15, 5)
+script = ExtResource("1_kpd8p")
+size = Vector4(2, 2, 2, 0.25)
+
+[node name="MeshInstance4D" type="MeshInstance4D" parent="AABT9"]
+mesh = SubResource("BoxWireMesh4D_q32dj")
+
+[node name="AABT10" type="Node4D" parent="."]
+position = Vector4(-7, 4, 15, 5)
+script = ExtResource("1_kpd8p")
+size = Vector4(1, 0.2, 1, 1)
+
+[node name="MeshInstance4D" type="MeshInstance4D" parent="AABT10"]
+mesh = SubResource("BoxWireMesh4D_10cp5")
+
+[node name="Label4D" type="Node4D" parent="."]
+position = Vector4(-8, 6, 15, 5)
+basis = Projection(-4.37114e-08, 0, 0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -4.37114e-08)
+script = ExtResource("2_wr36i")
+text = "You win!!"
+character_height = 0.25
