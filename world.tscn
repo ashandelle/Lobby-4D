@@ -231,7 +231,7 @@ script = ExtResource("8_t0a02")
 
 [node name="Room" parent="." instance=ExtResource("12_iagy2")]
 position = Vector4(-20, 0, 10, -20)
-basis = Projection(0.802813, 0, 0.590863, 0.0798291, 0, 1, 0, 0, -0.227284, 0, 0.179498, 0.957143, 0.551211, 0, -0.786551, 0.278397)
+basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 
 [node name="Duostar" type="MeshInstance4D" parent="."]
 position = Vector4(-0.99, 0.406, -4.595, -5.14)
