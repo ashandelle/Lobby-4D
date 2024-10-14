@@ -25,6 +25,11 @@ func _ready():
 		tree.name = "Tree" + str(i+1)
 		tree.mesh = mesh
 		add_child(tree)
+		
+		var collider = AABT.new()
+		collider.position = Vector4(floor_position.x, 1.5, floor_position.y, floor_position.z) + Vector4(30.0, 0.0, 10.0, -10.0)
+		collider.size = Vector4(0.5, 3.0, 0.5, 0.5)
+		add_child(collider)
 
 func _on_host_pressed():
 	peer.create_server(port_box.value)
