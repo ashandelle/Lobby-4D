@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://clanektq2lf1t"]
+[gd_scene load_steps=38 format=3 uid="uid://clanektq2lf1t"]
 
 [ext_resource type="Script" path="res://world.gd" id="1_by7dh"]
 [ext_resource type="PackedScene" uid="uid://pk3y18vt3ck5" path="res://player.tscn" id="1_na2rm"]
@@ -15,9 +15,9 @@
 [ext_resource type="PackedScene" uid="uid://cd7r3udtos8ln" path="res://room.tscn" id="12_iagy2"]
 [ext_resource type="ArrayWireMesh4D" path="res://Duostar.tres" id="13_2r3dn"]
 [ext_resource type="Script" path="res://label_4d.gd" id="14_pq47u"]
-[ext_resource type="WireMaterial4D" path="res://Duostar Material.tres" id="15_1kl6b"]
+[ext_resource type="WireMaterial4D" uid="uid://df1m8lw376l6l" path="res://Duostar Material.tres" id="15_1kl6b"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://bsb2x5h8tu8y4" path="res://Cubinder.tres" id="15_atoe6"]
-[ext_resource type="ArrayWireMesh4D" path="res://Ramp.tres" id="16_llqga"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://co1t1jalfadnh" path="res://Ramp.tres" id="16_llqga"]
 [ext_resource type="PackedScene" uid="uid://butl2ec2t2548" path="res://bush_1.tscn" id="17_8ctd8"]
 [ext_resource type="WireMaterial4D" uid="uid://bpn5lj8lqhiqc" path="res://Water.tres" id="18_fo34g"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://cm028tbimt7fu" path="res://River3.tres" id="18_vtb5n"]
@@ -104,6 +104,16 @@ _data = {
 "RESET": SubResource("Animation_e8efa"),
 "move": SubResource("Animation_4oo6a")
 }
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_xd8so"]
+albedo_color = Color(0, 0.348041, 1, 1)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_ku6ii"]
+albedo_color = Color(1, 0.780874, 0.407929, 1)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_hyjr0"]
+line_thickness = 2.0
+albedo_color = Color(0.365086, 0.0337786, 0.730814, 1)
 
 [sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_syd15"]
 size = Vector4(1, 1, 0.5, 1)
@@ -266,16 +276,29 @@ autoplay = "move"
 
 [node name="Cubinder" type="MeshInstance4D" parent="RollingCubinder"]
 basis = Projection(-4.37114e-08, 0, -1, 0, 0, 1, 0, 0, 1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_xd8so")
 mesh = ExtResource("15_atoe6")
 
 [node name="Ramp" type="MeshInstance4D" parent="RollingCubinder"]
 position = Vector4(1, -0.5, -0.112, -1)
 basis = Projection(-4.37114e-08, 0, 1, 0, 0, 1, 0, 0, -1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_ku6ii")
 mesh = ExtResource("16_llqga")
+
+[node name="AABT" type="Node4D" parent="RollingCubinder/Ramp"]
+position = Vector4(0.5, 0.5, 1, 1)
+script = ExtResource("23_hebeu")
+size = Vector4(2, 1, 1, 2)
+ignore_parent_rotation = false
 
 [node name="Stop" type="MeshInstance4D" parent="RollingCubinder"]
 position = Vector4(0, 0, 2.753, 0)
+material_override = SubResource("WireMaterial4D_hyjr0")
 mesh = SubResource("BoxWireMesh4D_syd15")
+
+[node name="AABT" type="Node4D" parent="RollingCubinder/Stop"]
+script = ExtResource("23_hebeu")
+size = Vector4(1, 1, 0.5, 1)
 
 [node name="Bush1" parent="." instance=ExtResource("17_8ctd8")]
 position = Vector4(30, 0, 10, -10)
