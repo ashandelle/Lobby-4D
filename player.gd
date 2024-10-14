@@ -1,4 +1,4 @@
-extends Node4D
+class_name Player extends Node4D
 
 @onready var camera: Camera4D = $Camera4D
 
@@ -182,7 +182,7 @@ func _process(delta):
 		else:
 			eyes.scale.y = lerp(eyes.scale.y, 1.0, 1.0 - pow(2.0, -delta / 0.025))
 	
-	var time = float(Time.get_ticks_msec() + (get_multiplayer_authority() % 1000)) / 1000.0
+	var time = float(Time.get_ticks_msec() + (multiplayer.get_unique_id() % 1000)) / 1000.0
 	
 	if flapping_arms > 0.0:
 		shoulder_angle = (sin(time * 12.0) * 0.65) + 0.2
@@ -255,6 +255,10 @@ func send_message(message: String, exclude_self = false):
 	if !exclude_self or !is_multiplayer_authority():
 		ChatSystem.chat_box.text += "\n" + message
 		ChatSystem.show_chat_box()
+
+#@rpc("any_peer", "call_remote", "unreliable_ordered", 3)
+#func bump(bump_vector: Vector4):
+	#position += bump_vector
 
 func _chat_message_entered(new_text: String):
 	if new_text == "":
