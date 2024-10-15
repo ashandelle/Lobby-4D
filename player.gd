@@ -121,7 +121,12 @@ func _process(delta):
 		position.y += vertical_velocity * delta
 		
 		flapping_arms -= delta
+		ChatSystem.chat_box.visible = true
+		ChatSystem.recent.visible = false
 		if !in_chat:
+			ChatSystem.chat_box.visible = false
+			ChatSystem.recent.visible = true
+			
 			if Input.is_action_just_pressed("emote_1"):
 				flapping_arms = 2.0
 			
@@ -202,9 +207,6 @@ func _process(delta):
 	right_shoulder.rotation.position.x = shoulder_angle
 	ana_shoulder.rotation.position.x = shoulder_angle
 	kata_shoulder.rotation.position.x = shoulder_angle
-	
-	if in_chat:
-		ChatSystem.show_chat_box()
 
 
 func _input(event):
@@ -262,7 +264,8 @@ func _on_username_selector_text_submitted(new_text):
 @rpc("any_peer", "call_local", "reliable")
 func send_message(message: String, exclude_self = false):
 	if !exclude_self or !is_multiplayer_authority():
-		ChatSystem.chat_box.text += "\n" + message
+		ChatSystem.chat_box.text += message + "\n"
+		ChatSystem.recent.text += message + "\n"
 		ChatSystem.show_chat_box()
 
 #@rpc("any_peer", "call_remote", "unreliable_ordered", 3)
