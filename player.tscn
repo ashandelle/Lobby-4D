@@ -72,7 +72,7 @@ tracks/3/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_vkknn"]
-resource_name = "walk ana"
+resource_name = "walk w"
 loop_mode = 1
 step = 0.05
 tracks/0/type = "value"
@@ -124,8 +124,61 @@ tracks/3/keys = {
 "values": [AABB(0, 0, 0, 0, -30, 0), AABB(0, 0, 0, 0, 30, 0), AABB(0, 0, 0, 0, -30, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_omj14"]
+resource_name = "walk x"
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RightKataLeg:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [AABB(0, 0, -30, 0, 0, 0), AABB(0, 0, 30, 0, 0, 0), AABB(0, 0, -30, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LeftKataLeg:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [AABB(0, 0, 30, 0, 0, 0), AABB(0, 0, -30, 0, 0, 0), AABB(0, 0, 30, 0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("RightAnaLeg:rotation_degrees")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [AABB(0, 0, 30, 0, 0, 0), AABB(0, 0, -30, 0, 0, 0), AABB(0, 0, 30, 0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LeftAnaLeg:rotation_degrees")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [AABB(0, 0, -30, 0, 0, 0), AABB(0, 0, 30, 0, 0, 0), AABB(0, 0, -30, 0, 0, 0)]
+}
+
 [sub_resource type="Animation" id="Animation_cb4km"]
-resource_name = "walk forward"
+resource_name = "walk z"
 loop_mode = 1
 step = 0.05
 tracks/0/type = "value"
@@ -177,65 +230,12 @@ tracks/3/keys = {
 "values": [AABB(30, 0, 0, 0, 0, 0), AABB(-30, 0, 0, 0, 0, 0), AABB(30, 0, 0, 0, 0, 0)]
 }
 
-[sub_resource type="Animation" id="Animation_omj14"]
-resource_name = "walk right"
-loop_mode = 1
-step = 0.05
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("RightKataLeg:rotation_degrees")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [AABB(0, 0, -30, 0, 0, 0), AABB(0, 0, 30, 0, 0, 0), AABB(0, 0, -30, 0, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("LeftKataLeg:rotation_degrees")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [AABB(0, 0, 30, 0, 0, 0), AABB(0, 0, -30, 0, 0, 0), AABB(0, 0, 30, 0, 0, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("RightAnaLeg:rotation_degrees")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [AABB(0, 0, 30, 0, 0, 0), AABB(0, 0, -30, 0, 0, 0), AABB(0, 0, 30, 0, 0, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("LeftAnaLeg:rotation_degrees")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [AABB(0, 0, -30, 0, 0, 0), AABB(0, 0, 30, 0, 0, 0), AABB(0, 0, -30, 0, 0, 0)]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_h35hv"]
 _data = {
 "RESET": SubResource("Animation_dw8vd"),
-"walk ana": SubResource("Animation_vkknn"),
-"walk forward": SubResource("Animation_cb4km"),
-"walk right": SubResource("Animation_omj14")
+"walk w": SubResource("Animation_vkknn"),
+"walk x": SubResource("Animation_omj14"),
+"walk z": SubResource("Animation_cb4km")
 }
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_u5jju"]
@@ -267,8 +267,8 @@ position = Vector4(0, 1.6, 0, 0)
 rotation_edit_mode = 2
 far = 40.0
 w_fade_mode = 3
-w_fade_color_negative = Color(0, 0.498039, 1, 1)
-w_fade_color_positive = Color(1, 0.498039, 0, 1)
+w_fade_color_negative = Color(1, 0.498039, 0, 1)
+w_fade_color_positive = Color(0, 0.498039, 1, 1)
 w_fade_distance = 0.5
 depth_fade_start = 35.0
 

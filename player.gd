@@ -130,33 +130,26 @@ func _process(delta):
 			if Input.is_action_just_pressed("emote_1"):
 				flapping_arms = 2.0
 			
-			var reversed := false
 			var title := ""
 			var movement := Vector4.ZERO
 			if Input.is_action_pressed("right"):
 				movement += basis.x
-				title = "walk right"
-				reversed = false
+				title = "walk x"
 			if Input.is_action_pressed("left"):
 				movement -= basis.x
-				title = "walk right"
-				reversed = true
-			if Input.is_action_pressed("ana"):
+				title = "walk x"
+			if Input.is_action_pressed("kata"): # these are reversed for a reason
 				movement += basis.w
-				title = "walk ana"
-				reversed = false
-			if Input.is_action_pressed("kata"):
+				title = "walk w"
+			if Input.is_action_pressed("ana"):
 				movement -= basis.w
-				title = "walk ana"
-				reversed = true
+				title = "walk w"
 			if Input.is_action_pressed("forward"):
 				movement -= basis.z
-				title = "walk forward"
-				reversed = false
+				title = "walk z"
 			if Input.is_action_pressed("backward"):
 				movement += basis.z
-				title = "walk forward"
-				reversed = true
+				title = "walk z"
 			
 			var step_taken = Vector4.ZERO
 			if movement == Vector4.ZERO:
@@ -164,7 +157,7 @@ func _process(delta):
 			else:
 				step_taken = movement.normalized() * delta * (running_speed if Input.is_action_pressed("run") else speed)
 				position += step_taken
-				play_anim.rpc(title, reversed, 2.0 if Input.is_action_pressed("run") else 1.0)
+				play_anim.rpc(title, 2.0 if Input.is_action_pressed("run") else 1.0)
 				
 				for box: AABT in walls:
 					var normal := box.get_collision_normal_flat(hitbox)
@@ -215,12 +208,12 @@ func _input(event):
 		var rot := Projection.IDENTITY
 		if use_ground_view:
 			if Input.is_action_pressed("4d look"):
-				rot = Basis4D.from_xw(-change.x)
+				rot = Basis4D.from_xw(change.x)
 			else:
-				rot = Basis4D.compose(Basis4D.from_zx(-change.x), Basis4D.from_zw(change.y))
+				rot = Basis4D.compose(Basis4D.from_zx(-change.x), Basis4D.from_zw(-change.y))
 		else:
 			if Input.is_action_pressed("4d look"):
-				rot = Basis4D.compose(Basis4D.from_xw(-change.x), Basis4D.from_zw(change.y))
+				rot = Basis4D.compose(Basis4D.from_xw(change.x), Basis4D.from_zw(-change.y))
 			else:
 				rot = Basis4D.from_zx(-change.x)
 				camera_pitch = clampf(camera_pitch + -change.y, -1.57, 1.57)
@@ -230,12 +223,7 @@ func _input(event):
 
 func _set_camera_basis_from_angle() -> void:
 	if use_ground_view:
-		camera.basis = Projection(
-			Vector4(1, 0, 0, 0),
-			Vector4(0, 0, 0, 1),
-			Vector4(0, 0, 1, 0),
-			Vector4(0, -1, 0, 0),
-		)
+		camera.basis = Basis4D.from_wy(PI * 0.5)
 	else:
 		camera.basis = Basis4D.from_yz(camera_pitch)
 
@@ -356,8 +344,5 @@ func hide_chat():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 @rpc("any_peer", "call_remote", "unreliable_ordered", 19)
-func play_anim(animation_title: String, reversed := false, anim_speed := 1.0):
-	if reversed:
-		anim.play(animation_title, 0.5, -anim_speed, true)
-	else:
-		anim.play(animation_title, 0.5, anim_speed)
+func play_anim(animation_title: String, anim_speed := 1.0):
+	anim.play(animation_title, 0.5, anim_speed)
