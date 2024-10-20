@@ -1,4 +1,4 @@
-[gd_scene load_steps=46 format=3 uid="uid://clanektq2lf1t"]
+[gd_scene load_steps=54 format=3 uid="uid://clanektq2lf1t"]
 
 [ext_resource type="Script" path="res://world.gd" id="1_by7dh"]
 [ext_resource type="PackedScene" uid="uid://pk3y18vt3ck5" path="res://player.tscn" id="1_na2rm"]
@@ -131,6 +131,30 @@ albedo_color = Color(1, 0.427658, 0.932612, 1)
 
 [sub_resource type="WireMaterial4D" id="WireMaterial4D_iaxtn"]
 albedo_color = Color(0, 1, 0.712642, 1)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_xfvsn"]
+size = Vector4(1, 0, 1, 1)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_bgqv0"]
+albedo_color = Color(0.201299, 0.201299, 0.201299, 1)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_bvyht"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_mwl0b"]
+albedo_color = Color(0.55342, 0, 1, 1)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_irl61"]
+albedo_color = Color(0.000554323, 1, 0, 1)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_valcj"]
+albedo_color = Color(0.109804, 0.376471, 1, 1)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_8rrns"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_w682v"]
+albedo_color = Color(1, 0.533333, 0, 1)
 
 [node name="World" type="Node4D"]
 script = ExtResource("1_by7dh")
@@ -381,6 +405,1084 @@ position = Vector4(5.235, 1.5, -3.71, -6.835)
 material_override = SubResource("WireMaterial4D_iaxtn")
 mesh = ExtResource("29_3e3u3")
 script = ExtResource("30_1ni61")
+
+[node name="RubiksTesseract" type="Node4D" parent="."]
+position = Vector4(-5.28, 1, 6.875, -8.385)
+basis = Projection(0.246202, 0, -0.043412, 0, 0, 0.246202, 0, -0.043412, 0.043412, 0, 0.246202, 0, 0, 0.043412, 0, 0.246202)
+
+[node name="WhiteCell" type="Node4D" parent="RubiksTesseract"]
+
+[node name="MeshInstance4D" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D2" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(1.1, 0, 0, 0)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D3" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(-1.1, 0, 0, 0)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D4" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(0, 0, -1.1, 0)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D5" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(1.1, 0, -1.1, 0)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D6" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(-1.1, 0, -1.1, 0)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D7" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(0, 0, 1.1, 0)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D8" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(1.1, 0, 1.1, 0)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D9" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(-1.1, 0, 1.1, 0)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D10" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(0, 0, 0, -1.1)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D11" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(1.1, 0, 0, -1.1)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D12" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(-1.1, 0, 0, -1.1)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D13" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(0, 0, -1.1, -1.1)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D14" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(1.1, 0, -1.1, -1.1)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D15" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(-1.1, 0, -1.1, -1.1)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D16" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(0, 0, 1.1, -1.1)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D17" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(1.1, 0, 1.1, -1.1)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D18" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(-1.1, 0, 1.1, -1.1)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D19" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(0, 0, 0, 1.1)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D20" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(1.1, 0, 0, 1.1)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D21" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(-1.1, 0, 0, 1.1)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D22" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(0, 0, -1.1, 1.1)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D23" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(1.1, 0, -1.1, 1.1)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D24" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(-1.1, 0, -1.1, 1.1)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D25" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(0, 0, 1.1, 1.1)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D26" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(1.1, 0, 1.1, 1.1)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D27" type="MeshInstance4D" parent="RubiksTesseract/WhiteCell"]
+position = Vector4(-1.1, 0, 1.1, 1.1)
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="BlackCell" type="Node4D" parent="RubiksTesseract"]
+position = Vector4(0, 3.2, 0, 0)
+
+[node name="MeshInstance4D" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D2" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(1.1, 0, 0, 0)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D3" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(-1.1, 0, 0, 0)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D4" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(0, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D5" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(1.1, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D6" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(-1.1, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D7" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(0, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D8" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(1.1, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D9" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(-1.1, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D10" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(0, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D11" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(1.1, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D12" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(-1.1, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D13" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(0, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D14" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(1.1, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D15" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(-1.1, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D16" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(0, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D17" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(1.1, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D18" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(-1.1, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D19" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(0, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D20" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(1.1, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D21" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(-1.1, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D22" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(0, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D23" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(1.1, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D24" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(-1.1, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D25" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(0, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D26" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(1.1, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D27" type="MeshInstance4D" parent="RubiksTesseract/BlackCell"]
+position = Vector4(-1.1, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_bgqv0")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="YellowCell" type="Node4D" parent="RubiksTesseract"]
+position = Vector4(0, 1.6, 1.6, 0)
+basis = Projection(1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1)
+
+[node name="MeshInstance4D" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D2" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(1.1, 0, 0, 0)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D3" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(-1.1, 0, 0, 0)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D4" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(0, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D5" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(1.1, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D6" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(-1.1, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D7" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(0, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D8" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(1.1, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D9" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(-1.1, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D10" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(0, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D11" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(1.1, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D12" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(-1.1, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D13" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(0, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D14" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(1.1, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D15" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(-1.1, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D16" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(0, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D17" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(1.1, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D18" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(-1.1, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D19" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(0, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D20" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(1.1, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D21" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(-1.1, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D22" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(0, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D23" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(1.1, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D24" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(-1.1, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D25" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(0, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D26" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(1.1, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D27" type="MeshInstance4D" parent="RubiksTesseract/YellowCell"]
+position = Vector4(-1.1, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_bvyht")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="PurpleCell" type="Node4D" parent="RubiksTesseract"]
+position = Vector4(0, 1.6, -1.6, 0)
+basis = Projection(1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1)
+
+[node name="MeshInstance4D" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D2" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(1.1, 0, 0, 0)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D3" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(-1.1, 0, 0, 0)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D4" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(0, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D5" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(1.1, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D6" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(-1.1, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D7" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(0, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D8" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(1.1, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D9" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(-1.1, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D10" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(0, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D11" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(1.1, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D12" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(-1.1, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D13" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(0, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D14" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(1.1, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D15" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(-1.1, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D16" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(0, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D17" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(1.1, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D18" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(-1.1, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D19" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(0, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D20" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(1.1, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D21" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(-1.1, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D22" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(0, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D23" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(1.1, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D24" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(-1.1, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D25" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(0, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D26" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(1.1, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D27" type="MeshInstance4D" parent="RubiksTesseract/PurpleCell"]
+position = Vector4(-1.1, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_mwl0b")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="GreenCell" type="Node4D" parent="RubiksTesseract"]
+position = Vector4(-1.6, 1.6, 0, 0)
+basis = Projection(-4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+
+[node name="MeshInstance4D" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D2" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(1.1, 0, 0, 0)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D3" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(-1.1, 0, 0, 0)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D4" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(0, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D5" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(1.1, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D6" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(-1.1, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D7" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(0, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D8" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(1.1, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D9" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(-1.1, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D10" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(0, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D11" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(1.1, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D12" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(-1.1, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D13" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(0, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D14" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(1.1, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D15" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(-1.1, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D16" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(0, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D17" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(1.1, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D18" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(-1.1, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D19" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(0, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D20" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(1.1, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D21" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(-1.1, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D22" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(0, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D23" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(1.1, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D24" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(-1.1, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D25" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(0, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D26" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(1.1, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D27" type="MeshInstance4D" parent="RubiksTesseract/GreenCell"]
+position = Vector4(-1.1, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_irl61")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="BlueCell" type="Node4D" parent="RubiksTesseract"]
+position = Vector4(1.6, 1.6, 0, 0)
+basis = Projection(-4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+
+[node name="MeshInstance4D" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D2" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(1.1, 0, 0, 0)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D3" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(-1.1, 0, 0, 0)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D4" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(0, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D5" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(1.1, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D6" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(-1.1, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D7" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(0, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D8" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(1.1, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D9" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(-1.1, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D10" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(0, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D11" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(1.1, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D12" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(-1.1, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D13" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(0, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D14" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(1.1, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D15" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(-1.1, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D16" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(0, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D17" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(1.1, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D18" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(-1.1, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D19" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(0, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D20" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(1.1, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D21" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(-1.1, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D22" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(0, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D23" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(1.1, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D24" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(-1.1, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D25" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(0, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D26" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(1.1, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D27" type="MeshInstance4D" parent="RubiksTesseract/BlueCell"]
+position = Vector4(-1.1, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_valcj")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="RedCell" type="Node4D" parent="RubiksTesseract"]
+position = Vector4(0, 1.6, 0, 1.6)
+basis = Projection(-4.37114e-08, 1, 0, 0, 4.37114e-08, 1.91069e-15, 0, -1, 0, 0, 1, 0, -1, -4.37114e-08, 0, -4.37114e-08)
+
+[node name="MeshInstance4D" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D2" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(1.1, 0, 0, 0)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D3" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(-1.1, 0, 0, 0)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D4" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(0, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D5" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(1.1, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D6" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(-1.1, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D7" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(0, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D8" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(1.1, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D9" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(-1.1, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D10" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(0, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D11" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(1.1, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D12" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(-1.1, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D13" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(0, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D14" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(1.1, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D15" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(-1.1, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D16" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(0, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D17" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(1.1, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D18" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(-1.1, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D19" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(0, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D20" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(1.1, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D21" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(-1.1, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D22" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(0, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D23" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(1.1, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D24" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(-1.1, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D25" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(0, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D26" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(1.1, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D27" type="MeshInstance4D" parent="RubiksTesseract/RedCell"]
+position = Vector4(-1.1, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_8rrns")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="OrangeCell" type="Node4D" parent="RubiksTesseract"]
+position = Vector4(0, 1.6, 0, -1.6)
+basis = Projection(-4.37114e-08, 1, 0, 0, 4.37114e-08, 1.91069e-15, 0, -1, 0, 0, 1, 0, -1, -4.37114e-08, 0, -4.37114e-08)
+
+[node name="MeshInstance4D" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D2" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(1.1, 0, 0, 0)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D3" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(-1.1, 0, 0, 0)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D4" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(0, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D5" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(1.1, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D6" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(-1.1, 0, -1.1, 0)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D7" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(0, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D8" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(1.1, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D9" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(-1.1, 0, 1.1, 0)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D10" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(0, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D11" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(1.1, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D12" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(-1.1, 0, 0, -1.1)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D13" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(0, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D14" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(1.1, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D15" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(-1.1, 0, -1.1, -1.1)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D16" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(0, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D17" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(1.1, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D18" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(-1.1, 0, 1.1, -1.1)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D19" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(0, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D20" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(1.1, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D21" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(-1.1, 0, 0, 1.1)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D22" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(0, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D23" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(1.1, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D24" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(-1.1, 0, -1.1, 1.1)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D25" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(0, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D26" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(1.1, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
+
+[node name="MeshInstance4D27" type="MeshInstance4D" parent="RubiksTesseract/OrangeCell"]
+position = Vector4(-1.1, 0, 1.1, 1.1)
+material_override = SubResource("WireMaterial4D_w682v")
+mesh = SubResource("BoxWireMesh4D_xfvsn")
 
 [connection signal="pressed" from="UI/Control/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="UI/Control/Host" to="." method="_on_host_pressed"]
