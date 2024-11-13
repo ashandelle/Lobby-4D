@@ -130,9 +130,10 @@ func pencil():
 	if Input.is_action_just_pressed("click") and tool == 0:
 		mouseDown = get_global_mouse_position()
 	if Input.is_action_just_released("click") and tool == 0:
-		drawnElements.append(0)
-		drawnLines.append(mouseDown)
-		drawnLines.append(get_global_mouse_position())
+		if mouseDown.distance_to(get_global_mouse_position()) > 0.5:
+			drawnElements.append(0)
+			drawnLines.append(mouseDown)
+			drawnLines.append(get_global_mouse_position())
 	
 	if Input.is_action_just_pressed("click") and tool == 1:
 		currentPoly.append(get_global_mouse_position())
@@ -158,6 +159,9 @@ func pencil():
 	
 	if Input.is_action_pressed("click") and tool == 0:
 		line(mouseDown, get_global_mouse_position(), 0)
+	
+	if Input.is_action_just_pressed("ui_cancel"):
+		currentPoly = []
 
 func screen_space_to_model_space(point: Vector4):
 	var transformed_point = (point * Vector4(1.0 / 125.0, 1.0 / 125.0, 0.0, 0.0)) - Vector4(0.5, 0.5, 0.0, 0.0)
