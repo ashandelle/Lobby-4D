@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cikpk5hq0f0lc"
+path="res://.godot/imported/Aria Geometry (With Geometry).mp3-c00041406cbc129fb5ae6f59e5eaaaba.mp3str"
+
+[deps]
+
+source_file="res://Music/Aria Geometry (With Geometry).mp3"
+dest_files=["res://.godot/imported/Aria Geometry (With Geometry).mp3-c00041406cbc129fb5ae6f59e5eaaaba.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
