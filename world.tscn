@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3 uid="uid://clanektq2lf1t"]
+[gd_scene load_steps=50 format=3 uid="uid://clanektq2lf1t"]
 
 [ext_resource type="Script" path="res://world.gd" id="1_by7dh"]
 [ext_resource type="PackedScene" uid="uid://pk3y18vt3ck5" path="res://player.tscn" id="1_na2rm"]
@@ -30,6 +30,7 @@
 [ext_resource type="Script" path="res://planar_tesseract.gd" id="27_4eb1m"]
 [ext_resource type="ArrayWireMesh4D" path="res://600-cell.tres" id="29_3e3u3"]
 [ext_resource type="Script" path="res://600_cell.gd" id="30_1ni61"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://bglqxx2e5wj8m" path="res://Spherinder.tres" id="31_wda60"]
 
 [sub_resource type="Theme" id="Theme_rajfs"]
 default_font = ExtResource("5_dy8ge")
@@ -405,6 +406,15 @@ mesh = SubResource("BoxWireMesh4D_pa8s0")
 [node name="Desk" type="MeshInstance4D" parent="3DRoom"]
 position = Vector4(2.95, 0.85, -2.45, 0)
 mesh = SubResource("BoxWireMesh4D_7am5h")
+
+[node name="Spherinder" type="MeshInstance4D" parent="."]
+position = Vector4(-4.09, 0.5, 2.785, -6.11)
+basis = Projection(1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1)
+mesh = ExtResource("31_wda60")
+
+[node name="AABT" type="Node4D" parent="Spherinder"]
+script = ExtResource("23_hebeu")
+size = Vector4(1, 1, 1, 1)
 
 [connection signal="pressed" from="UI/Control/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="UI/Control/Host" to="." method="_on_host_pressed"]
