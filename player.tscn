@@ -300,51 +300,51 @@ mesh = ExtResource("4_qs6na")
 position = Vector4(0, 0.906, 0, 0)
 mesh = SubResource("BoxWireMesh4D_5jhw1")
 
-[node name="LeftArm" type="Node4D" parent="Visual"]
+[node name="LeftKataArm" type="Node4D" parent="Visual"]
 position = Vector4(0, 0.219, 0, 0)
 basis = Projection(-4.37114e-08, 0, -1, 0, 0, 1, 0, 0, 1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
 
-[node name="Shoulder" type="Node4D" parent="Visual/LeftArm"]
-position = Vector4(0, 0, -0.2, 0)
-basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.984808, 0, 0, 0.984808, 0.173648, 0, 0, 0, 0, 1)
+[node name="Shoulder" type="Node4D" parent="Visual/LeftKataArm"]
+position = Vector4(0, 0, -0.2, -0.2)
+basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, -0.696364, 0, 0.984808, 0.122788, 0.122788, 0, 0, -0.707107, 0.707107)
 
-[node name="ArmMesh" type="MeshInstance4D" parent="Visual/LeftArm/Shoulder"]
+[node name="ArmMesh" type="MeshInstance4D" parent="Visual/LeftKataArm/Shoulder"]
 position = Vector4(0, 0, -0.3, 0)
 mesh = SubResource("BoxWireMesh4D_rob6s")
 
-[node name="RightArm" type="Node4D" parent="Visual"]
+[node name="RightAnaArm" type="Node4D" parent="Visual"]
 position = Vector4(0, 0.219, 0, 0)
 basis = Projection(-4.37114e-08, 0, 1, 0, 0, 1, 0, 0, -1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
 
-[node name="Shoulder" type="Node4D" parent="Visual/RightArm"]
-position = Vector4(0, 0, -0.2, 0)
-basis = Projection(-1, -1.51808e-08, 8.60946e-08, 0, 8.74228e-08, -0.173648, 0.984808, 0, 0, 0.984808, 0.173648, 0, 0, 0, 0, 1)
+[node name="Shoulder" type="Node4D" parent="Visual/RightAnaArm"]
+position = Vector4(0, 0, -0.2, 0.2)
+basis = Projection(-1, 0, 6.18172e-08, 6.18172e-08, 0, -0.173648, 0.696364, -0.696364, 0, 0.984808, 0.122788, -0.122788, 8.74228e-08, 0, 0.707107, 0.707107)
 
-[node name="ArmMesh" type="MeshInstance4D" parent="Visual/RightArm/Shoulder"]
+[node name="ArmMesh" type="MeshInstance4D" parent="Visual/RightAnaArm/Shoulder"]
 position = Vector4(0, 0, -0.3, 0)
 mesh = SubResource("BoxWireMesh4D_rob6s")
 
-[node name="AnaArm" type="Node4D" parent="Visual"]
+[node name="RightKataArm" type="Node4D" parent="Visual"]
 position = Vector4(0, 0.219, 0, 0)
 basis = Projection(-4.37114e-08, 0, -1, 0, 0, 1, 0, 0, -4.37114e-08, 0, 1.91069e-15, 1, -1, 0, 4.37114e-08, -4.37114e-08)
 
-[node name="Shoulder" type="Node4D" parent="Visual/AnaArm"]
-position = Vector4(0, 0, -0.2, 0)
-basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.984808, 0, 0, 0.984808, 0.173648, 0, 0, 0, 0, 1)
+[node name="Shoulder" type="Node4D" parent="Visual/RightKataArm"]
+position = Vector4(0, 0, -0.2, -0.2)
+basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, -0.696364, 0, 0.984808, 0.122788, 0.122788, 0, 0, -0.707107, 0.707107)
 
-[node name="ArmMesh" type="MeshInstance4D" parent="Visual/AnaArm/Shoulder"]
+[node name="ArmMesh" type="MeshInstance4D" parent="Visual/RightKataArm/Shoulder"]
 position = Vector4(0, 0, -0.3, 0)
 mesh = SubResource("BoxWireMesh4D_rob6s")
 
-[node name="KataArm" type="Node4D" parent="Visual"]
+[node name="LeftAnaArm" type="Node4D" parent="Visual"]
 position = Vector4(0, 0.219, 0, 0)
 basis = Projection(-1.19249e-08, 0, 1, 1.38943e-15, 0, 1, 0, 0, 4.37114e-08, 0, 1.91069e-15, -1, -1, 0, -1.19249e-08, -4.37114e-08)
 
-[node name="Shoulder" type="Node4D" parent="Visual/KataArm"]
-position = Vector4(0, 0, -0.2, 0)
-basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.984808, 0, 0, 0.984808, 0.173648, 0, 0, 0, 0, 1)
+[node name="Shoulder" type="Node4D" parent="Visual/LeftAnaArm"]
+position = Vector4(0, 0, -0.2, 0.2)
+basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, 0.696364, 0, 0.984808, 0.122788, -0.122788, 0, 0, 0.707107, 0.707107)
 
-[node name="ArmMesh" type="MeshInstance4D" parent="Visual/KataArm/Shoulder"]
+[node name="ArmMesh" type="MeshInstance4D" parent="Visual/LeftAnaArm/Shoulder"]
 position = Vector4(0, 0, -0.3, 0)
 mesh = SubResource("BoxWireMesh4D_rob6s")
 

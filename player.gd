@@ -2,10 +2,10 @@ class_name Player extends Node4D
 
 @onready var camera: Camera4D = $Camera4D
 
-@onready var left_shoulder = $Visual/LeftArm/Shoulder
-@onready var right_shoulder = $Visual/RightArm/Shoulder
-@onready var ana_shoulder = $Visual/AnaArm/Shoulder
-@onready var kata_shoulder = $Visual/KataArm/Shoulder
+@onready var left_kata_shoulder = $Visual/LeftKataArm/Shoulder
+@onready var left_ana_shoulder = $Visual/LeftAnaArm/Shoulder
+@onready var right_ana_shoulder = $Visual/RightAnaArm/Shoulder
+@onready var right_kata_shoulder = $Visual/RightKataArm/Shoulder
 
 @export var speed := 4.0 # changing this won't change the speed, as it's set every frame somewhere around line 80.
 
@@ -196,10 +196,10 @@ func _process(delta):
 	else:
 		shoulder_angle = (sin(time * 1.5) * 0.05) + -1.35
 	
-	left_shoulder.rotation.position.x = shoulder_angle
-	right_shoulder.rotation.position.x = shoulder_angle
-	ana_shoulder.rotation.position.x = shoulder_angle
-	kata_shoulder.rotation.position.x = shoulder_angle
+	left_ana_shoulder.rotation.position.x = shoulder_angle
+	right_ana_shoulder.rotation.position.x = shoulder_angle
+	left_kata_shoulder.rotation.position.x = shoulder_angle
+	right_kata_shoulder.rotation.position.x = shoulder_angle
 
 
 func _input(event):
