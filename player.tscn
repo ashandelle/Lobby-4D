@@ -1,10 +1,9 @@
-[gd_scene load_steps=17 format=3 uid="uid://pk3y18vt3ck5"]
+[gd_scene load_steps=16 format=3 uid="uid://pk3y18vt3ck5"]
 
 [ext_resource type="Script" path="res://player.gd" id="1_til5d"]
 [ext_resource type="ArrayWireMesh4D" path="res://Sphere.tres" id="2_b5sqb"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://da7qvo7wp2dtp" path="res://Bowl Mouth.tres" id="4_qs6na"]
 [ext_resource type="FontFile" uid="uid://df15ioou5vlv6" path="res://Helvetica.ttf" id="4_va2iu"]
-[ext_resource type="PackedScene" uid="uid://c3lq6rvlmja4u" path="res://label_4d.tscn" id="5_yxi3q"]
 [ext_resource type="Script" path="res://aabt.gd" id="6_in4ig"]
 
 [sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_sjp0u"]
@@ -410,13 +409,18 @@ theme_override_font_sizes/font_size = 128
 placeholder_text = "Enter your username"
 max_length = 16
 
-[node name="Label" type="Label" parent="UI"]
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="LabelContainer" type="Node2D" parent="UI"]
 
-[node name="UsernameLabel" parent="." instance=ExtResource("5_yxi3q")]
-position = Vector4(0, 2, 0, 0)
-text = "Player"
+[node name="UsernameLabel" type="Label" parent="UI/LabelContainer"]
+offset_left = -141.0
+offset_top = -12.0
+offset_right = 141.0
+offset_bottom = 11.0
+theme_override_fonts/font = ExtResource("4_va2iu")
+theme_override_font_sizes/font_size = 64
+text = "wwwwwwwWWwwwwwww"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Hitbox" type="Node4D" parent="." groups=["colliders"]]
 position = Vector4(0, 0.813, 0, 0)

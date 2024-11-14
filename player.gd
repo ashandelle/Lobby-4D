@@ -33,7 +33,8 @@ var camera_pitch: float = 0.0
 
 @export var username := "Player"
 
-@onready var username_label = $UsernameLabel
+@onready var username_label = $UI/LabelContainer/UsernameLabel
+@onready var username_container = $UI/LabelContainer
 @onready var username_selector = $UI/UsernameMenu/UsernameSelector
 @onready var username_menu = $UI/UsernameMenu
 
@@ -181,13 +182,24 @@ func _process(delta):
 	else:
 		if username_label.text != username:
 			username_label.text = username
-			username_label.update_mesh()
 			visible = true
 		
 		if focusing:
 			eyes.scale.y = lerp(eyes.scale.y, 0.5, 1.0 - pow(2.0, -delta / 0.025))
 		else:
 			eyes.scale.y = lerp(eyes.scale.y, 1.0, 1.0 - pow(2.0, -delta / 0.025))
+		
+		var current_camera := RenderingServer4D.get_current_camera(get_viewport())
+		if current_camera:
+			if current_camera.is_position_behind(global_position + (Vector4.UP * 2)):
+				username_label.visible = false
+			else:
+				username_label.visible = true
+				var label_position = current_camera.world_to_viewport(global_position + (Vector4.UP * 2))
+				var viewport_size = get_viewport().size
+				username_container.position = (label_position / Vector2(viewport_size)) * Vector2(2560.0, 1440.0)
+				username_container.scale.x = 1.0 * (current_camera.focal_length_4d / current_camera.global_position.distance_to(global_position + (Vector4.UP * 2)))
+				username_container.scale.y = username_container.scale.x
 	
 	var time = float(Time.get_ticks_msec() + (multiplayer.get_unique_id() % 1000)) / 1000.0
 	
