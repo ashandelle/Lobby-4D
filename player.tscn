@@ -410,6 +410,10 @@ theme_override_font_sizes/font_size = 128
 placeholder_text = "Enter your username"
 max_length = 16
 
+[node name="Label" type="Label" parent="UI"]
+offset_right = 40.0
+offset_bottom = 23.0
+
 [node name="UsernameLabel" parent="." instance=ExtResource("5_yxi3q")]
 position = Vector4(0, 2, 0, 0)
 text = "Player"

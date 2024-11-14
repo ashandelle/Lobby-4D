@@ -22,7 +22,4 @@ func _ready():
 	Model.specific_subdivide(room, 8, 12)
 	Model.specific_subdivide(room, 11, 12)
 	
-	Model.extrude(room, 0.1)
-	Model.move_model(room, Vector4.KATA * 0.05)
-	
 	mesh = room
