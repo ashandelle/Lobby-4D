@@ -248,7 +248,6 @@ func _on_username_selector_text_submitted(new_text):
 		locked = false
 		ChatSystem.visible = true
 		send_message.rpc("[color=yellow]" + username + " has joined the game.[/color]")
-		get_parent().get_child(0).stop()
 
 @rpc("any_peer", "call_local", "reliable")
 func send_message(message: String, exclude_self = false):
