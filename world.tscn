@@ -1,4 +1,4 @@
-[gd_scene load_steps=64 format=4 uid="uid://clanektq2lf1t"]
+[gd_scene load_steps=69 format=4 uid="uid://clanektq2lf1t"]
 
 [ext_resource type="Script" path="res://world.gd" id="1_by7dh"]
 [ext_resource type="PackedScene" uid="uid://pk3y18vt3ck5" path="res://player.tscn" id="1_na2rm"]
@@ -34,6 +34,8 @@
 [ext_resource type="Script" path="res://back.gd" id="32_tq3bv"]
 [ext_resource type="Script" path="res://3d_room.gd" id="32_y5gep"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://dtjj33r8x7w8s" path="res://low poly human.off" id="33_jk6yq"]
+[ext_resource type="PackedScene" uid="uid://ba68s6vubcjrb" path="res://radio.tscn" id="35_e0e81"]
+[ext_resource type="AudioStream" uid="uid://m374qeemojc7" path="res://Through What.mp3" id="36_chain"]
 
 [sub_resource type="Theme" id="Theme_rajfs"]
 default_font = ExtResource("5_dy8ge")
@@ -186,6 +188,16 @@ size = Vector4(0.1, 0.8, 0.1, 0.1)
 
 [sub_resource type="WireMaterial4D" id="WireMaterial4D_ew2k7"]
 
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_k6f4i"]
+line_thickness = 2.0
+albedo_color = Color(0.513577, 0.257268, 0.0473807, 1)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_w66vp"]
+size = Vector4(0.8, 0.1, 0.8, 0.8)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_3iund"]
+size = Vector4(0.1, 1, 0.1, 0.1)
+
 [node name="World" type="Node4D"]
 script = ExtResource("1_by7dh")
 player_scene = ExtResource("1_na2rm")
@@ -215,6 +227,7 @@ offset_right = 1564.0
 offset_bottom = 1397.0
 theme_override_fonts/font = ExtResource("5_dy8ge")
 theme_override_font_sizes/font_size = 128
+text = "50.53.12.103"
 placeholder_text = "IP Address"
 
 [node name="Join" type="Button" parent="UI/Control"]
@@ -245,6 +258,7 @@ offset_right = 1560.0
 offset_bottom = 1203.0
 theme = SubResource("Theme_rajfs")
 max_value = 9999.0
+value = 7283.0
 prefix = "Port:"
 
 [node name="Explanation" type="Label" parent="UI/Control"]
@@ -573,6 +587,59 @@ mesh = ExtResource("31_wda60")
 [node name="AABT" type="Node4D" parent="Spherinder"]
 script = ExtResource("23_hebeu")
 size = Vector4(1, 1, 1, 1)
+
+[node name="Radio" parent="." instance=ExtResource("35_e0e81")]
+position = Vector4(-4.26, 1.2, 43.06, -5.305)
+song = ExtResource("36_chain")
+
+[node name="Table2" type="MeshInstance4D" parent="."]
+position = Vector4(-4.26, 1.05, 43.06, -5.305)
+material_override = SubResource("WireMaterial4D_k6f4i")
+mesh = SubResource("BoxWireMesh4D_w66vp")
+
+[node name="Leg1" type="MeshInstance4D" parent="Table2"]
+position = Vector4(0.35, -0.55, 0.35, 0.35)
+material_override = SubResource("WireMaterial4D_k6f4i")
+mesh = SubResource("BoxWireMesh4D_3iund")
+
+[node name="Leg2" type="MeshInstance4D" parent="Table2"]
+position = Vector4(0.35, -0.55, -0.35, -0.35)
+material_override = SubResource("WireMaterial4D_k6f4i")
+mesh = SubResource("BoxWireMesh4D_3iund")
+
+[node name="Leg3" type="MeshInstance4D" parent="Table2"]
+position = Vector4(-0.35, -0.55, 0.35, -0.35)
+material_override = SubResource("WireMaterial4D_k6f4i")
+mesh = SubResource("BoxWireMesh4D_3iund")
+
+[node name="Leg4" type="MeshInstance4D" parent="Table2"]
+position = Vector4(-0.35, -0.55, -0.35, 0.35)
+material_override = SubResource("WireMaterial4D_k6f4i")
+mesh = SubResource("BoxWireMesh4D_3iund")
+
+[node name="Leg5" type="MeshInstance4D" parent="Table2"]
+position = Vector4(-0.35, -0.55, 0.35, 0.35)
+material_override = SubResource("WireMaterial4D_k6f4i")
+mesh = SubResource("BoxWireMesh4D_3iund")
+
+[node name="Leg6" type="MeshInstance4D" parent="Table2"]
+position = Vector4(0.35, -0.55, 0.35, -0.35)
+material_override = SubResource("WireMaterial4D_k6f4i")
+mesh = SubResource("BoxWireMesh4D_3iund")
+
+[node name="Leg7" type="MeshInstance4D" parent="Table2"]
+position = Vector4(0.35, -0.55, -0.35, 0.35)
+material_override = SubResource("WireMaterial4D_k6f4i")
+mesh = SubResource("BoxWireMesh4D_3iund")
+
+[node name="Leg8" type="MeshInstance4D" parent="Table2"]
+position = Vector4(-0.35, -0.55, -0.35, -0.35)
+material_override = SubResource("WireMaterial4D_k6f4i")
+mesh = SubResource("BoxWireMesh4D_3iund")
+
+[node name="Label4D" parent="Table2" instance=ExtResource("22_frvbh")]
+position = Vector4(-1, 1.5, 0, 0)
+text = "In 4D, volume falls off with the inverse cube, so this radio gets very quiet very quickly. This song was made by my friend, it's a parody of two awful videos spreading misinformation about higher dimensions. Also, the position in the song is not synced across the network unfortunately."
 
 [connection signal="pressed" from="UI/Control/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="UI/Control/Host" to="." method="_on_host_pressed"]
