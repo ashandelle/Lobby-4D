@@ -237,6 +237,7 @@ offset_right = 2002.0
 offset_bottom = 1397.0
 theme_override_fonts/font = ExtResource("5_dy8ge")
 theme_override_font_sizes/font_size = 128
+disabled = true
 text = "Join"
 
 [node name="Host" type="Button" parent="UI/Control"]
@@ -269,8 +270,59 @@ theme_override_fonts/font = ExtResource("5_dy8ge")
 theme_override_font_sizes/font_size = 64
 text = "To host a server: Make sure you have a port forwarded on your router. Type that port in. Then find your public IP address, you can do this by searching \"what's my IP\" on google. You don't need to enter in this IP, but share the IP and the port with anyone you want to join you. Press Host.
 
-To join a server: Ask the host for the port and IP and enter them in. Press Join."
+To join a server: Ask the host for the port and IP and enter them in. Press Join.
+
+Singleplayer: To play singleplayer, just press host, the IP and port don't matter in that case."
 autowrap_mode = 3
+
+[node name="FailScreen" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 2560.0
+offset_bottom = 1440.0
+
+[node name="Background" type="ColorRect" parent="UI/FailScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.567887, 0.0929079, 0.078534, 1)
+
+[node name="Explanation" type="Label" parent="UI/FailScreen"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 32.0
+offset_right = 2514.0
+offset_bottom = 97.0
+theme_override_fonts/font = ExtResource("5_dy8ge")
+theme_override_font_sizes/font_size = 128
+text = "Invalid IP or something, I don't know! All I know is that it failed to connect to a server. Make sure your friend has their server open, and that you have the IP and Port correct."
+autowrap_mode = 3
+
+[node name="ErrorLabel" type="Label" parent="UI/FailScreen"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 871.0
+offset_right = 2514.0
+offset_bottom = 1128.0
+theme_override_fonts/font = ExtResource("5_dy8ge")
+theme_override_font_sizes/font_size = 256
+text = "ERROR: 20"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="UI/FailScreen"]
+layout_mode = 0
+offset_left = 998.0
+offset_top = 1284.0
+offset_right = 1582.0
+offset_bottom = 1423.0
+theme_override_fonts/font = ExtResource("5_dy8ge")
+theme_override_font_sizes/font_size = 64
+text = "Back to menu"
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
 _spawnable_scenes = PackedStringArray("res://player.tscn")
@@ -639,5 +691,7 @@ mesh = SubResource("BoxWireMesh4D_3iund")
 position = Vector4(-1, 1.5, 0, 0)
 text = "In 4D, volume falls off with the inverse cube, so this radio gets very quiet very quickly. This song was made by my friend, it's a parody of two awful videos spreading misinformation about higher dimensions. Also, the position in the song is not synced across the network unfortunately."
 
+[connection signal="text_changed" from="UI/Control/IPAddress" to="." method="_on_ip_address_text_changed"]
 [connection signal="pressed" from="UI/Control/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="UI/Control/Host" to="." method="_on_host_pressed"]
+[connection signal="button_down" from="UI/FailScreen/Back" to="." method="_on_back_button_down"]

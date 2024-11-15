@@ -73,6 +73,17 @@ func hide_ui():
 	ui.visible = false
 
 func _on_join_pressed():
-	peer.create_client(ip_line.text, port_box.value)
-	multiplayer.multiplayer_peer = peer
-	hide_ui()
+	var error = peer.create_client(ip_line.text, port_box.value)
+	if error == OK:
+		multiplayer.multiplayer_peer = peer
+		hide_ui()
+	else:
+		$UI/FailScreen/ErrorLabel.text = "ERROR: " + str(error)
+		$UI/FailScreen.show()
+
+
+func _on_ip_address_text_changed(new_text):
+	$UI/Control/Join.disabled = false
+
+func _on_back_button_down():
+	$UI/FailScreen.hide()
