@@ -27,6 +27,18 @@ var in_chat := false
 
 var camera_pitch: float = 0.0
 
+var ground_plane_visualizer := false
+
+@onready var ground_plane = $UI/GroundPlane
+
+enum crosshair_modes {
+	OFF,
+	GROUND_VIEW_ONLY,
+	ALWAYS
+}
+
+var crosshair_mode: crosshair_modes = crosshair_modes.OFF
+
 @export var use_ground_view := false
 
 @export var flapping_arms := 0.0
@@ -37,6 +49,7 @@ var camera_pitch: float = 0.0
 @onready var username_container = $UI/LabelContainer
 @onready var username_selector = $UI/UsernameMenu/UsernameSelector
 @onready var username_menu = $UI/UsernameMenu
+@onready var crosshair = $UI/Crosshair
 
 @onready var head = $Camera4D/Head
 
@@ -139,11 +152,11 @@ func _process(delta):
 			if Input.is_action_pressed("left"):
 				movement -= basis.x
 				title = "walk x"
-			if Input.is_action_pressed("kata"): # these are reversed for a reason
-				movement += basis.w
+			if Input.is_action_pressed("kata"):
+				movement -= basis.w
 				title = "walk w"
 			if Input.is_action_pressed("ana"):
-				movement -= basis.w
+				movement += basis.w
 				title = "walk w"
 			if Input.is_action_pressed("forward"):
 				movement -= basis.z
@@ -179,7 +192,20 @@ func _process(delta):
 				else:
 					DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
 					Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		
+		match crosshair_mode:
+			crosshair_modes.OFF:
+				crosshair.hide()
+			crosshair_modes.GROUND_VIEW_ONLY:
+				crosshair.visible = use_ground_view
+			crosshair_modes.ALWAYS:
+				crosshair.show()
+		
+		ground_plane.visible = use_ground_view and ground_plane_visualizer
 	else:
+		crosshair.hide()
+		ground_plane.hide()
+		
 		if username_label.text != username:
 			username_label.text = username
 			visible = true
@@ -220,12 +246,12 @@ func _input(event):
 		var rot := Projection.IDENTITY
 		if use_ground_view:
 			if Input.is_action_pressed("4d look"):
-				rot = Basis4D.from_xw(change.x)
+				rot = Basis4D.from_xw(-change.x)
 			else:
-				rot = Basis4D.compose(Basis4D.from_zx(-change.x), Basis4D.from_zw(-change.y))
+				rot = Basis4D.compose(Basis4D.from_zx(-change.x), Basis4D.from_zw(change.y))
 		else:
 			if Input.is_action_pressed("4d look"):
-				rot = Basis4D.compose(Basis4D.from_xw(change.x), Basis4D.from_zw(-change.y))
+				rot = Basis4D.compose(Basis4D.from_xw(-change.x), Basis4D.from_zw(change.y))
 			else:
 				rot = Basis4D.from_zx(-change.x)
 				camera_pitch = clampf(camera_pitch + -change.y, -1.57, 1.57)
@@ -235,9 +261,13 @@ func _input(event):
 
 func _set_camera_basis_from_angle() -> void:
 	if use_ground_view:
-		camera.basis = Basis4D.from_wy(PI * 0.5)
+		camera.basis = Basis4D.from_wy(PI * -0.5)
+		camera.w_fade_color_negative = Color(1.0, 0.5, 0.0)
+		camera.w_fade_color_positive = Color(0.0, 0.5, 1.0)
 	else:
 		camera.basis = Basis4D.from_yz(camera_pitch)
+		camera.w_fade_color_negative = Color(0.0, 0.5, 1.0)
+		camera.w_fade_color_positive = Color(1.0, 0.5, 0.0)
 
 
 func _on_tree_entered():
@@ -285,7 +315,7 @@ func _chat_message_entered(new_text: String):
 			
 			match command:
 				"help":
-					send_message("[color=green]Commands and their output are only visible to you. Here are all of the commands:\ntoggle_depth_fade - toggles whether far away objects fade out or not\ndepth_start - sets the distance at which depth fading begins\nusername - sets your username\nfar - sets how far you can see if depth fading is enabled[/color]")
+					send_message("[color=green]Commands and their output are only visible to you. Here are all of the commands:\ntoggle_depth_fade - toggles whether far away objects fade out or not\ndepth_start - sets the distance at which depth fading begins\nusername - sets your username\nfar - sets how far you can see if depth fading is enabled\ncrosshair - type a number afterward as the argument. 0 is off, 2 is always visible, 1 is only in ground view.\ntoggle_ground_plane - shows a red line in ground view that helps you line things up.[/color]")
 				"toggle_depth_fade":
 					camera.depth_fade = !camera.depth_fade
 					send_message("[color=green]Depth fade set to " + str(camera.depth_fade) + "![/color]")
@@ -325,6 +355,16 @@ func _chat_message_entered(new_text: String):
 							send_message("[color=red]Could not find " + target + ". Typo perhaps?[/color]")
 					else:
 						send_message("[color=red]Only the host can kick players![/color]")
+				"crosshair":
+					var typed_integer := int(line.substr(first_space + 1))
+					if typed_integer >= 0 and typed_integer <= 2:
+						crosshair_mode = typed_integer
+						send_message("[color=green]Crosshair mode set.[/color]")
+					else:
+						send_message("[color=red]Invalid integer, see /help.[/color]")
+				"toggle_ground_plane":
+					ground_plane_visualizer = !ground_plane_visualizer
+					send_message("[color=green]\"Show ground plane\" set to " + str(ground_plane_visualizer) + ".[/color]")
 				_:
 					send_message("[color=red]Error: unrecognized command \"" + command + "\". Consider using /help for the command list.[/color]")
 		else:

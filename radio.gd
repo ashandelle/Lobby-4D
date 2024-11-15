@@ -14,4 +14,4 @@ func _process(delta):
 			sound_player.play()
 		
 		var distance = current_camera.global_position.distance_to(global_position)
-		sound_player.volume_db = -(distance * distance * distance)
+		sound_player.volume_db = distance * distance * -distance

@@ -6,7 +6,7 @@
 [ext_resource type="FontFile" uid="uid://df15ioou5vlv6" path="res://Helvetica.ttf" id="4_va2iu"]
 [ext_resource type="Script" path="res://aabt.gd" id="6_in4ig"]
 
-[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_ibjb4"]
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_0bsch"]
 size = Vector4(0.5, 0.5, 0.5, 0.5)
 
 [sub_resource type="WireMaterial4D" id="WireMaterial4D_73qh4"]
@@ -272,15 +272,17 @@ position = Vector4(0, 1.6, 0, 0)
 rotation_edit_mode = 2
 far = 40.0
 w_fade_mode = 3
-w_fade_color_negative = Color(1, 0.498039, 0, 1)
-w_fade_color_positive = Color(0, 0.498039, 1, 1)
+w_fade_color_negative = Color(0, 0.498039, 1, 1)
+w_fade_color_positive = Color(1, 0.498039, 0, 1)
 w_fade_distance = 0.5
 depth_fade_start = 35.0
 
-[node name="Head" type="MeshInstance4D" parent="Camera4D"]
+[node name="Head" type="Node4D" parent="Camera4D"]
 position = Vector4(0, -0.1, 0, 0)
 rotation_edit_mode = 2
-mesh = SubResource("BoxWireMesh4D_ibjb4")
+
+[node name="HeadMesh" type="MeshInstance4D" parent="Camera4D/Head"]
+mesh = SubResource("BoxWireMesh4D_0bsch")
 
 [node name="Eyes" type="Node4D" parent="Camera4D/Head"]
 position = Vector4(0, 0.075, -0.25, 0)
@@ -394,6 +396,18 @@ replication_config = SubResource("SceneReplicationConfig_u5jju")
 
 [node name="UI" type="CanvasLayer" parent="."]
 
+[node name="Crosshair" type="Node2D" parent="UI"]
+visible = false
+position = Vector2(1280, 720)
+
+[node name="Y" type="Line2D" parent="UI/Crosshair"]
+points = PackedVector2Array(0, -10, 0, 10)
+width = 2.0
+
+[node name="X" type="Line2D" parent="UI/Crosshair"]
+points = PackedVector2Array(10, 0, -10, 0)
+width = 2.0
+
 [node name="UsernameMenu" type="Control" parent="UI"]
 visible = false
 layout_mode = 3
@@ -430,6 +444,13 @@ theme_override_font_sizes/font_size = 64
 text = "wwwwwwwWWwwwwwww"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="GroundPlane" type="Line2D" parent="UI"]
+visible = false
+position = Vector2(1280, 720)
+points = PackedVector2Array(-1280, 0, 1280, 0)
+width = 4.0
+default_color = Color(1, 0, 0, 0.501961)
 
 [node name="Hitbox" type="Node4D" parent="." groups=["colliders"]]
 position = Vector4(0, 0.813, 0, 0)
