@@ -74,7 +74,8 @@ func add_player(id):
 @rpc("any_peer", "call_remote", "reliable")
 func delete_player(id):
 	if is_instance_valid(get_node(str(id))):
-		var player = get_node(str(id))
+		var player: Player = get_node(str(id))
+		player.save_settings()
 		player.queue_free()
 		if player.is_multiplayer_authority():
 			get_tree().quit()

@@ -76,6 +76,7 @@ func _ready():
 		ChatSystem.visible = false
 		camera.position.y = 1.575
 		ChatSystem.chat_line.text_submitted.connect(_chat_message_entered)
+		load_settings()
 		#send_message.rpc("[color=yellow]Player connecting...[/color]")
 	else:
 		camera.clear_current(true)
@@ -276,6 +277,7 @@ func _on_tree_entered():
 func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		send_message.rpc("[color=yellow]" + username + " disconnected.", true)
+		save_settings()
 		get_parent().delete_player.rpc(multiplayer.get_unique_id())
 
 
@@ -404,3 +406,33 @@ func hide_chat():
 @rpc("any_peer", "call_remote", "unreliable_ordered", 19)
 func play_anim(animation_title: String, anim_speed := 1.0):
 	anim.play(animation_title, 0.5, anim_speed)
+
+func save_settings():
+	var settings_file = FileAccess.open("user://settings.bin", FileAccess.WRITE)
+	settings_file.store_float(camera.depth_fade_start)
+	settings_file.store_float(camera.far)
+	settings_file.store_float(mouseSensitivity)
+	
+	var combined: int = crosshair_mode
+	combined += 4 if camera.depth_fade else 0
+	combined += 8 if ground_plane_visualizer else 0
+	
+	settings_file.store_8(combined)
+	
+	settings_file.close()
+
+func load_settings() -> bool:
+	if FileAccess.file_exists("user://settings.bin"):
+		var settings_file = FileAccess.open("user://settings.bin", FileAccess.READ)
+		camera.depth_fade_start = settings_file.get_float()
+		camera.far = settings_file.get_float()
+		mouseSensitivity = settings_file.get_float()
+		
+		var combined: int = settings_file.get_8()
+		ground_plane_visualizer = bool(combined & 8)
+		camera.depth_fade = bool(combined & 4)
+		crosshair_mode = combined & 3
+		
+		return true
+	else:
+		return false
