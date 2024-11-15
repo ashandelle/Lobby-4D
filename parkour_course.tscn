@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3 uid="uid://c18ixaflgxmlu"]
 
 [ext_resource type="Script" path="res://aabt.gd" id="1_kpd8p"]
-[ext_resource type="Script" path="res://label_4d.gd" id="2_wr36i"]
+[ext_resource type="PackedScene" uid="uid://c3lq6rvlmja4u" path="res://label_4d.tscn" id="3_174kh"]
 
 [sub_resource type="WireMaterial4D" id="WireMaterial4D_hitgl"]
 line_thickness = 3.0
@@ -120,9 +120,8 @@ size = Vector4(1, 0.2, 1, 1)
 material_override = SubResource("WireMaterial4D_hitgl")
 mesh = SubResource("BoxWireMesh4D_10cp5")
 
-[node name="Label4D" type="Node4D" parent="."]
+[node name="Label4D" parent="." instance=ExtResource("3_174kh")]
 position = Vector4(-8, 6, 15, 5)
 basis = Projection(-4.37114e-08, 0, 0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -4.37114e-08)
-script = ExtResource("2_wr36i")
 text = "You win!!"
 character_height = 0.25

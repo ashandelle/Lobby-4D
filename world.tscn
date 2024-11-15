@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://world.gd" id="1_by7dh"]
 [ext_resource type="PackedScene" uid="uid://pk3y18vt3ck5" path="res://player.tscn" id="1_na2rm"]
 [ext_resource type="ArrayWireMesh4D" path="res://Dodecahedral Prism.tres" id="4_73yne"]
+[ext_resource type="Script" path="res://spinny_loady_thing.gd" id="4_pmws6"]
+[ext_resource type="Texture2D" uid="uid://b2n5qt2n6sbxw" path="res://FiveCircles.png" id="4_ppfqn"]
 [ext_resource type="FontFile" uid="uid://df15ioou5vlv6" path="res://Helvetica.ttf" id="5_dy8ge"]
 [ext_resource type="ArrayWireMesh4D" path="res://24-cell.tres" id="5_jgjv1"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://bmh4xql62jmla" path="res://Klein Bottle.tres" id="6_n80y7"]
@@ -14,7 +16,6 @@
 [ext_resource type="ArrayWireMesh4D" uid="uid://14im16ugtr7s" path="res://rainbow_duocylinder_high_poly.tres" id="11_5ijq4"]
 [ext_resource type="PackedScene" uid="uid://cd7r3udtos8ln" path="res://room.tscn" id="12_iagy2"]
 [ext_resource type="ArrayWireMesh4D" path="res://Duostar.tres" id="13_2r3dn"]
-[ext_resource type="Script" path="res://label_4d.gd" id="14_pq47u"]
 [ext_resource type="WireMaterial4D" uid="uid://df1m8lw376l6l" path="res://Duostar Material.tres" id="15_1kl6b"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://bsb2x5h8tu8y4" path="res://Cubinder.tres" id="15_atoe6"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://co1t1jalfadnh" path="res://Ramp.tres" id="16_llqga"]
@@ -52,9 +53,6 @@ albedo_color = Color(0.455521, 0.204321, 0.886954, 1)
 albedo_color = Color(1, 0.865883, 0, 1)
 
 [sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_xorx3"]
-
-[sub_resource type="WireMaterial4D" id="WireMaterial4D_w4nvl"]
-line_thickness = 2.0
 
 [sub_resource type="Animation" id="Animation_e8efa"]
 length = 0.001
@@ -275,6 +273,41 @@ To join a server: Ask the host for the port and IP and enter them in. Press Join
 Singleplayer: To play singleplayer, just press host, the IP and port don't matter in that case."
 autowrap_mode = 3
 
+[node name="LoadingScreen" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="UI/LoadingScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.537255)
+
+[node name="LoadingText" type="Label" parent="UI/LoadingScreen"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 99.0
+offset_right = 2514.0
+offset_bottom = 356.0
+theme_override_fonts/font = ExtResource("5_dy8ge")
+theme_override_font_sizes/font_size = 256
+text = "Connecting..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SpinnyLoadyThing" type="Sprite2D" parent="UI/LoadingScreen"]
+position = Vector2(1280, 828)
+texture = ExtResource("4_ppfqn")
+script = ExtResource("4_pmws6")
+
 [node name="FailScreen" type="Control" parent="UI"]
 visible = false
 layout_mode = 3
@@ -364,15 +397,11 @@ script = ExtResource("8_t0a02")
 [node name="Axes" type="MeshInstance4D" parent="."]
 mesh = ExtResource("10_057n1")
 
-[node name="DuocylinderLabel" type="Node4D" parent="."]
+[node name="DuocylinderLabel" parent="." instance=ExtResource("22_frvbh")]
 position = Vector4(0.7, 2.5, 4, 2.2)
-basis = Projection(-1, 0, 8.74228e-08, 0, 0, 1, 0, 0, -8.74228e-08, 0, -1, 0, 0, 0, 0, 1)
-script = ExtResource("14_pq47u")
+basis = Projection(-1, -8.74228e-08, 0, 0, 8.74228e-08, -1, 0, 0, 0, 0, -1, -8.74228e-08, 0, 0, 8.74228e-08, -1)
 text = "If you place a circle at every point of another circle, perpendicular to that circle, you get this shape."
 character_height = 0.05
-
-[node name="Mesh" type="MeshInstance4D" parent="DuocylinderLabel"]
-material_override = SubResource("WireMaterial4D_w4nvl")
 
 [node name="Duocylinder" type="MeshInstance4D" parent="."]
 position = Vector4(0.155, 1.5, 4.035, 2.19)
@@ -389,15 +418,11 @@ basis = Projection(0.954631, 0.297791, 0, 0, -0.297791, 0.954631, 0, 0, 0, 0, 1,
 material_override = ExtResource("15_1kl6b")
 mesh = ExtResource("13_2r3dn")
 
-[node name="Label4D" type="Node4D" parent="Duostar"]
+[node name="Label4D" parent="Duostar" instance=ExtResource("22_frvbh")]
 position = Vector4(-0.4, 1, 0, 0)
-basis = Projection(0.955098, -0.296292, 0, 0, 0.296292, 0.955098, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
-script = ExtResource("14_pq47u")
+basis = Projection(0.956305, -0.292372, 0, 0, 0.292372, 0.956305, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 text = "This is the cartesian product of two stars. I call it the duostar."
 max_width = 20.0
-
-[node name="Mesh" type="MeshInstance4D" parent="Duostar/Label4D"]
-material_override = SubResource("WireMaterial4D_w4nvl")
 
 [node name="RollingCubinder" type="Node4D" parent="."]
 position = Vector4(20, 0.5, 0, -20)
@@ -452,14 +477,10 @@ position = Vector4(-33.225, 0, -1.015, 5.74)
 material_override = ExtResource("18_fo34g")
 mesh = ExtResource("18_vtb5n")
 
-[node name="RiverLabel" type="Node4D" parent="."]
+[node name="RiverLabel" parent="." instance=ExtResource("22_frvbh")]
 position = Vector4(-33, 1.5, -1, 4.55)
-script = ExtResource("14_pq47u")
 text = "In 3D, the ground is 2D, and 1D manifolds divide it. In 4D, the ground is 3D, and so 1D manifolds do not divide it. You can walk around this river. Also, rivers look very cool twisting in 3 dimensions. Activate ground view by pressing G."
 character_height = 0.2
-
-[node name="Mesh" type="MeshInstance4D" parent="RiverLabel"]
-material_override = SubResource("WireMaterial4D_w4nvl")
 
 [node name="Penteract" type="MeshInstance4D" parent="."]
 position = Vector4(3.815, 1, -10.065, 1.945)

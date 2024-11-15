@@ -10,7 +10,17 @@ var peer = ENetMultiplayerPeer.new()
 
 @onready var port_box = $UI/Control/PortBox
 
+@onready var loading_screen = $UI/LoadingScreen
+
 func _ready():
+	multiplayer.connected_to_server.connect(func():
+		hide_ui()
+	)
+	multiplayer.connection_failed.connect(func():
+		$UI/FailScreen/ErrorLabel.text = "ERROR: 404"
+		$UI/FailScreen.show()
+	)
+	
 	seed(0)
 	for i in 20:
 		var mesh: ArrayWireMesh4D = Model.create_tree()
@@ -71,18 +81,16 @@ func delete_player(id):
 
 func hide_ui():
 	ui.visible = false
+	loading_screen.hide()
 
 func _on_join_pressed():
-	var error = peer.create_client(ip_line.text, port_box.value)
-	if error == OK:
-		multiplayer.multiplayer_peer = peer
-		hide_ui()
-	else:
-		$UI/FailScreen/ErrorLabel.text = "ERROR: " + str(error)
-		$UI/FailScreen.show()
+	peer.create_client(ip_line.text, port_box.value)
+	multiplayer.multiplayer_peer = peer
+	loading_screen.show()
 
 func _on_ip_address_text_changed(new_text):
 	$UI/Control/Join.disabled = false
 
 func _on_back_button_down():
 	$UI/FailScreen.hide()
+	loading_screen.hide()

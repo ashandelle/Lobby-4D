@@ -14,12 +14,10 @@ class_name Label4D extends Node4D
 @export var max_width := 35.0
 
 func update_mesh():
-	if !is_instance_valid(visual):
-		var instance = MeshInstance4D.new()
-		
-		instance.name = "Mesh"
-		add_child(instance)
-		visual = instance
+	#if !is_instance_valid(visual):
+		#print(name)
+		#print(get_index())
+		#print(get_parent().name)
 	
 	var mesh := ArrayWireMesh4D.new()
 	var offset = Vector4.ZERO

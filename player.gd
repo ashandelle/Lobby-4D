@@ -315,7 +315,7 @@ func _chat_message_entered(new_text: String):
 			
 			match command:
 				"help":
-					send_message("[color=green]Commands and their output are only visible to you. Here are all of the commands:\ntoggle_depth_fade - toggles whether far away objects fade out or not\ndepth_start - sets the distance at which depth fading begins\nusername - sets your username\nfar - sets how far you can see if depth fading is enabled\ncrosshair - type a number afterward as the argument. 0 is off, 2 is always visible, 1 is only in ground view.\ntoggle_ground_plane - shows a red line in ground view that helps you line things up.[/color]")
+					send_message("[color=green]Commands and their output are only visible to you. Here are all of the commands:\ntoggle_depth_fade - toggles whether far away objects fade out or not\ndepth_start - sets the distance at which depth fading begins\nusername - sets your username\nfar - sets how far you can see if depth fading is enabled\ncrosshair - type a number afterward as the argument. 0 is off, 2 is always visible, 1 is only in ground view.\ntoggle_ground_plane - shows a red line in ground view that helps you line things up.\nmouse_sens - this command prints your mouse sensitivity. if you type a number after it, it sets your mouse sensitivity to it.[/color]")
 				"toggle_depth_fade":
 					camera.depth_fade = !camera.depth_fade
 					send_message("[color=green]Depth fade set to " + str(camera.depth_fade) + "![/color]")
