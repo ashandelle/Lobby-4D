@@ -227,7 +227,6 @@ offset_right = 1564.0
 offset_bottom = 1397.0
 theme_override_fonts/font = ExtResource("5_dy8ge")
 theme_override_font_sizes/font_size = 128
-text = "50.53.12.103"
 placeholder_text = "IP Address"
 
 [node name="Join" type="Button" parent="UI/Control"]
@@ -258,7 +257,6 @@ offset_right = 1560.0
 offset_bottom = 1203.0
 theme = SubResource("Theme_rajfs")
 max_value = 9999.0
-value = 7283.0
 prefix = "Port:"
 
 [node name="Explanation" type="Label" parent="UI/Control"]
