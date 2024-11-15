@@ -1,13 +1,19 @@
-[gd_scene load_steps=16 format=3 uid="uid://pk3y18vt3ck5"]
+[gd_scene load_steps=19 format=3 uid="uid://pk3y18vt3ck5"]
 
 [ext_resource type="Script" path="res://player.gd" id="1_til5d"]
-[ext_resource type="ArrayWireMesh4D" path="res://Sphere.tres" id="2_b5sqb"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://b1mhonniwj5uk" path="res://icosphere2.off" id="2_jfegv"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://da7qvo7wp2dtp" path="res://Bowl Mouth.tres" id="4_qs6na"]
 [ext_resource type="FontFile" uid="uid://df15ioou5vlv6" path="res://Helvetica.ttf" id="4_va2iu"]
 [ext_resource type="Script" path="res://aabt.gd" id="6_in4ig"]
 
-[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_sjp0u"]
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_ibjb4"]
 size = Vector4(0.5, 0.5, 0.5, 0.5)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_73qh4"]
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_h6dmi"]
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_nwydi"]
 
 [sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_5jhw1"]
 size = Vector4(0.4, 0.688, 0.3, 0.4)
@@ -274,7 +280,7 @@ depth_fade_start = 35.0
 [node name="Head" type="MeshInstance4D" parent="Camera4D"]
 position = Vector4(0, -0.1, 0, 0)
 rotation_edit_mode = 2
-mesh = SubResource("BoxWireMesh4D_sjp0u")
+mesh = SubResource("BoxWireMesh4D_ibjb4")
 
 [node name="Eyes" type="Node4D" parent="Camera4D/Head"]
 position = Vector4(0, 0.075, -0.25, 0)
@@ -282,17 +288,20 @@ basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4.37114e-08, -1, 0, 0, 1, 4.371
 
 [node name="LeftEye" type="MeshInstance4D" parent="Camera4D/Head/Eyes"]
 position = Vector4(-0.125, 0, 0, 0)
-basis = Projection(0.1, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 1)
-mesh = ExtResource("2_b5sqb")
+basis = Projection(0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_73qh4")
+mesh = ExtResource("2_jfegv")
 
 [node name="RightEye" type="MeshInstance4D" parent="Camera4D/Head/Eyes"]
 position = Vector4(0.125, 0, 0, 0)
-basis = Projection(0.1, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 1)
-mesh = ExtResource("2_b5sqb")
+basis = Projection(0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_h6dmi")
+mesh = ExtResource("2_jfegv")
 
 [node name="Mouth" type="MeshInstance4D" parent="Camera4D/Head"]
 position = Vector4(0, 0.085, -0.25, 0)
 basis = Projection(0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, -2.18557e-08, 0.5, 0, 0, -0.5, -2.18557e-08)
+material_override = SubResource("WireMaterial4D_nwydi")
 mesh = ExtResource("4_qs6na")
 
 [node name="Visual" type="MeshInstance4D" parent="."]

@@ -1,7 +1,5 @@
 extends Node4D
 
-const defaultIP = "50.53.12.103"
-
 var peer = ENetMultiplayerPeer.new()
 
 @export var player_scene : PackedScene
@@ -13,8 +11,6 @@ var peer = ENetMultiplayerPeer.new()
 @onready var port_box = $UI/Control/PortBox
 
 func _ready():
-	ip_line.text = defaultIP
-	
 	seed(0)
 	for i in 20:
 		var mesh: ArrayWireMesh4D = Model.create_tree()

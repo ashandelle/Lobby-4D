@@ -210,9 +210,9 @@ color = Color(0.121984, 0.184571, 0.337072, 1)
 [node name="IPAddress" type="LineEdit" parent="UI/Control"]
 layout_mode = 2
 offset_left = 85.0
-offset_top = 656.0
+offset_top = 1260.0
 offset_right = 1564.0
-offset_bottom = 793.0
+offset_bottom = 1397.0
 theme_override_fonts/font = ExtResource("5_dy8ge")
 theme_override_font_sizes/font_size = 128
 placeholder_text = "IP Address"
@@ -220,9 +220,9 @@ placeholder_text = "IP Address"
 [node name="Join" type="Button" parent="UI/Control"]
 layout_mode = 2
 offset_left = 1647.0
-offset_top = 656.0
+offset_top = 1260.0
 offset_right = 2002.0
-offset_bottom = 793.0
+offset_bottom = 1397.0
 theme_override_fonts/font = ExtResource("5_dy8ge")
 theme_override_font_sizes/font_size = 128
 text = "Join"
@@ -230,9 +230,9 @@ text = "Join"
 [node name="Host" type="Button" parent="UI/Control"]
 layout_mode = 2
 offset_left = 2072.0
-offset_top = 655.0
+offset_top = 1259.0
 offset_right = 2483.0
-offset_bottom = 792.0
+offset_bottom = 1396.0
 theme_override_fonts/font = ExtResource("5_dy8ge")
 theme_override_font_sizes/font_size = 128
 text = "Host"
@@ -240,15 +240,14 @@ text = "Host"
 [node name="PortBox" type="SpinBox" parent="UI/Control"]
 layout_mode = 0
 offset_left = 88.0
-offset_top = 462.0
+offset_top = 1066.0
 offset_right = 1560.0
-offset_bottom = 599.0
+offset_bottom = 1203.0
 theme = SubResource("Theme_rajfs")
 max_value = 9999.0
-value = 7283.0
 prefix = "Port:"
 
-[node name="Label" type="Label" parent="UI/Control"]
+[node name="Explanation" type="Label" parent="UI/Control"]
 layout_mode = 0
 offset_left = 68.0
 offset_top = 32.0
@@ -256,7 +255,10 @@ offset_right = 2514.0
 offset_bottom = 97.0
 theme_override_fonts/font = ExtResource("5_dy8ge")
 theme_override_font_sizes/font_size = 64
-text = "If you don't know what something on this screen means, don't touch it. Just press join."
+text = "To host a server: Make sure you have a port forwarded on your router. Type that port in. Then find your public IP address, you can do this by searching \"what's my IP\" on google. You don't need to enter in this IP, but share the IP and the port with anyone you want to join you. Press Host.
+
+To join a server: Ask the host for the port and IP and enter them in. Press Join."
+autowrap_mode = 3
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
 _spawnable_scenes = PackedStringArray("res://player.tscn")
