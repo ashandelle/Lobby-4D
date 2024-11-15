@@ -17,7 +17,7 @@ var locked := false
 # If player is in chat. If they are, lock movement.
 var in_chat := false
 
-@export var mouseSensitivity := 0.004
+@export var mouseSensitivity := 0.005
 
 @export var shoulder_angle = -1.35
 
@@ -242,7 +242,7 @@ func _process(delta):
 
 func _input(event):
 	if event is InputEventMouseMotion and is_multiplayer_authority() and !locked and !in_chat:
-		var change: Vector2 = event.relative * mouseSensitivity
+		var change: Vector2 = event.screen_relative * mouseSensitivity
 		var rot := Projection.IDENTITY
 		if use_ground_view:
 			if Input.is_action_pressed("4d look"):
@@ -365,6 +365,12 @@ func _chat_message_entered(new_text: String):
 				"toggle_ground_plane":
 					ground_plane_visualizer = !ground_plane_visualizer
 					send_message("[color=green]\"Show ground plane\" set to " + str(ground_plane_visualizer) + ".[/color]")
+				"mouse_sens":
+					if line.length() == 10:
+						send_message("[color=green]Mouse sensitivity is set to " + str(mouseSensitivity * 100.0) + "[/color]")
+					else:
+						mouseSensitivity = float(line.substr(first_space + 1)) / 100.0
+						send_message("[color=green]Mouse sensitivity changed.[/color]")
 				_:
 					send_message("[color=red]Error: unrecognized command \"" + command + "\". Consider using /help for the command list.[/color]")
 		else:

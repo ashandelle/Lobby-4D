@@ -81,7 +81,6 @@ func _on_join_pressed():
 		$UI/FailScreen/ErrorLabel.text = "ERROR: " + str(error)
 		$UI/FailScreen.show()
 
-
 func _on_ip_address_text_changed(new_text):
 	$UI/Control/Join.disabled = false
 
