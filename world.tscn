@@ -1,4 +1,4 @@
-[gd_scene load_steps=69 format=4 uid="uid://clanektq2lf1t"]
+[gd_scene load_steps=72 format=4 uid="uid://clanektq2lf1t"]
 
 [ext_resource type="Script" path="res://world.gd" id="1_by7dh"]
 [ext_resource type="PackedScene" uid="uid://pk3y18vt3ck5" path="res://player.tscn" id="1_na2rm"]
@@ -185,6 +185,93 @@ size = Vector4(2, 0.1, 1, 0.1)
 size = Vector4(0.1, 0.8, 0.1, 0.1)
 
 [sub_resource type="WireMaterial4D" id="WireMaterial4D_ew2k7"]
+
+[sub_resource type="Animation" id="Animation_qcxki"]
+resource_name = "radio bounce"
+length = 2.0
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75),
+"transitions": PackedFloat32Array(2, 2, 2, 2, 2, 2, 2, 2),
+"update": 0,
+"values": [Vector4(0, 0, 0, 0), Vector4(-0.015, 0.045, 0, -0.015), Vector4(0, 0, 0, 0), Vector4(0.015, 0.045, 0, -0.015), Vector4(0, 0, 0, 0), Vector4(0.015, 0.045, 0, 0.015), Vector4(0, 0, 0, 0), Vector4(-0.015, 0.045, 0, 0.015)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75),
+"transitions": PackedFloat32Array(2, 2, 2, 2, 2, 2, 2, 2),
+"update": 0,
+"values": [AABB(0, 0, 0, 0, 0, 0), AABB(0, 0, 6.635, 0, 6.635, 0), AABB(0, 0, 0, 0, 0, 0), AABB(0, 0, -6.635, 0, 6.635, 0), AABB(0, 0, 0, 0, 0, 0), AABB(0, 0, -6.635, 0, -6.635, 0), AABB(0, 0, 0, 0, 0, 0), AABB(0, 0, 6.635, 0, -6.635, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75),
+"transitions": PackedFloat32Array(2, 2, 2, 2, 2, 2, 2, 2),
+"update": 0,
+"values": [Vector4(1, 1, 1, 1), Vector4(1, 1.1, 1, 1), Vector4(1, 1, 1, 1), Vector4(1, 1.1, 1, 1), Vector4(1, 1, 1, 1), Vector4(1, 1.1, 1, 1), Vector4(1, 1, 1, 1), Vector4(1, 1.1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_6y0tp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector4(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [AABB(0, 0, 0, 0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector4(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xx6rc"]
+_data = {
+"RESET": SubResource("Animation_6y0tp"),
+"radio bounce": SubResource("Animation_qcxki")
+}
 
 [sub_resource type="WireMaterial4D" id="WireMaterial4D_k6f4i"]
 line_thickness = 2.0
@@ -659,12 +746,21 @@ mesh = ExtResource("31_wda60")
 script = ExtResource("23_hebeu")
 size = Vector4(1, 1, 1, 1)
 
-[node name="Radio" parent="." instance=ExtResource("35_e0e81")]
-position = Vector4(-4.26, 1.2, 43.06, -5.305)
+[node name="RadioOrigin" type="Node4D" parent="."]
+position = Vector4(-10, 1.2, 43.06, -5.305)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="RadioOrigin"]
+root_node = NodePath("../Radio")
+libraries = {
+"": SubResource("AnimationLibrary_xx6rc")
+}
+autoplay = "radio bounce"
+
+[node name="Radio" parent="RadioOrigin" instance=ExtResource("35_e0e81")]
 song = ExtResource("36_chain")
 
 [node name="Table2" type="MeshInstance4D" parent="."]
-position = Vector4(-4.26, 1.05, 43.06, -5.305)
+position = Vector4(-10, 1.05, 43.06, -5.305)
 material_override = SubResource("WireMaterial4D_k6f4i")
 mesh = SubResource("BoxWireMesh4D_w66vp")
 
