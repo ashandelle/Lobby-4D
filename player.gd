@@ -276,7 +276,7 @@ func _on_tree_entered():
 
 func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		send_message.rpc("[color=yellow]" + username + " disconnected.", true)
+		send_message.rpc("[color=yellow]" + username + " disconnected.[/color]", true)
 		save_settings()
 		get_parent().delete_player.rpc(multiplayer.get_unique_id())
 

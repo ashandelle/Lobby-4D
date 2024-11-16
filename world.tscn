@@ -709,7 +709,7 @@ material_override = SubResource("WireMaterial4D_k6f4i")
 mesh = SubResource("BoxWireMesh4D_3iund")
 
 [node name="Label4D" parent="Table2" instance=ExtResource("22_frvbh")]
-position = Vector4(-1, 1.5, 0, 0)
+position = Vector4(0, 1.5, 0, 0)
 text = "In 4D, volume falls off with the inverse cube, so this radio gets very quiet very quickly. This song was made by my friend VectorGraphics (they have a youtube channel, check it out)! It's a parody of two awful videos spreading misinformation about higher dimensions. Also, the position in the song is not synced across the network unfortunately."
 
 [connection signal="text_changed" from="UI/Control/IPAddress" to="." method="_on_ip_address_text_changed"]

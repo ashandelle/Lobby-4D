@@ -300,8 +300,11 @@ basis = Projection(0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 1)
 material_override = SubResource("WireMaterial4D_h6dmi")
 mesh = ExtResource("2_jfegv")
 
-[node name="Mouth" type="MeshInstance4D" parent="Camera4D/Head"]
-position = Vector4(0, 0.085, -0.25, 0)
+[node name="Mouth" type="Node4D" parent="Camera4D/Head"]
+position = Vector4(0, -0.165, -0.25, 0)
+
+[node name="Mesh" type="MeshInstance4D" parent="Camera4D/Head/Mouth"]
+position = Vector4(0, 0.25, 0, 0)
 basis = Projection(0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, -2.18557e-08, 0.5, 0, 0, -0.5, -2.18557e-08)
 material_override = SubResource("WireMaterial4D_nwydi")
 mesh = ExtResource("4_qs6na")
