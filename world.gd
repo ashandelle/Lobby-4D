@@ -41,6 +41,7 @@ func _ready():
 	#Model.create_tesseract(sheet_frame_tess)
 	#for i in 3:
 		#Model.subdivide_edges(sheet_frame_tess)
+	#var original_edge_count = sheet_frame_tess.edge_indices.size()
 	#var id_a = 0
 	#for point in sheet_frame_tess.get_vertices():
 		#var id_b = 0
@@ -56,8 +57,11 @@ func _ready():
 			#
 			#id_b += 1
 		#id_a += 1
+	#var edge_count = sheet_frame_tess.edge_indices.size() / 2
+	#for edge in edge_count - original_edge_count:
+		#Model.specific_subdivide(sheet_frame_tess, original_edge_count, 8)
 	#
-	#Model.save(sheet_frame_tess, "2D Surf Tesseract")
+	#Model.save(sheet_frame_tess, "2D Surf Tesseract 2")
 
 func _on_host_pressed():
 	peer.create_server(port_box.value)

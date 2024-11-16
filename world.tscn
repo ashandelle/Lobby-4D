@@ -27,8 +27,8 @@
 [ext_resource type="Script" path="res://aabt.gd" id="23_hebeu"]
 [ext_resource type="WireMaterial4D" path="res://Penteract Material.tres" id="23_ra7nv"]
 [ext_resource type="PackedScene" uid="uid://c18ixaflgxmlu" path="res://parkour_course.tscn" id="24_nktov"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://fytyh2tf75rd" path="res://2D Surf Tesseract.tres" id="26_n5vxx"]
 [ext_resource type="Script" path="res://planar_tesseract.gd" id="27_4eb1m"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://ck4kijuundpax" path="res://2D Surf Tesseract.tres" id="28_mtkaw"]
 [ext_resource type="ArrayWireMesh4D" path="res://600-cell.tres" id="29_3e3u3"]
 [ext_resource type="Script" path="res://600_cell.gd" id="30_1ni61"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://bglqxx2e5wj8m" path="res://Spherinder.tres" id="31_wda60"]
@@ -399,7 +399,7 @@ mesh = ExtResource("10_057n1")
 
 [node name="DuocylinderLabel" parent="." instance=ExtResource("22_frvbh")]
 position = Vector4(0.7, 2.5, 4, 2.2)
-basis = Projection(-1, -8.74228e-08, 0, 0, 8.74228e-08, -1, 0, 0, 0, 0, -1, -8.74228e-08, 0, 0, 8.74228e-08, -1)
+basis = Projection(-1, 0, 8.74228e-08, 0, 0, 1, 0, 0, -8.74228e-08, 0, -1, 0, 0, 0, 0, 1)
 text = "If you place a circle at every point of another circle, perpendicular to that circle, you get this shape."
 character_height = 0.05
 
@@ -509,7 +509,7 @@ position = Vector4(8.57, 0, 33.765, 6.32)
 position = Vector4(-7.135, 1, -6.11, -2.305)
 basis = Projection(0.866025, 0, 0, -0.5, 0, 0.978148, 0.207912, 0, 0, -0.207912, 0.978148, 0, 0.5, 0, 0, 0.866025)
 material_override = SubResource("WireMaterial4D_3hvk8")
-mesh = ExtResource("26_n5vxx")
+mesh = ExtResource("28_mtkaw")
 script = ExtResource("27_4eb1m")
 
 [node name="Label4D" parent="." instance=ExtResource("22_frvbh")]
@@ -710,7 +710,7 @@ mesh = SubResource("BoxWireMesh4D_3iund")
 
 [node name="Label4D" parent="Table2" instance=ExtResource("22_frvbh")]
 position = Vector4(-1, 1.5, 0, 0)
-text = "In 4D, volume falls off with the inverse cube, so this radio gets very quiet very quickly. This song was made by my friend, it's a parody of two awful videos spreading misinformation about higher dimensions. Also, the position in the song is not synced across the network unfortunately."
+text = "In 4D, volume falls off with the inverse cube, so this radio gets very quiet very quickly. This song was made by my friend VectorGraphics (they have a youtube channel, check it out)! It's a parody of two awful videos spreading misinformation about higher dimensions. Also, the position in the song is not synced across the network unfortunately."
 
 [connection signal="text_changed" from="UI/Control/IPAddress" to="." method="_on_ip_address_text_changed"]
 [connection signal="pressed" from="UI/Control/Join" to="." method="_on_join_pressed"]
