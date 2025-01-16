@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://b766hs4l5aj6c"]
+
+[ext_resource type="Script" path="res://aabt.gd" id="1_oubmy"]
+[ext_resource type="PackedScene" uid="uid://pk3y18vt3ck5" path="res://player.tscn" id="2_xpyxw"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://m8ceic6v2u6v" path="res://axes.tres" id="3_lurn7"]
+
+[node name="Tutorial" type="Node4D"]
+
+[node name="AABT" type="Node4D" parent="."]
+position = Vector4(0, -0.5, 0, 0)
+script = ExtResource("1_oubmy")
+size = Vector4(1000, 1, 1000, 1000)
+
+[node name="Player" parent="." instance=ExtResource("2_xpyxw")]
+simple_singleplayer = true
+
+[node name="MeshInstance4D" type="MeshInstance4D" parent="."]
+mesh = ExtResource("3_lurn7")

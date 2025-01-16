@@ -368,7 +368,6 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_cwyoc")
 theme_override_styles/hover = SubResource("StyleBoxFlat_27rp7")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_dreb7")
 theme_override_styles/normal = SubResource("StyleBoxFlat_k7vg4")
-disabled = true
 text = "Tutorial"
 
 [node name="Player" type="Node4D" parent="."]
@@ -706,3 +705,4 @@ autoplay = "idle"
 script = ExtResource("4_5lngi")
 
 [connection signal="button_down" from="UI/VBoxContainer/Start" to="." method="_on_start_button_down"]
+[connection signal="button_down" from="UI/VBoxContainer/Tutorial" to="." method="_on_tutorial_button_down"]

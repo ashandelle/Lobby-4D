@@ -11,6 +11,8 @@ class_name Player extends Node4D
 
 @export var running_speed := 8.0
 
+@export var simple_singleplayer := false
+
 # If the player is locked, it can't move
 var locked := false
 
@@ -65,17 +67,20 @@ var crosshair_mode: crosshair_modes = crosshair_modes.OFF
 var vertical_velocity := 0.0
 
 func _ready():
-	if is_multiplayer_authority():
+	if is_multiplayer_authority() or simple_singleplayer:
 		camera.make_current()
 		$Visual.visible = false
 		$Camera4D/Head.visible = false
 		username_label.visible = false
-		username_menu.visible = true
-		username_selector.grab_focus()
-		locked = true
-		ChatSystem.visible = false
-		camera.position.y = 1.575
+		if !simple_singleplayer:
+			username_menu.visible = true
+			username_selector.grab_focus()
+			locked = true
+			ChatSystem.visible = false
+		else:
+			ChatSystem.visible = true
 		ChatSystem.chat_line.text_submitted.connect(_chat_message_entered)
+		camera.position.y = 1.575
 		load_settings()
 		#send_message.rpc("[color=yellow]Player connecting...[/color]")
 	else:
@@ -90,7 +95,7 @@ func _ready():
 		head.position.y = 0.25
 
 func _process(delta):
-	if is_multiplayer_authority() and !locked:
+	if (is_multiplayer_authority() or simple_singleplayer) and !locked:
 		if Input.is_action_pressed("focus"):
 			camera.w_fade_distance = lerp(camera.w_fade_distance, 0.0, 1.0 - pow(2.0, -delta / 0.075))
 			camera.w_fade_slope = lerp(camera.w_fade_slope, 0.2, 1.0 - pow(2.0, -delta / 0.075))
@@ -242,7 +247,7 @@ func _process(delta):
 
 
 func _input(event):
-	if event is InputEventMouseMotion and is_multiplayer_authority() and !locked and !in_chat:
+	if event is InputEventMouseMotion and (is_multiplayer_authority() or simple_singleplayer) and !locked and !in_chat:
 		var change: Vector2 = event.screen_relative * mouseSensitivity
 		var rot := Projection.IDENTITY
 		if use_ground_view:
@@ -295,7 +300,7 @@ func _on_username_selector_text_submitted(new_text):
 
 @rpc("any_peer", "call_local", "reliable")
 func send_message(message: String, exclude_self = false):
-	if !exclude_self or !is_multiplayer_authority():
+	if !exclude_self or !(is_multiplayer_authority() or simple_singleplayer):
 		ChatSystem.chat_box.text += message + "\n"
 		ChatSystem.recent.text += message + "\n"
 		ChatSystem.show_chat_box()
@@ -380,17 +385,17 @@ func _chat_message_entered(new_text: String):
 		ChatSystem.chat_line.text = ""
 
 func _unhandled_input(event):
-	if event is InputEventKey and is_multiplayer_authority():
+	if event is InputEventKey and (is_multiplayer_authority() or simple_singleplayer):
 		if event.keycode == KEY_ESCAPE:
 			hide_chat()
-	if Input.is_action_just_pressed("chat") and is_multiplayer_authority():
+	if Input.is_action_just_pressed("chat") and (is_multiplayer_authority() or simple_singleplayer):
 		if !in_chat:
 			in_chat = true
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			ChatSystem.chat_line.grab_focus()
 		else:
 			hide_chat()
-	if Input.is_action_just_pressed("command") and is_multiplayer_authority():
+	if Input.is_action_just_pressed("command") and (is_multiplayer_authority() or simple_singleplayer):
 		if !in_chat:
 			in_chat = true
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
