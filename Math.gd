@@ -83,7 +83,9 @@ static func random_point_in_sphere(radius = 1.0) -> Vector3:
 static func random_point_in_hollow_sphere(radius = 1.0, inner_radius = 0.5) -> Vector3:
 	var random_point = Vector3(randf_range(-radius, radius), randf_range(-radius, radius), randf_range(-radius, radius))
 	while true:
-		if random_point.length_squared() <= radius * radius and random_point.length_squared() >= inner_radius * inner_radius:
+		if random_point.length_squared() <= radius * radius:
+			var length = random_point.length()
+			random_point *= remap(length, 0.0, radius, inner_radius, radius) / length
 			break
 		
 		random_point = Vector3(randf_range(-radius, radius), randf_range(-radius, radius), randf_range(-radius, radius))

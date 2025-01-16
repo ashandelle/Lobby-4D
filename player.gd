@@ -280,10 +280,11 @@ func _on_tree_entered():
 	set_multiplayer_authority(name.to_int())
 
 func _notification(what):
-	if what == NOTIFICATION_WM_CLOSE_REQUEST and is_multiplayer_authority():
-		send_message.rpc("[color=yellow]" + username + " disconnected.[/color]", true)
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and (is_multiplayer_authority() or simple_singleplayer):
+		if !simple_singleplayer:
+			send_message.rpc("[color=yellow]" + username + " disconnected.[/color]", true)
+			get_parent().delete_player.rpc(multiplayer.get_unique_id())
 		save_settings()
-		get_parent().delete_player.rpc(multiplayer.get_unique_id())
 
 
 func _on_username_selector_text_submitted(new_text):
