@@ -13,6 +13,8 @@ var peer = ENetMultiplayerPeer.new()
 @onready var loading_screen = $UI/LoadingScreen
 
 func _ready():
+	ChatSystem.show()
+	
 	multiplayer.connected_to_server.connect(func():
 		hide_ui()
 	)

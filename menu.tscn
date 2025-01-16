@@ -1,0 +1,708 @@
+[gd_scene load_steps=31 format=3 uid="uid://bphgkmf2t5wod"]
+
+[ext_resource type="FontFile" uid="uid://df15ioou5vlv6" path="res://Helvetica.ttf" id="1_dha5k"]
+[ext_resource type="Script" path="res://menu.gd" id="1_los8f"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://b1mhonniwj5uk" path="res://icosphere2.off" id="2_h4cnt"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://da7qvo7wp2dtp" path="res://Bowl Mouth.tres" id="3_0qeu6"]
+[ext_resource type="Script" path="res://blink.gd" id="3_06m3u"]
+[ext_resource type="Script" path="res://random_anim_start.gd" id="4_5lngi"]
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_dwyns"]
+line_thickness = 10.0
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_xqvom"]
+size = Vector4(6.37, 2.5, 2, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_24lkk"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(1, 0.501961, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mlm1u"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(1, 0.501961, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k7vg4"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cwyoc"]
+bg_color = Color(0.160567, 0.160567, 0.160567, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.798701, 0.798701, 0.798701, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_27rp7"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(1, 0.501961, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dreb7"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(1, 0.501961, 0, 1)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_0bsch"]
+size = Vector4(0.5, 0.5, 0.5, 0.5)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_73qh4"]
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_h6dmi"]
+
+[sub_resource type="Animation" id="Animation_2peks"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector4(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_w80ns"]
+resource_name = "blink"
+length = 0.3
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector4(1, 1, 1, 1), Vector4(1, 0.1, 1, 1), Vector4(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cacik"]
+_data = {
+"RESET": SubResource("Animation_2peks"),
+"blink": SubResource("Animation_w80ns")
+}
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_nwydi"]
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_5jhw1"]
+size = Vector4(0.4, 0.688, 0.3, 0.4)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_rob6s"]
+size = Vector4(0.1, 0.1, 0.7, 0.1)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_ihaoq"]
+size = Vector4(0.2, 0.344, 0.2, 0.2)
+
+[sub_resource type="Animation" id="Animation_ovxks"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/LeftKataLeg/Leg/Knee:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [AABB(-76.5, 0, 0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/RightKataLeg/Leg/Knee:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [AABB(-76.5, 0, 0, 0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visual/RightAnaLeg/Leg/Knee:rotation_degrees")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [AABB(-76.5, 0, 0, 0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visual/LeftAnaLeg/Leg/Knee:rotation_degrees")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [AABB(-76.5, 0, 0, 0, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Neck:rotation_degrees")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [AABB(0, 0, -10, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_m6p0x"]
+resource_name = "idle"
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/LeftKataLeg/Leg/Knee:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(-3.99999, -4),
+"update": 0,
+"values": [AABB(-76.5, 0, 0, 0, 0, 0), AABB(-5, 0, 0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/RightKataLeg/Leg/Knee:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(-4, -3.99999),
+"update": 0,
+"values": [AABB(-5, 0, 0, 0, 0, 0), AABB(-76.5, 0, 0, 0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visual/RightAnaLeg/Leg/Knee:rotation_degrees")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(-3.99999, -4),
+"update": 0,
+"values": [AABB(-76.5, 0, 0, 0, 0, 0), AABB(-5, 0, 0, 0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visual/LeftAnaLeg/Leg/Knee:rotation_degrees")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(-4, -3.99999),
+"update": 0,
+"values": [AABB(-5, 0, 0, 0, 0, 0), AABB(-76.5, 0, 0, 0, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Neck:rotation_degrees")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(-4, -4),
+"update": 0,
+"values": [AABB(0, 0, -10, 0, 0, 0), AABB(0, 0, 10, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_41whg"]
+_data = {
+"RESET": SubResource("Animation_ovxks"),
+"idle": SubResource("Animation_m6p0x")
+}
+
+[sub_resource type="Animation" id="Animation_6xdrv"]
+resource_name = "blink"
+length = 0.3
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector4(1, 1, 1, 1), Vector4(1, 0.1, 1, 1), Vector4(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_345cp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector4(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0m8th"]
+_data = {
+"RESET": SubResource("Animation_345cp"),
+"blink": SubResource("Animation_6xdrv")
+}
+
+[node name="Menu" type="Node4D"]
+script = ExtResource("1_los8f")
+
+[node name="Camera4D" type="Camera4D" parent="."]
+position = Vector4(0.395, 2.275, 1.92, 0)
+basis = Projection(0.990461, 0, 0, 0.13779, 0, 1, 0, 0, 0, 0, 1, 0, -0.13779, 0, 0, 0.990461)
+far = 40.0
+w_fade_mode = 3
+w_fade_color_negative = Color(0, 0.498039, 1, 1)
+w_fade_color_positive = Color(1, 0.498039, 0, 1)
+w_fade_distance = 0.5
+depth_fade_start = 35.0
+
+[node name="Box" type="MeshInstance4D" parent="."]
+position = Vector4(-2.635, 0.25, 0.35, 0)
+basis = Projection(0.874217, 0, -0.419771, 0.244003, 0, 1, 0, 0, 0.47871, 0, 0.82915, -0.288698, -0.0811287, 0, 0.369191, 0.925806)
+material_override = SubResource("WireMaterial4D_dwyns")
+mesh = SubResource("BoxWireMesh4D_xqvom")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Title" type="Label" parent="UI"]
+offset_left = 1433.0
+offset_top = 37.0
+offset_right = 2527.0
+offset_bottom = 294.0
+theme_override_fonts/font = ExtResource("1_dha5k")
+theme_override_font_sizes/font_size = 256
+text = "Lobby 4D"
+
+[node name="VersionLabel" type="Label" parent="UI"]
+offset_left = 2202.0
+offset_top = 1375.0
+offset_right = 2548.0
+offset_bottom = 1440.0
+theme_override_fonts/font = ExtResource("1_dha5k")
+theme_override_font_sizes/font_size = 64
+text = "v1.1.0"
+horizontal_alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI"]
+offset_left = 1444.0
+offset_top = 339.0
+offset_right = 2510.0
+offset_bottom = 939.0
+
+[node name="Start" type="Button" parent="UI/VBoxContainer"]
+custom_minimum_size = Vector2(0, 205.275)
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_dha5k")
+theme_override_font_sizes/font_size = 128
+theme_override_styles/hover = SubResource("StyleBoxFlat_24lkk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mlm1u")
+theme_override_styles/normal = SubResource("StyleBoxFlat_k7vg4")
+text = "Start"
+
+[node name="Tutorial" type="Button" parent="UI/VBoxContainer"]
+custom_minimum_size = Vector2(0, 205.275)
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_dha5k")
+theme_override_font_sizes/font_size = 128
+theme_override_styles/disabled = SubResource("StyleBoxFlat_cwyoc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_27rp7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dreb7")
+theme_override_styles/normal = SubResource("StyleBoxFlat_k7vg4")
+disabled = true
+text = "Tutorial"
+
+[node name="Player" type="Node4D" parent="."]
+position = Vector4(-0.194095, 1.04033, -0.0520582, 0.176415)
+basis = Projection(-0.857805, 0, 0.496091, -0.134401, 0, 1, 0, 0, -0.512095, 0, -0.802587, 0.305961, 0.0439166, 0, 0.331281, 0.94251)
+rotation_edit_mode = 2
+
+[node name="Neck" type="Node4D" parent="Player"]
+position = Vector4(0, 1.25, 0, 0)
+basis = Projection(0.984808, -0.173648, 0, 0, 0.173648, 0.984808, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+
+[node name="HeadMesh" type="MeshInstance4D" parent="Player/Neck"]
+position = Vector4(0, 0.25, 0, 0)
+mesh = SubResource("BoxWireMesh4D_0bsch")
+
+[node name="Eyes" type="Node4D" parent="Player/Neck"]
+position = Vector4(0, 0.325, -0.25, 0)
+basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4.37114e-08, -1, 0, 0, 1, 4.37114e-08)
+
+[node name="LeftEye" type="MeshInstance4D" parent="Player/Neck/Eyes"]
+position = Vector4(-0.125, 0, 0, 0)
+basis = Projection(0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_73qh4")
+mesh = ExtResource("2_h4cnt")
+
+[node name="RightEye" type="MeshInstance4D" parent="Player/Neck/Eyes"]
+position = Vector4(0.125, 0, 0, 0)
+basis = Projection(0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_h6dmi")
+mesh = ExtResource("2_h4cnt")
+
+[node name="Blink" type="AnimationPlayer" parent="Player/Neck/Eyes"]
+libraries = {
+"": SubResource("AnimationLibrary_cacik")
+}
+script = ExtResource("3_06m3u")
+
+[node name="Mouth" type="Node4D" parent="Player/Neck"]
+position = Vector4(0, 0.085, -0.25, 0)
+
+[node name="Mesh" type="MeshInstance4D" parent="Player/Neck/Mouth"]
+position = Vector4(0, 0.25, 0, 0)
+basis = Projection(0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, -2.18557e-08, 0.5, 0, 0, -0.5, -2.18557e-08)
+material_override = SubResource("WireMaterial4D_nwydi")
+mesh = ExtResource("3_0qeu6")
+
+[node name="Visual" type="MeshInstance4D" parent="Player"]
+position = Vector4(0, 0.906, 0, 0)
+mesh = SubResource("BoxWireMesh4D_5jhw1")
+
+[node name="LeftKataArm" type="Node4D" parent="Player/Visual"]
+position = Vector4(0, 0.219, 0, 0)
+basis = Projection(-4.37114e-08, 0, -1, 0, 0, 1, 0, 0, 1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
+
+[node name="Shoulder" type="Node4D" parent="Player/Visual/LeftKataArm"]
+position = Vector4(0, 0, -0.2, -0.2)
+basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, -0.696364, 0, 0.984808, 0.122788, 0.122788, 0, 0, -0.707107, 0.707107)
+
+[node name="ArmMesh" type="MeshInstance4D" parent="Player/Visual/LeftKataArm/Shoulder"]
+position = Vector4(0, 0, -0.3, 0)
+mesh = SubResource("BoxWireMesh4D_rob6s")
+
+[node name="RightAnaArm" type="Node4D" parent="Player/Visual"]
+position = Vector4(0, 0.219, 0, 0)
+basis = Projection(-4.37114e-08, 0, 1, 0, 0, 1, 0, 0, -1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
+
+[node name="Shoulder" type="Node4D" parent="Player/Visual/RightAnaArm"]
+position = Vector4(0, 0, -0.2, 0.2)
+basis = Projection(-1, 0, 6.18172e-08, 6.18172e-08, 0, -0.173648, 0.696364, -0.696364, 0, 0.984808, 0.122788, -0.122788, 8.74228e-08, 0, 0.707107, 0.707107)
+
+[node name="ArmMesh" type="MeshInstance4D" parent="Player/Visual/RightAnaArm/Shoulder"]
+position = Vector4(0, 0, -0.3, 0)
+mesh = SubResource("BoxWireMesh4D_rob6s")
+
+[node name="RightKataArm" type="Node4D" parent="Player/Visual"]
+position = Vector4(0, 0.219, 0, 0)
+basis = Projection(-4.37114e-08, 0, -1, 0, 0, 1, 0, 0, -4.37114e-08, 0, 1.91069e-15, 1, -1, 0, 4.37114e-08, -4.37114e-08)
+
+[node name="Shoulder" type="Node4D" parent="Player/Visual/RightKataArm"]
+position = Vector4(0, 0, -0.2, -0.2)
+basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, -0.696364, 0, 0.984808, 0.122788, 0.122788, 0, 0, -0.707107, 0.707107)
+
+[node name="ArmMesh" type="MeshInstance4D" parent="Player/Visual/RightKataArm/Shoulder"]
+position = Vector4(0, 0, -0.3, 0)
+mesh = SubResource("BoxWireMesh4D_rob6s")
+
+[node name="LeftAnaArm" type="Node4D" parent="Player/Visual"]
+position = Vector4(0, 0.219, 0, 0)
+basis = Projection(-1.19249e-08, 0, 1, 1.38943e-15, 0, 1, 0, 0, 4.37114e-08, 0, 1.91069e-15, -1, -1, 0, -1.19249e-08, -4.37114e-08)
+
+[node name="Shoulder" type="Node4D" parent="Player/Visual/LeftAnaArm"]
+position = Vector4(0, 0, -0.2, 0.2)
+basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, 0.696364, 0, 0.984808, 0.122788, -0.122788, 0, 0, 0.707107, 0.707107)
+
+[node name="ArmMesh" type="MeshInstance4D" parent="Player/Visual/LeftAnaArm/Shoulder"]
+position = Vector4(0, 0, -0.3, 0)
+mesh = SubResource("BoxWireMesh4D_rob6s")
+
+[node name="LeftAnaLeg" type="Node4D" parent="Player/Visual"]
+position = Vector4(-0.1, -0.344, 0, 0.1)
+basis = Projection(1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1)
+
+[node name="Leg" type="MeshInstance4D" parent="Player/Visual/LeftAnaLeg"]
+position = Vector4(0, -0.172, 0, 0)
+mesh = SubResource("BoxWireMesh4D_ihaoq")
+
+[node name="Knee" type="Node4D" parent="Player/Visual/LeftAnaLeg/Leg"]
+position = Vector4(0, -0.172, 0, 0)
+basis = Projection(1, 0, 0, 0, 0, 0.233445, -0.97237, 0, 0, 0.97237, 0.233445, 0, 0, 0, 0, 1)
+
+[node name="Leg2" type="MeshInstance4D" parent="Player/Visual/LeftAnaLeg/Leg/Knee"]
+position = Vector4(0, -0.172, 0, 0)
+mesh = SubResource("BoxWireMesh4D_ihaoq")
+
+[node name="RightAnaLeg" type="Node4D" parent="Player/Visual"]
+position = Vector4(0.1, -0.344, 0, 0.1)
+basis = Projection(1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1)
+
+[node name="Leg" type="MeshInstance4D" parent="Player/Visual/RightAnaLeg"]
+position = Vector4(0, -0.172, 0, 0)
+mesh = SubResource("BoxWireMesh4D_ihaoq")
+
+[node name="Knee" type="Node4D" parent="Player/Visual/RightAnaLeg/Leg"]
+position = Vector4(0, -0.172, 0, 0)
+basis = Projection(1, 0, 0, 0, 0, 0.233445, -0.97237, 0, 0, 0.97237, 0.233445, 0, 0, 0, 0, 1)
+
+[node name="Leg2" type="MeshInstance4D" parent="Player/Visual/RightAnaLeg/Leg/Knee"]
+position = Vector4(0, -0.172, 0, 0)
+mesh = SubResource("BoxWireMesh4D_ihaoq")
+
+[node name="RightKataLeg" type="Node4D" parent="Player/Visual"]
+position = Vector4(0.1, -0.344, 0, -0.1)
+basis = Projection(1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1)
+
+[node name="Leg" type="MeshInstance4D" parent="Player/Visual/RightKataLeg"]
+position = Vector4(0, -0.172, 0, 0)
+mesh = SubResource("BoxWireMesh4D_ihaoq")
+
+[node name="Knee" type="Node4D" parent="Player/Visual/RightKataLeg/Leg"]
+position = Vector4(0, -0.172, 0, 0)
+basis = Projection(1, 0, 0, 0, 0, 0.233445, -0.97237, 0, 0, 0.97237, 0.233445, 0, 0, 0, 0, 1)
+
+[node name="Leg2" type="MeshInstance4D" parent="Player/Visual/RightKataLeg/Leg/Knee"]
+position = Vector4(0, -0.172, 0, 0)
+mesh = SubResource("BoxWireMesh4D_ihaoq")
+
+[node name="LeftKataLeg" type="Node4D" parent="Player/Visual"]
+position = Vector4(-0.1, -0.344, 0, -0.1)
+basis = Projection(1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1)
+
+[node name="Leg" type="MeshInstance4D" parent="Player/Visual/LeftKataLeg"]
+position = Vector4(0, -0.172, 0, 0)
+mesh = SubResource("BoxWireMesh4D_ihaoq")
+
+[node name="Knee" type="Node4D" parent="Player/Visual/LeftKataLeg/Leg"]
+position = Vector4(0, -0.172, 0, 0)
+basis = Projection(1, 0, 0, 0, 0, 0.233445, -0.97237, 0, 0, 0.97237, 0.233445, 0, 0, 0, 0, 1)
+
+[node name="Leg2" type="MeshInstance4D" parent="Player/Visual/LeftKataLeg/Leg/Knee"]
+position = Vector4(0, -0.172, 0, 0)
+mesh = SubResource("BoxWireMesh4D_ihaoq")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
+libraries = {
+"": SubResource("AnimationLibrary_41whg")
+}
+autoplay = "idle"
+script = ExtResource("4_5lngi")
+
+[node name="Player2" type="Node4D" parent="."]
+position = Vector4(-1.00191, 1.04033, 0.453488, 0.0528575)
+basis = Projection(-0.857805, 0, 0.496091, -0.134401, 0, 1, 0, 0, -0.512095, 0, -0.802587, 0.305961, 0.0439166, 0, 0.331281, 0.94251)
+rotation_edit_mode = 2
+
+[node name="Neck" type="Node4D" parent="Player2"]
+position = Vector4(0, 1.25, 0, 0)
+basis = Projection(0.984808, -0.173648, 0, 0, 0.173648, 0.984808, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+
+[node name="HeadMesh" type="MeshInstance4D" parent="Player2/Neck"]
+position = Vector4(0, 0.25, 0, 0)
+mesh = SubResource("BoxWireMesh4D_0bsch")
+
+[node name="Eyes" type="Node4D" parent="Player2/Neck"]
+position = Vector4(0, 0.325, -0.25, 0)
+basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4.37114e-08, -1, 0, 0, 1, 4.37114e-08)
+
+[node name="LeftEye" type="MeshInstance4D" parent="Player2/Neck/Eyes"]
+position = Vector4(-0.125, 0, 0, 0)
+basis = Projection(0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_73qh4")
+mesh = ExtResource("2_h4cnt")
+
+[node name="RightEye" type="MeshInstance4D" parent="Player2/Neck/Eyes"]
+position = Vector4(0.125, 0, 0, 0)
+basis = Projection(0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_h6dmi")
+mesh = ExtResource("2_h4cnt")
+
+[node name="Blink" type="AnimationPlayer" parent="Player2/Neck/Eyes"]
+libraries = {
+"": SubResource("AnimationLibrary_0m8th")
+}
+script = ExtResource("3_06m3u")
+
+[node name="Mouth" type="Node4D" parent="Player2/Neck"]
+position = Vector4(0, 0.085, -0.25, 0)
+
+[node name="Mesh" type="MeshInstance4D" parent="Player2/Neck/Mouth"]
+position = Vector4(0, 0.25, 0, 0)
+basis = Projection(0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, -2.18557e-08, 0.5, 0, 0, -0.5, -2.18557e-08)
+material_override = SubResource("WireMaterial4D_nwydi")
+mesh = ExtResource("3_0qeu6")
+
+[node name="Visual" type="MeshInstance4D" parent="Player2"]
+position = Vector4(0, 0.906, 0, 0)
+mesh = SubResource("BoxWireMesh4D_5jhw1")
+
+[node name="LeftKataArm" type="Node4D" parent="Player2/Visual"]
+position = Vector4(0, 0.219, 0, 0)
+basis = Projection(-4.37114e-08, 0, -1, 0, 0, 1, 0, 0, 1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
+
+[node name="Shoulder" type="Node4D" parent="Player2/Visual/LeftKataArm"]
+position = Vector4(0, 0, -0.2, -0.2)
+basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, -0.696364, 0, 0.984808, 0.122788, 0.122788, 0, 0, -0.707107, 0.707107)
+
+[node name="ArmMesh" type="MeshInstance4D" parent="Player2/Visual/LeftKataArm/Shoulder"]
+position = Vector4(0, 0, -0.3, 0)
+mesh = SubResource("BoxWireMesh4D_rob6s")
+
+[node name="RightAnaArm" type="Node4D" parent="Player2/Visual"]
+position = Vector4(0, 0.219, 0, 0)
+basis = Projection(-4.37114e-08, 0, 1, 0, 0, 1, 0, 0, -1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
+
+[node name="Shoulder" type="Node4D" parent="Player2/Visual/RightAnaArm"]
+position = Vector4(0, 0, -0.2, 0.2)
+basis = Projection(-1, 0, 6.18172e-08, 6.18172e-08, 0, -0.173648, 0.696364, -0.696364, 0, 0.984808, 0.122788, -0.122788, 8.74228e-08, 0, 0.707107, 0.707107)
+
+[node name="ArmMesh" type="MeshInstance4D" parent="Player2/Visual/RightAnaArm/Shoulder"]
+position = Vector4(0, 0, -0.3, 0)
+mesh = SubResource("BoxWireMesh4D_rob6s")
+
+[node name="RightKataArm" type="Node4D" parent="Player2/Visual"]
+position = Vector4(0, 0.219, 0, 0)
+basis = Projection(-4.37114e-08, 0, -1, 0, 0, 1, 0, 0, -4.37114e-08, 0, 1.91069e-15, 1, -1, 0, 4.37114e-08, -4.37114e-08)
+
+[node name="Shoulder" type="Node4D" parent="Player2/Visual/RightKataArm"]
+position = Vector4(0, 0, -0.2, -0.2)
+basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, -0.696364, 0, 0.984808, 0.122788, 0.122788, 0, 0, -0.707107, 0.707107)
+
+[node name="ArmMesh" type="MeshInstance4D" parent="Player2/Visual/RightKataArm/Shoulder"]
+position = Vector4(0, 0, -0.3, 0)
+mesh = SubResource("BoxWireMesh4D_rob6s")
+
+[node name="LeftAnaArm" type="Node4D" parent="Player2/Visual"]
+position = Vector4(0, 0.219, 0, 0)
+basis = Projection(-1.19249e-08, 0, 1, 1.38943e-15, 0, 1, 0, 0, 4.37114e-08, 0, 1.91069e-15, -1, -1, 0, -1.19249e-08, -4.37114e-08)
+
+[node name="Shoulder" type="Node4D" parent="Player2/Visual/LeftAnaArm"]
+position = Vector4(0, 0, -0.2, 0.2)
+basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, 0.696364, 0, 0.984808, 0.122788, -0.122788, 0, 0, 0.707107, 0.707107)
+
+[node name="ArmMesh" type="MeshInstance4D" parent="Player2/Visual/LeftAnaArm/Shoulder"]
+position = Vector4(0, 0, -0.3, 0)
+mesh = SubResource("BoxWireMesh4D_rob6s")
+
+[node name="LeftAnaLeg" type="Node4D" parent="Player2/Visual"]
+position = Vector4(-0.1, -0.344, 0, 0.1)
+basis = Projection(1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1)
+
+[node name="Leg" type="MeshInstance4D" parent="Player2/Visual/LeftAnaLeg"]
+position = Vector4(0, -0.172, 0, 0)
+mesh = SubResource("BoxWireMesh4D_ihaoq")
+
+[node name="Knee" type="Node4D" parent="Player2/Visual/LeftAnaLeg/Leg"]
+position = Vector4(0, -0.172, 0, 0)
+basis = Projection(1, 0, 0, 0, 0, 0.233445, -0.97237, 0, 0, 0.97237, 0.233445, 0, 0, 0, 0, 1)
+
+[node name="Leg2" type="MeshInstance4D" parent="Player2/Visual/LeftAnaLeg/Leg/Knee"]
+position = Vector4(0, -0.172, 0, 0)
+mesh = SubResource("BoxWireMesh4D_ihaoq")
+
+[node name="RightAnaLeg" type="Node4D" parent="Player2/Visual"]
+position = Vector4(0.1, -0.344, 0, 0.1)
+basis = Projection(1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1)
+
+[node name="Leg" type="MeshInstance4D" parent="Player2/Visual/RightAnaLeg"]
+position = Vector4(0, -0.172, 0, 0)
+mesh = SubResource("BoxWireMesh4D_ihaoq")
+
+[node name="Knee" type="Node4D" parent="Player2/Visual/RightAnaLeg/Leg"]
+position = Vector4(0, -0.172, 0, 0)
+basis = Projection(1, 0, 0, 0, 0, 0.233445, -0.97237, 0, 0, 0.97237, 0.233445, 0, 0, 0, 0, 1)
+
+[node name="Leg2" type="MeshInstance4D" parent="Player2/Visual/RightAnaLeg/Leg/Knee"]
+position = Vector4(0, -0.172, 0, 0)
+mesh = SubResource("BoxWireMesh4D_ihaoq")
+
+[node name="RightKataLeg" type="Node4D" parent="Player2/Visual"]
+position = Vector4(0.1, -0.344, 0, -0.1)
+basis = Projection(1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1)
+
+[node name="Leg" type="MeshInstance4D" parent="Player2/Visual/RightKataLeg"]
+position = Vector4(0, -0.172, 0, 0)
+mesh = SubResource("BoxWireMesh4D_ihaoq")
+
+[node name="Knee" type="Node4D" parent="Player2/Visual/RightKataLeg/Leg"]
+position = Vector4(0, -0.172, 0, 0)
+basis = Projection(1, 0, 0, 0, 0, 0.233445, -0.97237, 0, 0, 0.97237, 0.233445, 0, 0, 0, 0, 1)
+
+[node name="Leg2" type="MeshInstance4D" parent="Player2/Visual/RightKataLeg/Leg/Knee"]
+position = Vector4(0, -0.172, 0, 0)
+mesh = SubResource("BoxWireMesh4D_ihaoq")
+
+[node name="LeftKataLeg" type="Node4D" parent="Player2/Visual"]
+position = Vector4(-0.1, -0.344, 0, -0.1)
+basis = Projection(1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1)
+
+[node name="Leg" type="MeshInstance4D" parent="Player2/Visual/LeftKataLeg"]
+position = Vector4(0, -0.172, 0, 0)
+mesh = SubResource("BoxWireMesh4D_ihaoq")
+
+[node name="Knee" type="Node4D" parent="Player2/Visual/LeftKataLeg/Leg"]
+position = Vector4(0, -0.172, 0, 0)
+basis = Projection(1, 0, 0, 0, 0, 0.233445, -0.97237, 0, 0, 0.97237, 0.233445, 0, 0, 0, 0, 1)
+
+[node name="Leg2" type="MeshInstance4D" parent="Player2/Visual/LeftKataLeg/Leg/Knee"]
+position = Vector4(0, -0.172, 0, 0)
+mesh = SubResource("BoxWireMesh4D_ihaoq")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player2"]
+libraries = {
+"": SubResource("AnimationLibrary_41whg")
+}
+autoplay = "idle"
+script = ExtResource("4_5lngi")
+
+[connection signal="button_down" from="UI/VBoxContainer/Start" to="." method="_on_start_button_down"]

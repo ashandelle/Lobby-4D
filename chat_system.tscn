@@ -9,6 +9,7 @@ base_font = ExtResource("1_wult6")
 variation_transform = Transform2D(1, 0.345, 0, 1, 0, 0)
 
 [node name="ChatSystem" type="CanvasLayer"]
+visible = false
 script = ExtResource("1_uofi8")
 
 [node name="ChatBox" type="RichTextLabel" parent="."]
