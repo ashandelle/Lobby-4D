@@ -485,7 +485,7 @@ script = ExtResource("8_t0a02")
 mesh = ExtResource("10_057n1")
 
 [node name="DuocylinderLabel" parent="." instance=ExtResource("22_frvbh")]
-position = Vector4(0.7, 2.5, 4, 2.2)
+position = Vector4(0.155, 2.5, 4, 2.2)
 basis = Projection(-1, 0, 8.74228e-08, 0, 0, 1, 0, 0, -8.74228e-08, 0, -1, 0, 0, 0, 0, 1)
 text = "If you place a circle at every point of another circle, perpendicular to that circle, you get this shape."
 character_height = 0.05
@@ -506,7 +506,7 @@ material_override = ExtResource("15_1kl6b")
 mesh = ExtResource("13_2r3dn")
 
 [node name="Label4D" parent="Duostar" instance=ExtResource("22_frvbh")]
-position = Vector4(-0.4, 1, 0, 0)
+position = Vector4(0.34577, 0.991961, 4.76837e-07, 0)
 basis = Projection(0.956305, -0.292372, 0, 0, 0.292372, 0.956305, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 text = "This is the cartesian product of two stars. I call it the duostar."
 max_width = 20.0
@@ -565,7 +565,8 @@ material_override = ExtResource("18_fo34g")
 mesh = ExtResource("18_vtb5n")
 
 [node name="RiverLabel" parent="." instance=ExtResource("22_frvbh")]
-position = Vector4(-33, 1.5, -1, 4.55)
+position = Vector4(-33, 2.45203, -1, 4.55)
+basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 text = "In 3D, the ground is 2D, and 1D manifolds divide it. In 4D, the ground is 3D, and so 1D manifolds do not divide it. You can walk around this river. Also, rivers look very cool twisting in 3 dimensions. Activate ground view by pressing G."
 character_height = 0.2
 
@@ -576,7 +577,7 @@ material_override = ExtResource("23_ra7nv")
 mesh = ExtResource("21_ifafl")
 
 [node name="Label4D" parent="Penteract" instance=ExtResource("22_frvbh")]
-position = Vector4(0, 1, 0, 0)
+position = Vector4(0, 1.31551, 0, 0)
 text = "This is the penteract, or 5-cube. It has 10 tesseract sides, 40 cube ridges, 80 square faces, 80 edges, and 32 vertices. Now this is a completely fake model, I created it by taking a tesseract, and extruding it 0 meters into the W axis (yes you can extrude into an axis the shape has, it just looks stupid) and then scaling the second tesseract down by half. It's quite literally a tesseract inside a tesseract. I've colored each edge based on its 5D coordinate."
 character_height = 0.05
 

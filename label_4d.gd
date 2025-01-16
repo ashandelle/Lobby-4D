@@ -21,6 +21,7 @@ func update_mesh():
 	
 	var mesh := ArrayWireMesh4D.new()
 	var offset = Vector4.ZERO
+	var max_offset = Vector4.ZERO
 	
 	for character in text:
 		if character == ">":
@@ -35,8 +36,13 @@ func update_mesh():
 					offset.x = -character_spacing
 		
 		offset.x += character_spacing
+		if max_offset < offset * Vector4(1, -1, 1, 1):
+			max_offset = offset
 	
-	Model.move_model(mesh, offset * -0.5)
+	offset.x -= character_spacing
+	max_offset.x -= character_spacing
+	
+	Model.move_model(mesh, max_offset * -0.5)
 	
 	visual.mesh = mesh
 	visual.scale = Vector4.ONE * character_height
