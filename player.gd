@@ -350,6 +350,10 @@ func _chat_message_entered(new_text: String):
 					ChatSystem.visible = false
 					ChatSystem.chat_box.text = ""
 					ChatSystem.recent.text = ""
+					if !simple_singleplayer:
+						send_message.rpc("[color=yellow]" + username + " disconnected.[/color]", true)
+						get_parent().delete_player.rpc(multiplayer.get_unique_id())
+					save_settings()
 					get_tree().change_scene_to_file("res://menu.tscn")
 					camera.clear_current(true)
 					locked = true
