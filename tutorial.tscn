@@ -483,6 +483,5 @@ mesh = ExtResource("11_i8soj")
 
 [node name="600 Cell" type="MeshInstance4D" parent="."]
 position = Vector4(6.59823, 1.19363, -6.62903, 17.0148)
-basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 material_override = SubResource("WireMaterial4D_ihj1i")
 mesh = ExtResource("12_jr7xp")

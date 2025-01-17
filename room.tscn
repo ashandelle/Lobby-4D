@@ -205,11 +205,7 @@ mesh = SubResource("BoxWireMesh4D_wumr2")
 position = Vector4(0, 0, 0, 0.025)
 mesh = SubResource("BoxWireMesh4D_sltnf")
 
-[node name="Flattener" type="Node4D" parent="Painting2"]
-basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0)
-rotation_edit_mode = 2
-
-[node name="Content" type="MeshInstance4D" parent="Painting2/Flattener"]
+[node name="Content" type="MeshInstance4D" parent="Painting2"]
 basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08)
 material_override = SubResource("WireMaterial4D_n4swk")
 mesh = ExtResource("4_eesit")

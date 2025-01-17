@@ -333,12 +333,12 @@ horizontal_alignment = 2
 offset_left = 1444.0
 offset_top = 339.0
 offset_right = 2510.0
-offset_bottom = 939.0
+offset_bottom = 1351.0
 
 [node name="Start" type="Button" parent="UI/VBoxContainer"]
 custom_minimum_size = Vector2(0, 205.275)
 layout_mode = 2
-size_flags_vertical = 6
+size_flags_vertical = 2
 theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
 theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
@@ -355,7 +355,7 @@ text = "Start"
 [node name="Tutorial" type="Button" parent="UI/VBoxContainer"]
 custom_minimum_size = Vector2(0, 205.275)
 layout_mode = 2
-size_flags_vertical = 6
+size_flags_vertical = 2
 theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
 theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
@@ -369,6 +369,24 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_27rp7")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_dreb7")
 theme_override_styles/normal = SubResource("StyleBoxFlat_k7vg4")
 text = "Tutorial"
+
+[node name="Exit" type="Button" parent="UI/VBoxContainer"]
+custom_minimum_size = Vector2(0, 205.275)
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_dha5k")
+theme_override_font_sizes/font_size = 128
+theme_override_styles/disabled = SubResource("StyleBoxFlat_cwyoc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_27rp7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dreb7")
+theme_override_styles/normal = SubResource("StyleBoxFlat_k7vg4")
+text = "Exit"
 
 [node name="Player" type="Node4D" parent="."]
 position = Vector4(-0.194095, 1.04033, -0.0520582, 0.176415)
@@ -706,3 +724,4 @@ script = ExtResource("4_5lngi")
 
 [connection signal="button_down" from="UI/VBoxContainer/Start" to="." method="_on_start_button_down"]
 [connection signal="button_down" from="UI/VBoxContainer/Tutorial" to="." method="_on_tutorial_button_down"]
+[connection signal="button_down" from="UI/VBoxContainer/Exit" to="." method="_on_exit_button_down"]
