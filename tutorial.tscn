@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://b766hs4l5aj6c"]
+[gd_scene load_steps=18 format=3 uid="uid://b766hs4l5aj6c"]
 
 [ext_resource type="Script" path="res://tutorial.gd" id="1_ggs6c"]
 [ext_resource type="Script" path="res://aabt.gd" id="1_oubmy"]
@@ -6,11 +6,26 @@
 [ext_resource type="ArrayWireMesh4D" uid="uid://m8ceic6v2u6v" path="res://axes.tres" id="3_lurn7"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://bglqxx2e5wj8m" path="res://Spherinder.tres" id="5_qlvqf"]
 [ext_resource type="PackedScene" uid="uid://c3lq6rvlmja4u" path="res://label_4d.tscn" id="6_6o0kw"]
+[ext_resource type="ArrayWireMesh4D" path="res://Projection Frustum Cube Thing.tres" id="7_3g03w"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://d0euraq51rdc4" path="res://Picture of Cube.tres" id="7_pm74y"]
+[ext_resource type="ArrayWireMesh4D" path="res://Projection Frustum Tesseract Thing.tres" id="9_58g1i"]
+[ext_resource type="ArrayWireMesh4D" path="res://Picture of Tesseract.tres" id="10_8718v"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://dac2k0dqqynqe" path="res://120-cell.tres" id="11_i8soj"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://bfug1x8l181rf" path="res://600-cell.tres" id="12_jr7xp"]
 
 [sub_resource type="WireMaterial4D" id="WireMaterial4D_qxdbk"]
 albedo_color = Color(0.785124, 0.627871, 0.346091, 1)
 
 [sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_mtjop"]
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_jikcy"]
+albedo_color = Color(0.5, 0.5, 0.5, 1)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_gh85k"]
+albedo_color = Color(0.498039, 0, 1, 1)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_ihj1i"]
+albedo_color = Color(0, 0.14433, 1, 1)
 
 [node name="Tutorial" type="Node4D"]
 script = ExtResource("1_ggs6c")
@@ -22,13 +37,13 @@ size = Vector4(1000, 1, 1000, 1000)
 
 [node name="Player" parent="." instance=ExtResource("2_xpyxw")]
 simple_singleplayer = true
+in_tutorial = true
 
 [node name="Axes" type="MeshInstance4D" parent="."]
 mesh = ExtResource("3_lurn7")
 
 [node name="Sign" type="Node4D" parent="."]
-position = Vector4(0, 0, -3.23933, 0)
-basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+visible = false
 
 [node name="Post" type="MeshInstance4D" parent="Sign"]
 position = Vector4(0, 0.75, 0, 0)
@@ -50,7 +65,424 @@ mesh = SubResource("BoxWireMesh4D_mtjop")
 
 [node name="Label4D" parent="Sign" instance=ExtResource("6_6o0kw")]
 position = Vector4(0.726, 1.31, 0.113, 0)
-basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
-text = "test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test"
+text = ""
 character_height = 0.05
-max_width = 22.0
+max_width = 20.0
+
+[node name="Welcome" type="Node4D" parent="."]
+position = Vector4(-0.554538, 0, -3.23933, 0)
+
+[node name="Post" type="MeshInstance4D" parent="Welcome"]
+position = Vector4(0, 0.75, 0, 0)
+basis = Projection(0.125, 0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Post2" type="MeshInstance4D" parent="Welcome"]
+position = Vector4(1.5, 0.75, 0, 0)
+basis = Projection(0.125, 0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Board" type="MeshInstance4D" parent="Welcome"]
+position = Vector4(0.75, 1.3, 0.05, 0)
+basis = Projection(1.5, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = SubResource("BoxWireMesh4D_mtjop")
+
+[node name="Label4D" parent="Welcome" instance=ExtResource("6_6o0kw")]
+position = Vector4(0.726, 1.31, 0.113, 0)
+text = "Welcome to Lobby4D! This tutorial will explain the controls of Lobby4D as well as some basic knowledge about 4D space. Follow the stone path.>>Press F for fullscreen, and enter or slash for command line and chat."
+character_height = 0.05
+max_width = 20.0
+
+[node name="3DVision" type="Node4D" parent="."]
+position = Vector4(5.48992, 0, -7.90856, 0)
+basis = Projection(0.73515, 0, -0.677904, 0, 0, 1, 0, 0, 0.677904, 0, 0.73515, 0, 0, 0, 0, 1)
+
+[node name="Post" type="MeshInstance4D" parent="3DVision"]
+position = Vector4(0, 0.75, 0, 0)
+basis = Projection(0.125, 0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Post2" type="MeshInstance4D" parent="3DVision"]
+position = Vector4(1.5, 0.75, 0, 0)
+basis = Projection(0.125, 0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Board" type="MeshInstance4D" parent="3DVision"]
+position = Vector4(0.75, 1.3, 0.05, 0)
+basis = Projection(1.5, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = SubResource("BoxWireMesh4D_mtjop")
+
+[node name="Label4D" parent="3DVision" instance=ExtResource("6_6o0kw")]
+position = Vector4(0.726, 1.31, 0.113, 0)
+text = "When you look at an object, its 3 dimensional form gets flattened to 2D using perspective projection."
+character_height = 0.05
+max_width = 20.0
+
+[node name="4DVision" type="Node4D" parent="."]
+position = Vector4(9.95465, 0, -10.1741, 0)
+basis = Projection(0.999215, 0, -0.0396167, 0, 0, 1, 0, 0, 0.0396167, 0, 0.999215, 0, 0, 0, 0, 1)
+
+[node name="Post" type="MeshInstance4D" parent="4DVision"]
+position = Vector4(0, 0.75, 0, 0)
+basis = Projection(0.125, 0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Post2" type="MeshInstance4D" parent="4DVision"]
+position = Vector4(1.5, 0.75, 0, 0)
+basis = Projection(0.125, 0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Board" type="MeshInstance4D" parent="4DVision"]
+position = Vector4(0.75, 1.3, 0.05, 0)
+basis = Projection(1.5, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = SubResource("BoxWireMesh4D_mtjop")
+
+[node name="Label4D" parent="4DVision" instance=ExtResource("6_6o0kw")]
+position = Vector4(0.726, 1.31, 0.113, 0)
+text = "The same thing happens in 4D, except that the picture is 3D. This looks exactly like the first example, but now left click and drag and you'll see that this is indeed different. Lastly, this 3D image gets flattened W axis first to make the 2D screen you see the game on. That's why a tesseract looks like a cube."
+character_height = 0.05
+max_width = 20.0
+
+[node name="GroundView" type="Node4D" parent="."]
+position = Vector4(23.1798, 0, -20.556, 22.8742)
+basis = Projection(-0.584194, 0, 0.811614, 0, 0, 0.999999, 0, 0, -0.811614, 0, -0.584194, 0, 0, 0, 0, 0.999999)
+
+[node name="Post" type="MeshInstance4D" parent="GroundView"]
+position = Vector4(0, 0.75, 0, 0)
+basis = Projection(0.125, 0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Post2" type="MeshInstance4D" parent="GroundView"]
+position = Vector4(1.5, 0.75, 0, 0)
+basis = Projection(0.125, 0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Board" type="MeshInstance4D" parent="GroundView"]
+position = Vector4(0.75, 1.3, 0.05, 0)
+basis = Projection(1.5, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = SubResource("BoxWireMesh4D_mtjop")
+
+[node name="Label4D" parent="GroundView" instance=ExtResource("6_6o0kw")]
+position = Vector4(0.726, 1.31, 0.113, 0)
+text = "In 4D, the ground is 3D. It's very useful to see the whole ground as it's where most things are, so you can press G to toggle ground view. This will show the ground as it really is- 3 dimensional. This is critical for navigating 4D scenes. You'll notice that twirl in ground view looks like roll. This is why I call it ground roll sometimes."
+character_height = 0.05
+max_width = 20.0
+
+[node name="Stone" type="MeshInstance4D" parent="."]
+position = Vector4(2.09851, 0, -0.791135, 0)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Stone2" type="MeshInstance4D" parent="."]
+position = Vector4(7.30281, 0, -2.82567, 0)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Stone3" type="MeshInstance4D" parent="."]
+position = Vector4(7.74123, 0, -6.64506, 0)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Stone4" type="MeshInstance4D" parent="."]
+position = Vector4(10.8125, 0, -8.69898, 0)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Stone5" type="MeshInstance4D" parent="."]
+position = Vector4(13.0913, 0, -14.9257, 0)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Stone6" type="MeshInstance4D" parent="."]
+position = Vector4(13.7047, 0, -16.9455, 1.25223)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Stone7" type="MeshInstance4D" parent="."]
+position = Vector4(13.7196, 0, -19.4019, 4.73949)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Stone8" type="MeshInstance4D" parent="."]
+position = Vector4(13.7329, 0, -19.6908, 8.24701)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Stone9" type="MeshInstance4D" parent="."]
+position = Vector4(13.7469, 0, -20.1264, 11.8974)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Stone10" type="MeshInstance4D" parent="."]
+position = Vector4(14.8445, 0, -23.2403, 13.78)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Stone11" type="MeshInstance4D" parent="."]
+position = Vector4(14.8445, 0, -23.2403, 13.78)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Stone12" type="MeshInstance4D" parent="."]
+position = Vector4(18.1715, 0, -25.2313, 14.4336)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Stone13" type="MeshInstance4D" parent="."]
+position = Vector4(20.7629, 0, -24.7482, 16.0791)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Stone14" type="MeshInstance4D" parent="."]
+position = Vector4(20.7629, 0, -21.1686, 18.5747)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Stone15" type="MeshInstance4D" parent="."]
+position = Vector4(22.0397, 0, -20.4492, 21.486)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Stone16" type="MeshInstance4D" parent="."]
+position = Vector4(19.5392, 0, -16.8969, 21.486)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Stone17" type="MeshInstance4D" parent="."]
+position = Vector4(17.8531, 0, -13.0873, 21.486)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Stone18" type="MeshInstance4D" parent="."]
+position = Vector4(14.2415, 0, -12.2134, 20.706)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Stone19" type="MeshInstance4D" parent="."]
+position = Vector4(11.1599, 0, -12.6478, 19.688)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Stone20" type="MeshInstance4D" parent="."]
+position = Vector4(9.7511, 0, -9.7344, 17.7319)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Stone21" type="MeshInstance4D" parent="."]
+position = Vector4(9.03156, 0, -6.73743, 17.1088)
+basis = Projection(0.75, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_jikcy")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Cube" type="MeshInstance4D" parent="."]
+position = Vector4(4.1226, 1.5, -9.88149, 0)
+basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1)
+mesh = ExtResource("7_3g03w")
+
+[node name="Projected Cube" type="MeshInstance4D" parent="."]
+position = Vector4(4.123, 1.5, -8.881, 0)
+basis = Projection(1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1)
+mesh = ExtResource("7_pm74y")
+
+[node name="Projected Cube2" type="MeshInstance4D" parent="."]
+position = Vector4(5.90007, 2.18449, -9.81155, 0)
+basis = Projection(0.639613, 0, -0.768697, 0, 0, -1, 0, 0, 0.768697, 0, 0.639613, 0, 0, 0, 0, -1)
+mesh = ExtResource("7_pm74y")
+
+[node name="4DProjection" type="MeshInstance4D" parent="."]
+position = Vector4(10.2438, 1.56852, -12.8835, 0)
+basis = Projection(0.0427978, 0, -0.999084, 0, 0, 1, 0, 0, 0.999084, 0, 0.0427978, 0, 0, 0, 0, 1)
+mesh = ExtResource("9_58g1i")
+
+[node name="PictureOfTesseract" type="MeshInstance4D" parent="."]
+position = Vector4(11.2429, 1.56852, -12.8407, 0)
+basis = Projection(0.0427978, 0, -0.999084, 0, 0, 1, 0, 0, 0.999084, 0, 0.0427978, 0, 0, 0, 0, 1)
+mesh = ExtResource("10_8718v")
+
+[node name="PictureOfTesseract2" type="MeshInstance4D" parent="."]
+position = Vector4(12.5159, 1.56852, -11.0221, 0)
+basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08)
+mesh = ExtResource("10_8718v")
+
+[node name="Navigation" type="Node4D" parent="."]
+position = Vector4(12.2704, 0, -16.2982, 0)
+basis = Projection(0.999215, 0, -0.0396167, 0, 0, 1, 0, 0, 0.0396167, 0, 0.999215, 0, 0, 0, 0, 1)
+
+[node name="Post" type="MeshInstance4D" parent="Navigation"]
+position = Vector4(0, 0.75, 0, 0)
+basis = Projection(0.125, 0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Post2" type="MeshInstance4D" parent="Navigation"]
+position = Vector4(1.5, 0.75, 0, 0)
+basis = Projection(0.125, 0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Board" type="MeshInstance4D" parent="Navigation"]
+position = Vector4(0.75, 1.3, 0.05, 0)
+basis = Projection(1.5, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = SubResource("BoxWireMesh4D_mtjop")
+
+[node name="Label4D" parent="Navigation" instance=ExtResource("6_6o0kw")]
+position = Vector4(0.726, 1.31, 0.113, 0)
+text = "Let's learn how to navigate: If something is orange, that means it's ana of you, or positive in the local W axis. If it's blue, it's kata of you, or negative in the local W axis. Left click and mouse down rotates kata, and left click mouse up rotates ana. E moves ana, and Q moves kata. Also you can use shift to run and space to jump."
+character_height = 0.05
+max_width = 20.0
+
+[node name="Twirl" type="Node4D" parent="."]
+position = Vector4(22.0024, 0, -23.7741, 17.304)
+basis = Projection(0.216633, 0, -0.976253, 0, 0, 1, 0, 0, 0.976253, 0, 0.216633, 0, 0, 0, 0, 1)
+
+[node name="Post" type="MeshInstance4D" parent="Twirl"]
+position = Vector4(0, 0.75, 0, 0)
+basis = Projection(0.125, 0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Post2" type="MeshInstance4D" parent="Twirl"]
+position = Vector4(1.5, 0.75, 0, 0)
+basis = Projection(0.125, 0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Board" type="MeshInstance4D" parent="Twirl"]
+position = Vector4(0.75, 1.3, 0.05, 0)
+basis = Projection(1.5, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = SubResource("BoxWireMesh4D_mtjop")
+
+[node name="Label4D" parent="Twirl" instance=ExtResource("6_6o0kw")]
+position = Vector4(0.726, 1.31, 0.113, 0)
+text = "If you move your mouse left and right while holding down 4D look, you do a rotation called twirl. This is a rotation on the horizontal plane. Rotation happens in planes, not axes. Too long to explain- in 4D there are two horizontal axes (axes perpendicular to up and forward) so when you rotate on those horizontal axes, they swap places. Make this text backward by twirling 180 degrees."
+character_height = 0.03
+max_width = 30.0
+
+[node name="PlanarRotation" type="Node4D" parent="."]
+position = Vector4(22.0024, 0, -29.3669, 17.304)
+basis = Projection(-0.942288, 0, -0.334803, 0, 0, 1, 0, 0, 0.334803, 0, -0.942288, 0, 0, 0, 0, 1)
+
+[node name="Post" type="MeshInstance4D" parent="PlanarRotation"]
+position = Vector4(0, 0.75, 0, 0)
+basis = Projection(0.125, 0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Post2" type="MeshInstance4D" parent="PlanarRotation"]
+position = Vector4(1.5, 0.75, 0, 0)
+basis = Projection(0.125, 0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Board" type="MeshInstance4D" parent="PlanarRotation"]
+position = Vector4(0.75, 1.3, 0.05, 0)
+basis = Projection(1.5, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = SubResource("BoxWireMesh4D_mtjop")
+
+[node name="Label4D" parent="PlanarRotation" instance=ExtResource("6_6o0kw")]
+position = Vector4(0.726, 1.31, 0.113, 0)
+text = "Okay, fine. I'll explain planar rotation. So: in 2D you can only rotate in one way, right? (not including that you can rotate CW or CCW) and yet the rotation in 2D is around an axis that doesn't exist. And in 1D, you can't rotate it at all, but if you're used to thinking about rotation being axial you may be misled to think it's possible. So, when you say 'rotate around the X axis' we really mean a rotation inside the YZ plane. If you're not convinced, in 4D a 3D volume is perpendicular to any given axis, and you can't rotate a 3D object in a 'pure' way like you can with 2D objects. So you can't rotate around an axis in 4D, you rotate inside planes."
+character_height = 0.03
+max_width = 30.0
+
+[node name="Focusing" type="Node4D" parent="."]
+position = Vector4(19.7889, 0, -12.1235, 21.3077)
+basis = Projection(-0.738962, 0, 0.673747, 0, 0, 1, 0, 0, -0.673747, 0, -0.738962, 0, 0, 0, 0, 1)
+
+[node name="Post" type="MeshInstance4D" parent="Focusing"]
+position = Vector4(0, 0.75, 0, 0)
+basis = Projection(0.125, 0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Post2" type="MeshInstance4D" parent="Focusing"]
+position = Vector4(1.5, 0.75, 0, 0)
+basis = Projection(0.125, 0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Board" type="MeshInstance4D" parent="Focusing"]
+position = Vector4(0.75, 1.3, 0.05, 0)
+basis = Projection(1.5, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = SubResource("BoxWireMesh4D_mtjop")
+
+[node name="Label4D" parent="Focusing" instance=ExtResource("6_6o0kw")]
+position = Vector4(0.726, 1.31, 0.113, 0)
+text = "If you hold down right click, you can 'focus'. Focusing narrows your 4D fov and slows your movement, allowing you to get smooth almost slice slike scrolls through 4D shapes. Try it out."
+character_height = 0.05
+max_width = 20.0
+
+[node name="Exit" type="Node4D" parent="."]
+position = Vector4(8.55298, -2.07036e-07, -4.54146, 17.1119)
+basis = Projection(-0.809516, 0, -0.587097, 0, 0, 1, 0, 0, 0.587097, 0, -0.809516, 0, 0, 0, 0, 1)
+
+[node name="Post" type="MeshInstance4D" parent="Exit"]
+position = Vector4(0, 0.75, 0, 0)
+basis = Projection(0.125, 0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Post2" type="MeshInstance4D" parent="Exit"]
+position = Vector4(1.5, 0.75, 0, 0)
+basis = Projection(0.125, 0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = ExtResource("5_qlvqf")
+
+[node name="Board" type="MeshInstance4D" parent="Exit"]
+position = Vector4(0.75, 1.3, 0.05, 0)
+basis = Projection(1.5, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0.125, 0, 0, 0, 0, 0.125)
+material_override = SubResource("WireMaterial4D_qxdbk")
+mesh = SubResource("BoxWireMesh4D_mtjop")
+
+[node name="Label4D" parent="Exit" instance=ExtResource("6_6o0kw")]
+position = Vector4(0.726, 1.31, 0.113, 0)
+text = "The last thing is you can press 1 to do a silly emote. It's not visible to you though. Walk into the 600 cell to exit."
+character_height = 0.05
+max_width = 20.0
+
+[node name="120 Cell" type="MeshInstance4D" parent="."]
+position = Vector4(17.6779, 0.992158, -9.4884, 21.3219)
+material_override = SubResource("WireMaterial4D_gh85k")
+mesh = ExtResource("11_i8soj")
+
+[node name="600 Cell" type="MeshInstance4D" parent="."]
+position = Vector4(6.59823, 1.19363, -6.62903, 17.0148)
+basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_ihj1i")
+mesh = ExtResource("12_jr7xp")

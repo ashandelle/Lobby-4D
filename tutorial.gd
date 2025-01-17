@@ -16,3 +16,13 @@ func _ready():
 		collider.position = Vector4(floor_position.x, 1.5, floor_position.y, floor_position.z)
 		collider.size = Vector4(0.5, 3.0, 0.5, 0.5)
 		add_child(collider)
+	
+	#var proj := ArrayWireMesh4D.new()
+	#
+	#Model.create_tesseract(proj)
+	#
+	##Model.pyramid(proj, 0.0)
+	##proj.vertices[16] = Vector4(0, 0, 2, 0)
+	#proj = Model.project_model(proj, Vector4(0, 0, 2, 0))
+	#
+	#Model.save(proj, "Picture of Tesseract")

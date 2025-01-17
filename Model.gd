@@ -991,3 +991,19 @@ static func create_24_cell(vertex_radius = 0.5) -> ArrayWireMesh4D:
 				for j in 8:
 					mesh.append_edge_indices(i+16, (j * 2) + 1)
 	return mesh
+
+## Forward is negative Z
+static func project_model(model: ArrayWireMesh4D, from: Vector4, view_direction = Projection.IDENTITY, focal_length = 1.0, render_material = false) -> ArrayWireMesh4D:
+	var image := ArrayWireMesh4D.new()
+	
+	for vert in model.vertices:
+		var transformed_vert = (vert - from) * Basis4D.inverse(view_direction)
+		
+		image.append_vertex((transformed_vert / (transformed_vert.z / focal_length)) * Vector4(1, 1, 0, 1), false)
+	
+	image.edge_indices = model.edge_indices.duplicate()
+	
+	if render_material:
+		image.material = model.material.duplicate()
+	
+	return image

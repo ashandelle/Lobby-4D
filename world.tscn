@@ -29,7 +29,7 @@
 [ext_resource type="PackedScene" uid="uid://c18ixaflgxmlu" path="res://parkour_course.tscn" id="24_nktov"]
 [ext_resource type="Script" path="res://planar_tesseract.gd" id="27_4eb1m"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://ck4kijuundpax" path="res://2D Surf Tesseract.tres" id="28_mtkaw"]
-[ext_resource type="ArrayWireMesh4D" path="res://600-cell.tres" id="29_3e3u3"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://bfug1x8l181rf" path="res://600-cell.tres" id="29_3e3u3"]
 [ext_resource type="Script" path="res://600_cell.gd" id="30_1ni61"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://bglqxx2e5wj8m" path="res://Spherinder.tres" id="31_wda60"]
 [ext_resource type="Script" path="res://back.gd" id="32_tq3bv"]
@@ -566,7 +566,6 @@ mesh = ExtResource("18_vtb5n")
 
 [node name="RiverLabel" parent="." instance=ExtResource("22_frvbh")]
 position = Vector4(-33, 2.45203, -1, 4.55)
-basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 text = "In 3D, the ground is 2D, and 1D manifolds divide it. In 4D, the ground is 3D, and so 1D manifolds do not divide it. You can walk around this river. Also, rivers look very cool twisting in 3 dimensions. Activate ground view by pressing G."
 character_height = 0.2
 
@@ -577,7 +576,7 @@ material_override = ExtResource("23_ra7nv")
 mesh = ExtResource("21_ifafl")
 
 [node name="Label4D" parent="Penteract" instance=ExtResource("22_frvbh")]
-position = Vector4(0, 1.31551, 0, 0)
+position = Vector4(1.19209e-07, 1.0263, 0, 5.96046e-08)
 text = "This is the penteract, or 5-cube. It has 10 tesseract sides, 40 cube ridges, 80 square faces, 80 edges, and 32 vertices. Now this is a completely fake model, I created it by taking a tesseract, and extruding it 0 meters into the W axis (yes you can extrude into an axis the shape has, it just looks stupid) and then scaling the second tesseract down by half. It's quite literally a tesseract inside a tesseract. I've colored each edge based on its 5D coordinate."
 character_height = 0.05
 

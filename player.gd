@@ -13,6 +13,10 @@ class_name Player extends Node4D
 
 @export var simple_singleplayer := false
 
+@export var in_tutorial := false
+
+var disable_4d := false
+
 # If the player is locked, it can't move
 var locked := false
 
@@ -67,6 +71,8 @@ var crosshair_mode: crosshair_modes = crosshair_modes.OFF
 var vertical_velocity := 0.0
 
 func _ready():
+	disable_4d = in_tutorial
+	
 	if is_multiplayer_authority() or simple_singleplayer:
 		camera.make_current()
 		$Visual.visible = false
@@ -81,6 +87,10 @@ func _ready():
 			ChatSystem.visible = true
 		ChatSystem.chat_line.text_submitted.connect(_chat_message_entered)
 		camera.position.y = 1.575
+		
+		if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		
 		load_settings()
 		#send_message.rpc("[color=yellow]Player connecting...[/color]")
 	else:
@@ -95,6 +105,14 @@ func _ready():
 		head.position.y = 0.25
 
 func _process(delta):
+	if in_tutorial:
+		if global_position.distance_squared_to(Vector4(9.955, 0, -10.174, 0)) < pow(3.5, 2.0):
+			disable_4d = false
+		if global_position.distance_squared_to(Vector4(6.6, 0, -6.63, 17)) < pow(0.5, 2.0):
+			get_tree().change_scene_to_file("res://menu.tscn")
+			camera.clear_current(true)
+			locked = true
+	
 	if (is_multiplayer_authority() or simple_singleplayer) and !locked:
 		if Input.is_action_pressed("focus"):
 			camera.w_fade_distance = lerp(camera.w_fade_distance, 0.0, 1.0 - pow(2.0, -delta / 0.075))
@@ -158,10 +176,10 @@ func _process(delta):
 			if Input.is_action_pressed("left"):
 				movement -= basis.x
 				title = "walk x"
-			if Input.is_action_pressed("kata"):
+			if Input.is_action_pressed("kata") and !disable_4d:
 				movement -= basis.w
 				title = "walk w"
-			if Input.is_action_pressed("ana"):
+			if Input.is_action_pressed("ana") and !disable_4d:
 				movement += basis.w
 				title = "walk w"
 			if Input.is_action_pressed("forward"):
@@ -184,7 +202,7 @@ func _process(delta):
 					
 					position += abs(step_taken) * normal
 			
-			if Input.is_action_just_pressed("ground view"):
+			if Input.is_action_just_pressed("ground view") and !disable_4d:
 				use_ground_view = not use_ground_view
 				_set_camera_basis_from_angle()
 			
@@ -233,17 +251,18 @@ func _process(delta):
 				username_container.scale.x = 1.0 * (current_camera.focal_length_4d / current_camera.global_position.distance_to(global_position + (Vector4.UP * 2)))
 				username_container.scale.y = username_container.scale.x
 	
-	var time = float(Time.get_ticks_msec() + (multiplayer.get_unique_id() % 1000)) / 1000.0
-	
-	if flapping_arms > 0.0:
-		shoulder_angle = (sin(time * 12.0) * 0.65) + 0.2
-	else:
-		shoulder_angle = (sin(time * 1.5) * 0.05) + -1.35
-	
-	left_ana_shoulder.rotation.position.x = shoulder_angle
-	right_ana_shoulder.rotation.position.x = shoulder_angle
-	left_kata_shoulder.rotation.position.x = shoulder_angle
-	right_kata_shoulder.rotation.position.x = shoulder_angle
+	if !in_tutorial:
+		var time = float(Time.get_ticks_msec() + (multiplayer.get_unique_id() % 1000)) / 1000.0
+		
+		if flapping_arms > 0.0:
+			shoulder_angle = (sin(time * 12.0) * 0.65) + 0.2
+		else:
+			shoulder_angle = (sin(time * 1.5) * 0.05) + -1.35
+		
+		left_ana_shoulder.rotation.position.x = shoulder_angle
+		right_ana_shoulder.rotation.position.x = shoulder_angle
+		left_kata_shoulder.rotation.position.x = shoulder_angle
+		right_kata_shoulder.rotation.position.x = shoulder_angle
 
 
 func _input(event):
@@ -256,7 +275,7 @@ func _input(event):
 			else:
 				rot = Basis4D.compose(Basis4D.from_zx(-change.x), Basis4D.from_zw(change.y))
 		else:
-			if Input.is_action_pressed("4d look"):
+			if Input.is_action_pressed("4d look") and !disable_4d:
 				rot = Basis4D.compose(Basis4D.from_xw(-change.x), Basis4D.from_zw(change.y))
 			else:
 				rot = Basis4D.from_zx(-change.x)
@@ -285,7 +304,6 @@ func _notification(what):
 			send_message.rpc("[color=yellow]" + username + " disconnected.[/color]", true)
 			get_parent().delete_player.rpc(multiplayer.get_unique_id())
 		save_settings()
-
 
 func _on_username_selector_text_submitted(new_text):
 	if is_multiplayer_authority():
@@ -323,10 +341,18 @@ func _chat_message_entered(new_text: String):
 			
 			match command:
 				"help":
-					send_message("[color=green]Commands and their output are only visible to you. Here are all of the commands:\ntoggle_depth_fade - toggles whether far away objects fade out or not\ndepth_start - sets the distance at which depth fading begins\nusername - sets your username\nfar - sets how far you can see if depth fading is enabled\ncrosshair - type a number afterward as the argument. 0 is off, 2 is always visible, 1 is only in ground view.\ntoggle_ground_plane - shows a red line in ground view that helps you line things up.\nmouse_sens - this command prints your mouse sensitivity. if you type a number after it, it sets your mouse sensitivity to it.[/color]")
+					send_message("[color=green]Commands and their output are only visible to you. Here are all of the commands:\ntoggle_depth_fade - toggles whether far away objects fade out or not\ndepth_start - sets the distance at which depth fading begins\nusername - sets your username\nfar - sets how far you can see if depth fading is enabled\ncrosshair - type a number afterward as the argument. 0 is off, 2 is always visible, 1 is only in ground view.\ntoggle_ground_plane - shows a red line in ground view that helps you line things up.\nmouse_sens - this command prints your mouse sensitivity. if you type a number after it, it sets your mouse sensitivity to it.\nexit - exit to menu.[/color]")
 				"toggle_depth_fade":
 					camera.depth_fade = !camera.depth_fade
 					send_message("[color=green]Depth fade set to " + str(camera.depth_fade) + "![/color]")
+				"exit":
+					hide_chat()
+					ChatSystem.visible = false
+					ChatSystem.chat_box.text = ""
+					ChatSystem.recent.text = ""
+					get_tree().change_scene_to_file("res://menu.tscn")
+					camera.clear_current(true)
+					locked = true
 				"depth_start":
 					camera.depth_fade_start = float(line.substr(first_space + 1))
 					if camera.depth_fade:

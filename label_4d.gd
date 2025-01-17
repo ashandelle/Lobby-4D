@@ -36,8 +36,9 @@ func update_mesh():
 					offset.x = -character_spacing
 		
 		offset.x += character_spacing
-		if max_offset < offset * Vector4(1, -1, 1, 1):
+		if max_offset < offset:
 			max_offset = offset
+		max_offset.y = offset.y
 	
 	offset.x -= character_spacing
 	max_offset.x -= character_spacing
@@ -45,6 +46,9 @@ func update_mesh():
 	Model.move_model(mesh, max_offset * -0.5)
 	
 	visual.mesh = mesh
+	visual.material_override = WireMaterial4D.new()
+	visual.material_override.line_thickness = 2.0
+	visual.material_override.albedo_color = Color(0.7, 0.7, 0.7, 1.0)
 	visual.scale = Vector4.ONE * character_height
 
 func _ready():
