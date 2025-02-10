@@ -48,9 +48,9 @@ func update_mesh():
 	Model.move_model(mesh, max_offset * -0.5)
 	
 	visual.mesh = mesh
-	outline.mesh = mesh
+	#outline.mesh = mesh
 	visual.scale = Vector4.ONE * character_height
-	outline.scale = Vector4.ONE * character_height
+	#outline.scale = Vector4.ONE * character_height
 
 func _ready():
 	update_mesh()

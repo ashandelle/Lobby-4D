@@ -17,4 +17,5 @@ material_override = SubResource("WireMaterial4D_rtll4")
 
 [node name="Outline" type="MeshInstance4D" parent="."]
 position = Vector4(0, 0, -0.001, 0)
+visible = false
 material_override = SubResource("WireMaterial4D_nmyxc")

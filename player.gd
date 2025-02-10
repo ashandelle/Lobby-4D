@@ -25,6 +25,8 @@ var in_chat := false
 
 @export var mouseSensitivity := 0.005
 
+@export var focusMouseSensitivity := 0.0
+
 @export var shoulder_angle = -1.35
 
 @export var jump_force := 4.0
@@ -42,6 +44,13 @@ enum crosshair_modes {
 	GROUND_VIEW_ONLY,
 	ALWAYS
 }
+
+enum ground_view_rotation_modes {
+	ANA_KATA,
+	UNCHANGED
+}
+
+var ground_view_rotation_mode: ground_view_rotation_modes = ground_view_rotation_modes.ANA_KATA
 
 var crosshair_mode: crosshair_modes = crosshair_modes.OFF
 
@@ -274,9 +283,9 @@ func _process(delta):
 
 func _input(event):
 	if event is InputEventMouseMotion and (is_multiplayer_authority() or simple_singleplayer) and !locked and !in_chat:
-		var change: Vector2 = event.screen_relative * mouseSensitivity
+		var change: Vector2 = event.screen_relative * ((mouseSensitivity if focusMouseSensitivity == 0.0 else focusMouseSensitivity) if Input.is_action_pressed("focus") else mouseSensitivity)
 		var rot := Projection.IDENTITY
-		if use_ground_view:
+		if use_ground_view and ground_view_rotation_mode == ground_view_rotation_modes.ANA_KATA:
 			if Input.is_action_pressed("4d look"):
 				rot = Basis4D.from_xw(-change.x)
 			else:
@@ -348,7 +357,7 @@ func _chat_message_entered(new_text: String):
 			
 			match command:
 				"help":
-					send_message("[color=green]Commands and their output are only visible to you. Here are all of the commands:\ntoggle_depth_fade - toggles whether far away objects fade out or not\ndepth_start - sets the distance at which depth fading begins\nusername - sets your username\nfar - sets how far you can see if depth fading is enabled\ncrosshair - type a number afterward as the argument. 0 is off, 2 is always visible, 1 is only in ground view.\ntoggle_ground_plane - shows a red line in ground view that helps you line things up.\nmouse_sens - this command prints your mouse sensitivity. if you type a number after it, it sets your mouse sensitivity to it.\nexit - exit to menu.[/color]")
+					send_message("[color=green]Commands and their output are only visible to you. Here are all of the commands:\ntoggle_depth_fade - toggles whether far away objects fade out or not\ndepth_start - sets the distance at which depth fading begins\nusername - sets your username\nfar - sets how far you can see if depth fading is enabled\ncrosshair - type a number afterward as the argument. 0 is off, 2 is always visible, 1 is only in ground view.\ntoggle_ground_plane - shows a red line in ground view that helps you line things up.\nmouse_sens - this command prints your mouse sensitivity. if you type a number after it, it sets your mouse sensitivity to it.\nexit - exit to menu.\nfocus_mouse_sens - changes the mouse sensitivity specifically when focusing. If set to 0.0, this setting is ignored. (default value)\nground_view_look_style - changes how rotation works in ground view. 0 is standard, 1 is where you're locked to left and right and must use the mouse button to look ana and kata.[/color]")
 				"toggle_depth_fade":
 					camera.depth_fade = !camera.depth_fade
 					send_message("[color=green]Depth fade set to " + str(camera.depth_fade) + "![/color]")
@@ -407,6 +416,13 @@ func _chat_message_entered(new_text: String):
 						send_message("[color=green]Crosshair mode set.[/color]")
 					else:
 						send_message("[color=red]Invalid integer, see /help.[/color]")
+				"ground_view_look_style":
+					var typed_integer := int(line.substr(first_space + 1))
+					if typed_integer >= 0 and typed_integer <= 1:
+						ground_view_rotation_mode = typed_integer
+						send_message("[color=green]Ground view look style set.[/color]")
+					else:
+						send_message("[color=red]Invalid integer, see /help.[/color]")
 				"toggle_ground_plane":
 					ground_plane_visualizer = !ground_plane_visualizer
 					send_message("[color=green]\"Show ground plane\" set to " + str(ground_plane_visualizer) + ".[/color]")
@@ -416,6 +432,12 @@ func _chat_message_entered(new_text: String):
 					else:
 						mouseSensitivity = float(line.substr(first_space + 1)) / 100.0
 						send_message("[color=green]Mouse sensitivity changed.[/color]")
+				"focus_mouse_sens":
+					if line.length() == 16:
+						send_message("[color=green]Focus mouse sensitivity is set to " + str(focusMouseSensitivity * 100.0) + "[/color]")
+					else:
+						focusMouseSensitivity = float(line.substr(first_space + 1)) / 100.0
+						send_message("[color=green]Focus mouse sensitivity changed.[/color]")
 				_:
 					send_message("[color=red]Error: unrecognized command \"" + command + "\". Consider using /help for the command list.[/color]")
 		else:
@@ -455,10 +477,12 @@ func save_settings():
 	settings_file.store_float(camera.depth_fade_start)
 	settings_file.store_float(camera.far)
 	settings_file.store_float(mouseSensitivity)
+	settings_file.store_float(focusMouseSensitivity)
 	
 	var combined: int = crosshair_mode
 	combined += 4 if camera.depth_fade else 0
 	combined += 8 if ground_plane_visualizer else 0
+	combined += 16 * ground_view_rotation_mode
 	
 	settings_file.store_8(combined)
 	
@@ -471,7 +495,11 @@ func load_settings() -> bool:
 		camera.far = settings_file.get_float()
 		mouseSensitivity = settings_file.get_float()
 		
+		if settings_file.get_length() > 13: # support old versions of the save file
+			focusMouseSensitivity = settings_file.get_float()
+		
 		var combined: int = settings_file.get_8()
+		ground_view_rotation_mode = combined & 16
 		ground_plane_visualizer = bool(combined & 8)
 		camera.depth_fade = bool(combined & 4)
 		crosshair_mode = combined & 3
