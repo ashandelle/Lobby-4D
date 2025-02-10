@@ -342,7 +342,7 @@ offset_top = 1066.0
 offset_right = 1560.0
 offset_bottom = 1203.0
 theme = SubResource("Theme_rajfs")
-max_value = 9999.0
+max_value = 999999.0
 prefix = "Port:"
 
 [node name="Explanation" type="Label" parent="UI/Control"]
