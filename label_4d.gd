@@ -4,6 +4,8 @@ class_name Label4D extends Node4D
 
 @onready var visual = $Mesh
 
+@onready var outline = $Outline
+
 @export var character_spacing := 0.75
 
 @export var character_height := 0.1
@@ -46,10 +48,9 @@ func update_mesh():
 	Model.move_model(mesh, max_offset * -0.5)
 	
 	visual.mesh = mesh
-	visual.material_override = WireMaterial4D.new()
-	visual.material_override.line_thickness = 2.0
-	visual.material_override.albedo_color = Color(0.7, 0.7, 0.7, 1.0)
+	outline.mesh = mesh
 	visual.scale = Vector4.ONE * character_height
+	outline.scale = Vector4.ONE * character_height
 
 func _ready():
 	update_mesh()

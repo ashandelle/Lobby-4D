@@ -455,6 +455,14 @@ points = PackedVector2Array(-1280, 0, 1280, 0)
 width = 4.0
 default_color = Color(1, 0, 0, 0.501961)
 
+[node name="ColorRect" type="ColorRect" parent="UI"]
+visible = false
+offset_left = 997.0
+offset_top = 487.0
+offset_right = 1479.0
+offset_bottom = 954.0
+color = Color(1, 0, 0, 1)
+
 [node name="Hitbox" type="Node4D" parent="." groups=["colliders"]]
 position = Vector4(0, 0.813, 0, 0)
 script = ExtResource("6_in4ig")

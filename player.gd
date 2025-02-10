@@ -113,6 +113,13 @@ func _process(delta):
 			camera.clear_current(true)
 			locked = true
 	
+	#if position.distance_to(Vector4(3, 0, 0, 0)) < 1.0: # emulation of area entered
+		#$UI/ColorRect.visible = is_multiplayer_authority()
+		#print(is_multiplayer_authority())
+		#print(multiplayer.get_unique_id())
+	#else:
+		#$UI/ColorRect.visible = false
+	
 	if (is_multiplayer_authority() or simple_singleplayer) and !locked:
 		if Input.is_action_pressed("focus"):
 			camera.w_fade_distance = lerp(camera.w_fade_distance, 0.0, 1.0 - pow(2.0, -delta / 0.075))
