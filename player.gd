@@ -169,7 +169,7 @@ func _process(delta):
 		if grounded:
 			vertical_velocity = maxf(vertical_velocity, 0.0)
 			if Input.is_action_pressed("jump") and !in_chat:
-				vertical_velocity = jump_force
+				vertical_velocity = jump_force * sqrt(scale.x)
 		else:
 			vertical_velocity -= gravity * delta
 		position.y += vertical_velocity * delta
@@ -209,7 +209,7 @@ func _process(delta):
 			if movement == Vector4.ZERO:
 				play_anim.rpc("RESET")
 			else:
-				step_taken = movement.normalized() * delta * (running_speed if Input.is_action_pressed("run") else speed)
+				step_taken = movement.normalized() * delta * (running_speed if Input.is_action_pressed("run") else speed) * scale.x
 				position += step_taken
 				play_anim.rpc(title, 2.0 if Input.is_action_pressed("run") else 1.0)
 				
