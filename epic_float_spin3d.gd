@@ -1,0 +1,14 @@
+extends MeshInstance4D
+
+var random_offset := 0.0
+
+@export var default_height := 1.0
+
+func _ready():
+	randomize()
+	random_offset = randf()
+
+func _process(delta):
+	position.y = default_height + (sin(Time.get_ticks_msec() / 1000.0 + random_offset) / 16.0)
+	
+	basis = Basis4D.from_zx(delta) * basis

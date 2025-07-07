@@ -1,0 +1,99 @@
+[gd_scene load_steps=12 format=3 uid="uid://dnikr24uj1gtu"]
+
+[ext_resource type="ArrayWireMesh4D" uid="uid://be1fng5xxrteg" path="res://Tetrahedron.off" id="1_2icfa"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://c8wyefstdnq8v" path="res://Octahedron.off" id="2_t2hm0"]
+[ext_resource type="Script" path="res://epic_float_spin3d.gd" id="2_xffbn"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://7upe0ykpp1u7" path="res://Dodecahedron.off" id="3_82nmj"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://bihpac538noll" path="res://Icosahedron.off" id="3_pvreh"]
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_87xe2"]
+line_thickness = 3.0
+albedo_color = Color(0.921569, 0.917647, 0.835294, 1)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_6jbwo"]
+size = Vector4(0.25, 0.5, 0.25, 0)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_nend5"]
+line_thickness = 3.0
+albedo_color = Color(0.893742, 0.176497, 0.467212, 1)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_4y7ch"]
+size = Vector4(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_afguh"]
+line_thickness = 3.0
+albedo_color = Color(0.224651, 0.975206, 0.308143, 1)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_or0ss"]
+line_thickness = 3.0
+albedo_color = Color(0.657908, 0.407282, 0.859799, 1)
+
+[node name="PlatonicSolids3D" type="Node4D"]
+
+[node name="Pedestal1" type="MeshInstance4D" parent="."]
+position = Vector4(2.128, 0.25, 0, 0)
+material_override = SubResource("WireMaterial4D_87xe2")
+mesh = SubResource("BoxWireMesh4D_6jbwo")
+
+[node name="Pedestal2" type="MeshInstance4D" parent="."]
+position = Vector4(0.657, 0.25, 2.023, 0)
+basis = Projection(-0.45399, 0, -0.891007, 0, 0, 1, 0, 0, 0.891007, 0, -0.45399, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_87xe2")
+mesh = SubResource("BoxWireMesh4D_6jbwo")
+
+[node name="Cube" type="MeshInstance4D" parent="Pedestal2"]
+position = Vector4(0, 0.7, 0, 0)
+basis = Projection(0.75, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_nend5")
+mesh = SubResource("BoxWireMesh4D_4y7ch")
+script = ExtResource("2_xffbn")
+default_height = 0.7
+
+[node name="Pedestal3" type="MeshInstance4D" parent="."]
+position = Vector4(-1.72, 0.25, 1.25, 0)
+basis = Projection(-0.809017, 0, 0.587785, 0, 0, 1, 0, 0, -0.587785, 0, -0.809017, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_87xe2")
+mesh = SubResource("BoxWireMesh4D_6jbwo")
+
+[node name="Octahedron" type="MeshInstance4D" parent="Pedestal3"]
+position = Vector4(0, 0.7, 0, 0)
+basis = Projection(0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_nend5")
+mesh = ExtResource("2_t2hm0")
+script = ExtResource("2_xffbn")
+default_height = 0.7
+
+[node name="Pedestal4" type="MeshInstance4D" parent="."]
+position = Vector4(-1.72, 0.25, -1.25, 0)
+basis = Projection(-0.809017, 0, -0.587785, 0, 0, 1, 0, 0, 0.587785, 0, -0.809017, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_87xe2")
+mesh = SubResource("BoxWireMesh4D_6jbwo")
+
+[node name="Icosahedron" type="MeshInstance4D" parent="Pedestal4"]
+position = Vector4(0, 0.7, 0, 0)
+basis = Projection(0.340214, -0.210367, 0, 0, 0.210367, 0.340214, 0, 0, 0, 0, 0.4, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_afguh")
+mesh = ExtResource("3_pvreh")
+script = ExtResource("2_xffbn")
+default_height = 0.7
+
+[node name="Pedestal5" type="MeshInstance4D" parent="."]
+position = Vector4(0.657, 0.25, -2.023, 0)
+basis = Projection(-0.45399, 0, 0.891007, 0, 0, 1, 0, 0, -0.891007, 0, -0.45399, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_87xe2")
+mesh = SubResource("BoxWireMesh4D_6jbwo")
+
+[node name="Dodecahedron" type="MeshInstance4D" parent="Pedestal5"]
+position = Vector4(0, 0.7, 0, 0)
+basis = Projection(0.25, 0, 0, 0, 0, 0.212829, 0.131164, 0, 0, -0.131164, 0.212829, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_afguh")
+mesh = ExtResource("3_82nmj")
+script = ExtResource("2_xffbn")
+default_height = 0.7
+
+[node name="Tetrahedron" type="MeshInstance4D" parent="."]
+position = Vector4(2.127, 1, 0, 0)
+basis = Projection(0.617096, 0.426254, 0, 0, -0.298093, 0.431555, 0.536098, 0, 0.304685, -0.441099, 0.524499, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_or0ss")
+mesh = ExtResource("1_2icfa")
+script = ExtResource("2_xffbn")
