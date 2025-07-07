@@ -1,4 +1,4 @@
-[gd_scene load_steps=72 format=4 uid="uid://clanektq2lf1t"]
+[gd_scene load_steps=73 format=4 uid="uid://clanektq2lf1t"]
 
 [ext_resource type="Script" path="res://world.gd" id="1_by7dh"]
 [ext_resource type="PackedScene" uid="uid://pk3y18vt3ck5" path="res://player.tscn" id="1_na2rm"]
@@ -9,6 +9,7 @@
 [ext_resource type="ArrayWireMesh4D" path="res://24-cell.tres" id="5_jgjv1"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://bmh4xql62jmla" path="res://Klein Bottle.tres" id="6_n80y7"]
 [ext_resource type="ArrayWireMesh4D" path="res://Cylinder.tres" id="7_8v3dg"]
+[ext_resource type="PackedScene" uid="uid://c1mudxl5awxx2" path="res://aabt.tscn" id="7_gyj0r"]
 [ext_resource type="Script" path="res://double rotate.gd" id="8_t0a02"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://dac2k0dqqynqe" path="res://120-cell.tres" id="9_0jaou"]
 [ext_resource type="WireMaterial4D" uid="uid://pev3cbdv5sxc" path="res://120 Cell Material.tres" id="9_vnxl3"]
@@ -454,6 +455,10 @@ position = Vector4(4.275, 0, 4.955, -2.55)
 basis = Projection(0.533408, 0, -0.0462931, 0.84459, 0.592142, -4.37114e-08, -0.692588, -0.411934, 0.604023, 0, 0.719846, -0.34202, 2.58833e-08, 1, -3.0274e-08, -1.80062e-08)
 material_override = SubResource("WireMaterial4D_yygr1")
 mesh = ExtResource("4_73yne")
+
+[node name="AABT" parent="Table" instance=ExtResource("7_gyj0r")]
+position = Vector4(0, 0.5, 0, 0)
+size = Vector4(0.8, 1, 0.8, 0.8)
 
 [node name="24 Cell" type="MeshInstance4D" parent="."]
 position = Vector4(4.275, 1.089, 4.955, -2.55)
