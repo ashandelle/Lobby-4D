@@ -1,0 +1,5 @@
+[gd_resource type="WireMaterial4D" format=3 uid="uid://mnu6w0gu5ce0"]
+
+[resource]
+line_thickness = 3.0
+albedo_color = Color(0.224651, 0.975206, 0.308143, 1)

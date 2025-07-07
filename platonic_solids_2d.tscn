@@ -1,0 +1,141 @@
+[gd_scene load_steps=21 format=4 uid="uid://3pql3gr6b3my"]
+
+[ext_resource type="WireMaterial4D" uid="uid://o81nhskw565c" path="res://B Symmetry.tres" id="1_kdekb"]
+[ext_resource type="WireMaterial4D" uid="uid://d1vc8t25bmxl0" path="res://pedestal.tres" id="1_y5rkh"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://bxnpubl6opvfb" path="res://Polygon3.tres" id="2_1i4vt"]
+[ext_resource type="WireMaterial4D" uid="uid://bwvfml7byf7r5" path="res://A Symmetry.tres" id="2_nx7w5"]
+[ext_resource type="Script" path="res://epic_float_spin2D.gd" id="3_gtwhk"]
+[ext_resource type="WireMaterial4D" uid="uid://mnu6w0gu5ce0" path="res://H Symmetry.tres" id="6_43qki"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://b5ra74pqk3go6" path="res://Polygon5.tres" id="6_mqeo5"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://vy2cvs7dubb8" path="res://Polygon6.tres" id="8_6ucfy"]
+[ext_resource type="ArrayWireMesh4D" path="res://Polygon7.tres" id="9_qgqbk"]
+[ext_resource type="ArrayWireMesh4D" path="res://Polygon8.tres" id="10_c8gha"]
+[ext_resource type="ArrayWireMesh4D" path="res://Polygon9.tres" id="11_3bjfn"]
+
+[sub_resource type="ArrayWireMesh4D" id="ArrayWireMesh4D_50vv7"]
+edge_indices = PackedInt32Array(0, 1, 1, 3, 2, 0, 2, 3)
+vertices = PackedVector4Array(-0.125, 0, 0, 0, 0.125, 0, 0, 0, -0.125, 0.5, 0, 0, 0.125, 0.5, 0, 0)
+
+[sub_resource type="ArrayWireMesh4D" id="ArrayWireMesh4D_wovk5"]
+edge_indices = PackedInt32Array(0, 1, 1, 2, 2, 3, 3, 0)
+vertices = PackedVector4Array(-0.707, -0.707, 0, 0, -0.707, 0.707, 0, 0, 0.707, 0.707, 0, 0, 0.707, -0.707, 0, 0)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_yw6rn"]
+line_thickness = 3.0
+albedo_color = Color(0.975206, 0.92092, 0.224651, 1)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_5vm6r"]
+line_thickness = 3.0
+albedo_color = Color(0.921569, 0.917647, 0.835294, 0.501961)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_65ys5"]
+line_thickness = 3.0
+albedo_color = Color(1, 1, 1, 0.501961)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_54ccj"]
+line_thickness = 3.0
+albedo_color = Color(0.921569, 0.917647, 0.835294, 0.164706)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_ikkck"]
+line_thickness = 3.0
+albedo_color = Color(1, 1, 1, 0.164706)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_s0gkf"]
+line_thickness = 3.0
+albedo_color = Color(0.921569, 0.917647, 0.835294, 0.0470588)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_1basa"]
+line_thickness = 3.0
+albedo_color = Color(1, 1, 1, 0.0470588)
+
+[node name="PlatonicSolids2D" type="Node4D"]
+
+[node name="Pedestal1" type="MeshInstance4D" parent="."]
+material_override = ExtResource("1_y5rkh")
+mesh = SubResource("ArrayWireMesh4D_50vv7")
+
+[node name="Triangle" type="MeshInstance4D" parent="."]
+position = Vector4(0, 0.875, 0, 0)
+basis = Projection(0.216506, 0.125, 0, 0, -0.125, 0.216506, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+material_override = ExtResource("2_nx7w5")
+mesh = ExtResource("2_1i4vt")
+script = ExtResource("3_gtwhk")
+default_height = 0.875
+
+[node name="Pedestal2" type="MeshInstance4D" parent="."]
+position = Vector4(1, 0, 0, 0)
+material_override = ExtResource("1_y5rkh")
+mesh = SubResource("ArrayWireMesh4D_50vv7")
+
+[node name="Square" type="MeshInstance4D" parent="."]
+position = Vector4(1, 0.875, 0, 0)
+basis = Projection(0.25, 0, 0, 0, 0, 0.25, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+material_override = ExtResource("1_kdekb")
+mesh = SubResource("ArrayWireMesh4D_wovk5")
+script = ExtResource("3_gtwhk")
+default_height = 0.875
+
+[node name="Pedestal3" type="MeshInstance4D" parent="."]
+position = Vector4(2, 0, 0, 0)
+material_override = ExtResource("1_y5rkh")
+mesh = SubResource("ArrayWireMesh4D_50vv7")
+
+[node name="Pentagon" type="MeshInstance4D" parent="."]
+position = Vector4(2, 0.875, 0, 0)
+basis = Projection(0.25, 0, 0, 0, 0, 0.25, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+material_override = ExtResource("6_43qki")
+mesh = ExtResource("6_mqeo5")
+script = ExtResource("3_gtwhk")
+default_height = 0.875
+
+[node name="Pedestal4" type="MeshInstance4D" parent="."]
+position = Vector4(3, 0, 0, 0)
+material_override = ExtResource("1_y5rkh")
+mesh = SubResource("ArrayWireMesh4D_50vv7")
+
+[node name="Hexagon" type="MeshInstance4D" parent="."]
+position = Vector4(3, 0.875, 0, 0)
+basis = Projection(0.25, 0, 0, 0, 0, 0.25, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_yw6rn")
+mesh = ExtResource("8_6ucfy")
+script = ExtResource("3_gtwhk")
+default_height = 0.875
+
+[node name="Pedestal5" type="MeshInstance4D" parent="."]
+position = Vector4(4, -2.98023e-08, 0, 0)
+material_override = SubResource("WireMaterial4D_5vm6r")
+mesh = SubResource("ArrayWireMesh4D_50vv7")
+
+[node name="Heptagon" type="MeshInstance4D" parent="."]
+position = Vector4(4, 0.875, 0, 0)
+basis = Projection(0.25, 0, 0, 0, 0, 0.25, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_65ys5")
+mesh = ExtResource("9_qgqbk")
+script = ExtResource("3_gtwhk")
+default_height = 0.875
+
+[node name="Pedestal6" type="MeshInstance4D" parent="."]
+position = Vector4(5, -2.98023e-08, 0, 0)
+material_override = SubResource("WireMaterial4D_54ccj")
+mesh = SubResource("ArrayWireMesh4D_50vv7")
+
+[node name="Octagon" type="MeshInstance4D" parent="."]
+position = Vector4(5, 0.875, 0, 0)
+basis = Projection(0.25, 0, 0, 0, 0, 0.25, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_ikkck")
+mesh = ExtResource("10_c8gha")
+script = ExtResource("3_gtwhk")
+default_height = 0.875
+
+[node name="Pedestal7" type="MeshInstance4D" parent="."]
+position = Vector4(6, -2.98023e-08, 0, 0)
+material_override = SubResource("WireMaterial4D_s0gkf")
+mesh = SubResource("ArrayWireMesh4D_50vv7")
+
+[node name="Nonagon" type="MeshInstance4D" parent="."]
+position = Vector4(6, 0.875, 0, 0)
+basis = Projection(0.25, 0, 0, 0, 0, 0.25, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_1basa")
+mesh = ExtResource("11_3bjfn")
+script = ExtResource("3_gtwhk")
+default_height = 0.875

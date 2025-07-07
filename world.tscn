@@ -1,4 +1,4 @@
-[gd_scene load_steps=76 format=4 uid="uid://clanektq2lf1t"]
+[gd_scene load_steps=77 format=4 uid="uid://clanektq2lf1t"]
 
 [ext_resource type="Script" path="res://world.gd" id="1_by7dh"]
 [ext_resource type="PackedScene" uid="uid://pk3y18vt3ck5" path="res://player.tscn" id="1_na2rm"]
@@ -41,6 +41,7 @@
 [ext_resource type="PackedScene" uid="uid://buj21pe8ylxv0" path="res://one_wheel.tscn" id="39_t0yfw"]
 [ext_resource type="PackedScene" uid="uid://dj516hk2gcfcn" path="res://platonic_solids.tscn" id="40_knndu"]
 [ext_resource type="PackedScene" uid="uid://dnikr24uj1gtu" path="res://platonic_solids_3d.tscn" id="41_iy040"]
+[ext_resource type="PackedScene" uid="uid://3pql3gr6b3my" path="res://platonic_solids_2d.tscn" id="42_3h1jp"]
 
 [sub_resource type="Theme" id="Theme_rajfs"]
 default_font = ExtResource("5_dy8ge")
@@ -835,8 +836,12 @@ position = Vector4(-0.378775, 0, 20.387, -18.554)
 basis = Projection(2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2)
 
 [node name="PlatonicSolids3D" parent="." instance=ExtResource("41_iy040")]
-position = Vector4(-4.23238, 0, -28.2664, 6.30789)
+position = Vector4(-1.12279, 0, 20.3944, -32.7232)
 basis = Projection(1.75, 0, 0, 0, 0, 1.75, 0, 0, 0, 0, 1.75, 0, 0, 0, 0, 1)
+
+[node name="PlatonicSolids2D" parent="." instance=ExtResource("42_3h1jp")]
+position = Vector4(-1.02395, 2.84457e-21, 20.2256, -28.133)
+basis = Projection(8.74228e-08, 0, -7.64274e-15, -2, 0, 2, 0, 0, -8.74228e-08, 0, -1, 3.00927e-36, -1, 0, 8.74228e-08, -4.37114e-08)
 
 [connection signal="text_changed" from="UI/Control/IPAddress" to="." method="_on_ip_address_text_changed"]
 [connection signal="pressed" from="UI/Control/Join" to="." method="_on_join_pressed"]

@@ -9,7 +9,7 @@ func _ready():
 	random_offset = randf()
 
 func _process(delta):
-	position.y = default_height + (sin(Time.get_ticks_msec() / 1000.0 + random_offset) / 16.0)
+	position.y = default_height + (sin(Time.get_ticks_msec() / 500.0 + random_offset) / 16.0)
 	
 	basis *= Basis4D.from_xy(delta)
 	basis *= Basis4D.from_zw(delta)
