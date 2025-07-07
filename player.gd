@@ -380,11 +380,11 @@ func _chat_message_entered(new_text: String):
 					else:
 						send_message("[color=green]Depth fading would start at " + str(camera.depth_fade_start) + " meters, but depth fading is turned off. Use the command \"toggle_depth_fade\".[/color]")
 				"far":
-					camera.far = float(line.substr(first_space + 1))
+					camera.clip_far = float(line.substr(first_space + 1))
 					if camera.depth_fade:
-						send_message("[color=green]Objects further away than " + str(camera.far) + " meters will be hidden.[/color]")
+						send_message("[color=green]Objects further away than " + str(camera.clip_far) + " meters will be hidden.[/color]")
 					else:
-						send_message("[color=green]Objects further away than " + str(camera.far) + " meters would be hidden, but depth fading is disabled. Use the command \"/toggle_depth_fade\".[/color]")
+						send_message("[color=green]Objects further away than " + str(camera.clip_far) + " meters would be hidden, but depth fading is disabled. Use the command \"/toggle_depth_fade\".[/color]")
 				"username":
 					if line.substr(first_space + 1).length() > 16:
 						send_message("[color=red]Username given is too long. The limit is 16 characters.[/color]")
@@ -475,7 +475,7 @@ func play_anim(animation_title: String, anim_speed := 1.0):
 func save_settings():
 	var settings_file = FileAccess.open("user://settings.bin", FileAccess.WRITE)
 	settings_file.store_float(camera.depth_fade_start)
-	settings_file.store_float(camera.far)
+	settings_file.store_float(camera.clip_far)
 	settings_file.store_float(mouseSensitivity)
 	settings_file.store_float(focusMouseSensitivity)
 	
@@ -492,7 +492,7 @@ func load_settings() -> bool:
 	if FileAccess.file_exists("user://settings.bin"):
 		var settings_file = FileAccess.open("user://settings.bin", FileAccess.READ)
 		camera.depth_fade_start = settings_file.get_float()
-		camera.far = settings_file.get_float()
+		camera.clip_far = settings_file.get_float()
 		mouseSensitivity = settings_file.get_float()
 		
 		if settings_file.get_length() > 13: # support old versions of the save file
