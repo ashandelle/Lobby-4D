@@ -80,7 +80,6 @@ mesh = SubResource("BoxWireMesh4D_g4kot")
 
 [node name="16-Cell" type="MeshInstance4D" parent="."]
 position = Vector4(0, 1, 2, 0)
-basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 material_override = SubResource("WireMaterial4D_7pmq1")
 mesh = SubResource("OrthoplexWireMesh4D_0xi4m")
 script = ExtResource("2_fx7jd")
