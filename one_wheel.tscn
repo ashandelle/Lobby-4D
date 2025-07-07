@@ -2,7 +2,7 @@
 
 [ext_resource type="ArrayWireMesh4D" path="res://wheel.tres" id="2_8doij"]
 [ext_resource type="WireMaterial4D" path="res://one wheel color.tres" id="3_0kklc"]
-[ext_resource type="PackedScene" path="res://cannon.tscn" id="4_1eh63"]
+[ext_resource type="PackedScene" uid="uid://botioof3x223" path="res://cannon.tscn" id="4_1eh63"]
 [ext_resource type="ArrayWireMesh4D" path="res://Single Tread.tres" id="5_edgyg"]
 [ext_resource type="WireMaterial4D" path="res://tire_tread.tres" id="5_igqfm"]
 [ext_resource type="PackedScene" uid="uid://de741jkpju7if" path="res://antenna.tscn" id="6_a0iq5"]
@@ -119,27 +119,22 @@ mesh = ExtResource("5_edgyg")
 [node name="Cannon" parent="Visual/Cannons" instance=ExtResource("4_1eh63")]
 position = Vector4(0, 0, -0.3, 0.6)
 material_override = ExtResource("3_0kklc")
-script = null
 
 [node name="Cannon2" parent="Visual/Cannons" instance=ExtResource("4_1eh63")]
 position = Vector4(0.571, 0, -0.3, 0.185)
 material_override = ExtResource("3_0kklc")
-script = null
 
 [node name="Cannon3" parent="Visual/Cannons" instance=ExtResource("4_1eh63")]
 position = Vector4(0.353, 0, -0.3, -0.485)
 material_override = ExtResource("3_0kklc")
-script = null
 
 [node name="Cannon4" parent="Visual/Cannons" instance=ExtResource("4_1eh63")]
 position = Vector4(-0.353, 0, -0.3, -0.485)
 material_override = ExtResource("3_0kklc")
-script = null
 
 [node name="Cannon5" parent="Visual/Cannons" instance=ExtResource("4_1eh63")]
 position = Vector4(-0.571, 0, -0.3, 0.185)
 material_override = ExtResource("3_0kklc")
-script = null
 
 [node name="Antenna" parent="Visual" instance=ExtResource("6_a0iq5")]
 position = Vector4(0.443, 0.5, 0, 0)
