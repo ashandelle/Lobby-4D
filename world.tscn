@@ -837,7 +837,7 @@ basis = Projection(2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2)
 
 [node name="PlatonicSolids3D" parent="." instance=ExtResource("41_iy040")]
 position = Vector4(-1.12279, 0, 20.3944, -32.7232)
-basis = Projection(1.75, 0, 0, 0, 0, 1.75, 0, 0, 0, 0, 1.75, 0, 0, 0, 0, 1)
+basis = Projection(1.75, 0, 0, 0, 0, 1.75, 0, 0, 0, 0, 1.75, 0, 0, 0, 0, 1.75)
 
 [node name="PlatonicSolids2D" parent="." instance=ExtResource("42_3h1jp")]
 position = Vector4(-1.02395, 2.84457e-21, 20.2256, -28.133)

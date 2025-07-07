@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://dnikr24uj1gtu"]
+[gd_scene load_steps=13 format=3 uid="uid://dnikr24uj1gtu"]
 
 [ext_resource type="ArrayWireMesh4D" uid="uid://be1fng5xxrteg" path="res://Tetrahedron.off" id="1_2icfa"]
 [ext_resource type="WireMaterial4D" uid="uid://d1vc8t25bmxl0" path="res://pedestal.tres" id="1_ssqxv"]
@@ -8,6 +8,7 @@
 [ext_resource type="ArrayWireMesh4D" uid="uid://7upe0ykpp1u7" path="res://Dodecahedron.off" id="3_82nmj"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://bihpac538noll" path="res://Icosahedron.off" id="3_pvreh"]
 [ext_resource type="WireMaterial4D" uid="uid://mnu6w0gu5ce0" path="res://H Symmetry.tres" id="5_h2i7r"]
+[ext_resource type="Script" path="res://april_fools.gd" id="7_pq5tb"]
 [ext_resource type="WireMaterial4D" uid="uid://bwvfml7byf7r5" path="res://A Symmetry.tres" id="8_0uxbl"]
 
 [sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_6jbwo"]
@@ -65,13 +66,18 @@ mesh = ExtResource("3_pvreh")
 script = ExtResource("2_xffbn")
 default_height = 0.7
 
-[node name="Pedestal5" type="MeshInstance4D" parent="."]
-position = Vector4(0.657, 0.25, -2.023, 0)
+[node name="AprilFools" type="Node4D" parent="."]
+position = Vector4(0.657, 0, -2.023, 0)
+basis = Projection(-0.45399, 0, 0.891007, 0, 0, 1, 0, 0, -0.891007, 0, -0.45399, 0, 0, 0, 0, 1)
+script = ExtResource("7_pq5tb")
+
+[node name="Pedestal5" type="MeshInstance4D" parent="AprilFools"]
+position = Vector4(0, 0.25, 0, 0)
 basis = Projection(-0.45399, 0, 0.891007, 0, 0, 1, 0, 0, -0.891007, 0, -0.45399, 0, 0, 0, 0, 1)
 material_override = ExtResource("1_ssqxv")
 mesh = SubResource("BoxWireMesh4D_6jbwo")
 
-[node name="Dodecahedron" type="MeshInstance4D" parent="Pedestal5"]
+[node name="Dodecahedron" type="MeshInstance4D" parent="AprilFools/Pedestal5"]
 position = Vector4(0, 0.7, 0, 0)
 basis = Projection(0.25, 0, 0, 0, 0, 0.212829, 0.131164, 0, 0, -0.131164, 0.212829, 0, 0, 0, 0, 1)
 material_override = ExtResource("5_h2i7r")
