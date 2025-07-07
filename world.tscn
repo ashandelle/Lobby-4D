@@ -1,4 +1,4 @@
-[gd_scene load_steps=74 format=4 uid="uid://clanektq2lf1t"]
+[gd_scene load_steps=75 format=4 uid="uid://clanektq2lf1t"]
 
 [ext_resource type="Script" path="res://world.gd" id="1_by7dh"]
 [ext_resource type="PackedScene" uid="uid://pk3y18vt3ck5" path="res://player.tscn" id="1_na2rm"]
@@ -39,6 +39,7 @@
 [ext_resource type="PackedScene" uid="uid://ba68s6vubcjrb" path="res://radio.tscn" id="35_e0e81"]
 [ext_resource type="AudioStream" uid="uid://m374qeemojc7" path="res://Through What.mp3" id="36_chain"]
 [ext_resource type="PackedScene" uid="uid://buj21pe8ylxv0" path="res://one_wheel.tscn" id="39_t0yfw"]
+[ext_resource type="PackedScene" uid="uid://dj516hk2gcfcn" path="res://platonic_solids.tscn" id="40_knndu"]
 
 [sub_resource type="Theme" id="Theme_rajfs"]
 default_font = ExtResource("5_dy8ge")
@@ -827,6 +828,10 @@ mesh = SubResource("BoxWireMesh4D_3iund")
 [node name="Label4D" parent="Table2" instance=ExtResource("22_frvbh")]
 position = Vector4(0, 1.5, 0, 0)
 text = "In 4D, volume falls off with the inverse cube, so this radio gets very quiet very quickly. This song was made by my friend VectorGraphics (they have a youtube channel, check it out)! It's a parody of two awful videos spreading misinformation about higher dimensions. Also, the position in the song is not synced across the network unfortunately."
+
+[node name="PlatonicSolids" parent="." instance=ExtResource("40_knndu")]
+position = Vector4(-0.378775, 0, 20.387, -18.554)
+basis = Projection(2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2)
 
 [connection signal="text_changed" from="UI/Control/IPAddress" to="." method="_on_ip_address_text_changed"]
 [connection signal="pressed" from="UI/Control/Join" to="." method="_on_join_pressed"]

@@ -1,0 +1,110 @@
+[gd_scene load_steps=14 format=3 uid="uid://dj516hk2gcfcn"]
+
+[ext_resource type="ArrayWireMesh4D" path="res://24-cell.tres" id="1_5jddk"]
+[ext_resource type="Script" path="res://epic_float_spin.gd" id="2_fx7jd"]
+[ext_resource type="ArrayWireMesh4D" path="res://5-cell.tres" id="3_lojoe"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://dac2k0dqqynqe" path="res://120-cell.tres" id="4_nssau"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://bfug1x8l181rf" path="res://600-cell.tres" id="5_87np1"]
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_gnhs4"]
+line_thickness = 3.0
+albedo_color = Color(0.920897, 0.91827, 0.835939, 1)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_g4kot"]
+size = Vector4(0.25, 0.5, 0.25, 0.25)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_jbrec"]
+line_thickness = 3.0
+albedo_color = Color(0.36847, 1, 0.816069, 1)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_lx71j"]
+line_thickness = 3.0
+albedo_color = Color(0.657908, 0.407282, 0.859799, 1)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_7pmq1"]
+line_thickness = 3.0
+albedo_color = Color(0.893742, 0.176497, 0.467212, 1)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_irw7q"]
+size = Vector4(0.5, 0.5, 0.5, 0.5)
+
+[sub_resource type="OrthoplexWireMesh4D" id="OrthoplexWireMesh4D_0xi4m"]
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_xdivp"]
+line_thickness = 1.0
+albedo_color = Color(0.224651, 0.975206, 0.308143, 1)
+
+[node name="PlatonicSolids" type="Node4D"]
+
+[node name="Pedestal1" type="MeshInstance4D" parent="."]
+position = Vector4(2, 0.25, 0, 0)
+material_override = SubResource("WireMaterial4D_gnhs4")
+mesh = SubResource("BoxWireMesh4D_g4kot")
+
+[node name="24-Cell" type="MeshInstance4D" parent="."]
+position = Vector4(2, 1, 0, 0)
+basis = Projection(1, 0, 0, 0, 0, 0.707107, 0.707107, 0, 0, -0.707107, 0.707107, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_jbrec")
+mesh = ExtResource("1_5jddk")
+script = ExtResource("2_fx7jd")
+
+[node name="Pedestal2" type="MeshInstance4D" parent="."]
+position = Vector4(-2, 0.25, 0, 0)
+material_override = SubResource("WireMaterial4D_gnhs4")
+mesh = SubResource("BoxWireMesh4D_g4kot")
+
+[node name="5-Cell" type="MeshInstance4D" parent="."]
+position = Vector4(-2, 1.2, 0, 0)
+basis = Projection(1, 0, 0, 0, 0, 0.998109, 0.0614732, 0, 0, -0.0614732, 0.998109, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_lx71j")
+mesh = ExtResource("3_lojoe")
+script = ExtResource("2_fx7jd")
+default_height = 1.2
+
+[node name="Pedestal3" type="MeshInstance4D" parent="."]
+position = Vector4(0, 0.25, -2, 0)
+material_override = SubResource("WireMaterial4D_gnhs4")
+mesh = SubResource("BoxWireMesh4D_g4kot")
+
+[node name="8-Cell" type="MeshInstance4D" parent="."]
+position = Vector4(0, 1, -2, 0)
+basis = Projection(0.717351, -0.570747, -0.399569, 0, 0.695394, 0.551288, 0.460987, 0, -0.0428291, -0.608548, 0.79236, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_7pmq1")
+mesh = SubResource("BoxWireMesh4D_irw7q")
+script = ExtResource("2_fx7jd")
+
+[node name="Pedestal4" type="MeshInstance4D" parent="."]
+position = Vector4(0, 0.25, 2, 0)
+material_override = SubResource("WireMaterial4D_gnhs4")
+mesh = SubResource("BoxWireMesh4D_g4kot")
+
+[node name="16-Cell" type="MeshInstance4D" parent="."]
+position = Vector4(0, 1, 2, 0)
+basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_7pmq1")
+mesh = SubResource("OrthoplexWireMesh4D_0xi4m")
+script = ExtResource("2_fx7jd")
+
+[node name="Pedestal5" type="MeshInstance4D" parent="."]
+position = Vector4(0, 0.25, 0, 2)
+material_override = SubResource("WireMaterial4D_gnhs4")
+mesh = SubResource("BoxWireMesh4D_g4kot")
+
+[node name="120-Cell" type="MeshInstance4D" parent="."]
+position = Vector4(0, 1, 0, 2)
+basis = Projection(0.358676, -0.285373, -0.199785, 0, 0.347697, 0.275644, 0.230493, 0, -0.0214145, -0.304274, 0.39618, 0, 0, 0, 0, 0.5)
+material_override = SubResource("WireMaterial4D_xdivp")
+mesh = ExtResource("4_nssau")
+script = ExtResource("2_fx7jd")
+
+[node name="Pedestal6" type="MeshInstance4D" parent="."]
+position = Vector4(0, 0.25, 0, -2)
+material_override = SubResource("WireMaterial4D_gnhs4")
+mesh = SubResource("BoxWireMesh4D_g4kot")
+
+[node name="600-Cell" type="MeshInstance4D" parent="."]
+position = Vector4(0, 1, 0, -2)
+basis = Projection(0.358676, -0.285373, -0.199785, 0, 0.347697, 0.275644, 0.230493, 0, -0.0214145, -0.304274, 0.39618, 0, 0, 0, 0, 0.5)
+material_override = SubResource("WireMaterial4D_xdivp")
+mesh = ExtResource("5_87np1")
+script = ExtResource("2_fx7jd")
