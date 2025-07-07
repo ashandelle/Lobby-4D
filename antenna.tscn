@@ -1,0 +1,20 @@
+[gd_scene load_steps=7 format=3 uid="uid://de741jkpju7if"]
+
+[ext_resource type="WireMaterial4D" path="res://antenna_material.tres" id="1_2iwbm"]
+[ext_resource type="ArrayWireMesh4D" path="res://antenna_mesh.tres" id="2_w2d86"]
+[ext_resource type="WireMaterial4D" path="res://off_led.tres" id="3_ewjlb"]
+[ext_resource type="BoxWireMesh4D" path="res://led.tres" id="4_hli0n"]
+[ext_resource type="Script" path="res://blinking_led.gd" id="5_gl6eq"]
+[ext_resource type="WireMaterial4D" path="res://red_led.tres" id="6_l7xd8"]
+
+[node name="Antenna" type="MeshInstance4D"]
+material_override = ExtResource("1_2iwbm")
+mesh = ExtResource("2_w2d86")
+
+[node name="LEDtip" type="MeshInstance4D" parent="."]
+position = Vector4(0, 0.3, 0, 0)
+material_override = ExtResource("3_ewjlb")
+mesh = ExtResource("4_hli0n")
+script = ExtResource("5_gl6eq")
+led_on_material = ExtResource("6_l7xd8")
+led_off_material = ExtResource("3_ewjlb")

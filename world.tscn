@@ -1,4 +1,4 @@
-[gd_scene load_steps=73 format=4 uid="uid://clanektq2lf1t"]
+[gd_scene load_steps=74 format=4 uid="uid://clanektq2lf1t"]
 
 [ext_resource type="Script" path="res://world.gd" id="1_by7dh"]
 [ext_resource type="PackedScene" uid="uid://pk3y18vt3ck5" path="res://player.tscn" id="1_na2rm"]
@@ -38,6 +38,7 @@
 [ext_resource type="ArrayWireMesh4D" uid="uid://dtjj33r8x7w8s" path="res://low poly human.off" id="33_jk6yq"]
 [ext_resource type="PackedScene" uid="uid://ba68s6vubcjrb" path="res://radio.tscn" id="35_e0e81"]
 [ext_resource type="AudioStream" uid="uid://m374qeemojc7" path="res://Through What.mp3" id="36_chain"]
+[ext_resource type="PackedScene" uid="uid://buj21pe8ylxv0" path="res://one_wheel.tscn" id="39_t0yfw"]
 
 [sub_resource type="Theme" id="Theme_rajfs"]
 default_font = ExtResource("5_dy8ge")
@@ -764,6 +765,19 @@ autoplay = "radio bounce"
 
 [node name="Radio" parent="RadioOrigin" instance=ExtResource("35_e0e81")]
 song = ExtResource("36_chain")
+
+[node name="OneWheel" parent="." instance=ExtResource("39_t0yfw")]
+position = Vector4(-12.124, 0.5, -15.448, -11.828)
+basis = Projection(-1, 0, 8.74228e-08, 0, 0, 1, 0, 0, -8.74228e-08, 0, -1, 0, 0, 0, 0, 1)
+
+[node name="AABT" type="Node4D" parent="OneWheel"]
+script = ExtResource("23_hebeu")
+size = Vector4(1, 1, 1, 1)
+
+[node name="Label4D" parent="OneWheel" instance=ExtResource("22_frvbh")]
+position = Vector4(0, 1.5, 0, 0)
+basis = Projection(-1, 0, 0, -8.74228e-08, 0, 1, 0, 0, 0, 0, 1, 0, 8.74228e-08, 0, 0, -1)
+text = "This is the one-wheel, it's an enemy in my upcoming 4D game Arena4D."
 
 [node name="Table2" type="MeshInstance4D" parent="."]
 position = Vector4(-10, 1.05, 43.06, -5.305)

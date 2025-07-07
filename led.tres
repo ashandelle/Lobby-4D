@@ -1,0 +1,4 @@
+[gd_resource type="BoxWireMesh4D" format=3 uid="uid://clskhqcnjkage"]
+
+[resource]
+size = Vector4(0.031, 0.031, 0.031, 0.031)

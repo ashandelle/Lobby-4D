@@ -1,0 +1,5 @@
+[gd_resource type="ArrayWireMesh4D" format=4 uid="uid://bngmq2i3ab8qm"]
+
+[resource]
+edge_indices = PackedInt32Array(0, 1)
+vertices = PackedVector4Array(0, 0, 0, 0, 0, 0.3, 0, 0)

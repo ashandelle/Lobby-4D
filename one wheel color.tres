@@ -1,0 +1,4 @@
+[gd_resource type="WireMaterial4D" format=3 uid="uid://b440mh5w7l0t0"]
+
+[resource]
+albedo_color = Color(0.55563, 0.744392, 0.538643, 1)
