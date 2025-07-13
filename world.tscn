@@ -1,4 +1,4 @@
-[gd_scene load_steps=79 format=4 uid="uid://clanektq2lf1t"]
+[gd_scene load_steps=89 format=4 uid="uid://clanektq2lf1t"]
 
 [ext_resource type="Script" path="res://world.gd" id="1_by7dh"]
 [ext_resource type="PackedScene" uid="uid://pk3y18vt3ck5" path="res://player.tscn" id="1_na2rm"]
@@ -44,6 +44,8 @@
 [ext_resource type="PackedScene" uid="uid://3pql3gr6b3my" path="res://platonic_solids_2d.tscn" id="42_3h1jp"]
 [ext_resource type="PackedScene" path="res://mesh_instance_5d.tscn" id="43_gtfuu"]
 [ext_resource type="Resource" uid="uid://dbl0vxut50i6" path="res://Penteract.tres" id="44_wuvej"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://b1mhonniwj5uk" path="res://icosphere2.off" id="46_nfos6"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://da7qvo7wp2dtp" path="res://Bowl Mouth.tres" id="47_hvst8"]
 
 [sub_resource type="Theme" id="Theme_rajfs"]
 default_font = ExtResource("5_dy8ge")
@@ -289,6 +291,27 @@ size = Vector4(0.8, 0.1, 0.8, 0.8)
 
 [sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_3iund"]
 size = Vector4(0.1, 1, 0.1, 0.1)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_0bsch"]
+size = Vector4(0.5, 0.5, 0.5, 0.5)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_73qh4"]
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_h6dmi"]
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_nwydi"]
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_5jhw1"]
+size = Vector4(0.4, 0.688, 0.3, 0.4)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_rob6s"]
+size = Vector4(0.1, 0.1, 0.7, 0.1)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_m338l"]
+size = Vector4(0.1, 0.1, 0.35, 0.1)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_ihaoq"]
+size = Vector4(0.2, 0.688, 0.2, 0.2)
 
 [node name="World" type="Node4D"]
 script = ExtResource("1_by7dh")
@@ -845,16 +868,156 @@ basis = Projection(1.75, 0, 0, 0, 0, 1.75, 0, 0, 0, 0, 1.75, 0, 0, 0, 0, 1.75)
 position = Vector4(-1.02395, 2.84457e-21, 20.2256, -28.133)
 basis = Projection(8.74228e-08, 0, -7.64274e-15, -2, 0, 2, 0, 0, -8.74228e-08, 0, -1, 3.00927e-36, -1, 0, 8.74228e-08, -4.37114e-08)
 
+[node name="Label4D2" parent="." instance=ExtResource("22_frvbh")]
+position = Vector4(8.40673, 3, -10, 2)
+text = "A few months later: THIS is an actual penteract. it only spins and slices if you're near it though, it's quite laggy."
+
 [node name="MeshInstance5D" parent="." instance=ExtResource("43_gtfuu")]
-position = Vector4(-0.239, 1, -10.114, 1.996)
-basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+position = Vector4(8.16773, 1, -10.114, 1.996)
+basis = Projection(0.197913, -0.0107473, -0.978424, -0.0583219, -4.00571e-16, -0.983442, 0, 0.181225, 2.09825e-08, -0.180893, 0.0605006, -0.98164, -0.980219, -0.00216997, -0.197551, -0.0117756)
 mesh = ExtResource("44_wuvej")
 
-[node name="Label4D" parent="MeshInstance5D" instance=ExtResource("22_frvbh")]
-position = Vector4(0, 2, 0, 0)
-text = "A few months later: THIS is an actual penteract. it only spins and slices if you're near it though, it's quite laggy."
+[node name="Lergondo" type="Node4D" parent="." groups=["players"]]
+position = Vector4(5, 0, -24, -14)
+basis = Projection(-0.0736731, 0, -0.0624982, 0.995322, 0, 1, 0, 0, -0.0215005, 0, -0.997703, -0.0642391, 0.997051, 0, -0.0261326, 0.0721602)
+rotation_edit_mode = 2
+
+[node name="Head" type="Node4D" parent="Lergondo"]
+position = Vector4(0, 1.626, 0, 0)
+basis = Projection(0.921004, 0, 0.389552, 0, -0.0504797, 0.991568, 0.119347, 0, -0.386267, -0.129584, 0.913239, 0, 0, 0, 0, 1)
+rotation_edit_mode = 2
+
+[node name="HeadMesh" type="MeshInstance4D" parent="Lergondo/Head"]
+mesh = SubResource("BoxWireMesh4D_0bsch")
+
+[node name="Eyes" type="Node4D" parent="Lergondo/Head"]
+position = Vector4(0, 0.075, -0.25, 0)
+basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4.37114e-08, -1, 0, 0, 1, 4.37114e-08)
+
+[node name="LeftEye" type="MeshInstance4D" parent="Lergondo/Head/Eyes"]
+position = Vector4(-0.125, 0, 0, 0)
+basis = Projection(0.05, 0, 0, 0, 0, 0.025, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_73qh4")
+mesh = ExtResource("46_nfos6")
+
+[node name="RightEye" type="MeshInstance4D" parent="Lergondo/Head/Eyes"]
+position = Vector4(0.125, 0, 0, 0)
+basis = Projection(0.05, 0, 0, 0, 0, 0.025, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 1)
+material_override = SubResource("WireMaterial4D_h6dmi")
+mesh = ExtResource("46_nfos6")
+
+[node name="Mouth" type="Node4D" parent="Lergondo/Head"]
+position = Vector4(0, -0.095, -0.25, 0)
+basis = Projection(1, 0, 0, 0, 0, -0.5, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+
+[node name="Mesh" type="MeshInstance4D" parent="Lergondo/Head/Mouth"]
+position = Vector4(0, 0.25, 0, 0)
+basis = Projection(0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, -2.18557e-08, 0.5, 0, 0, -0.5, -2.18557e-08)
+material_override = SubResource("WireMaterial4D_nwydi")
+mesh = ExtResource("47_hvst8")
+
+[node name="Visual" type="MeshInstance4D" parent="Lergondo"]
+position = Vector4(0, 1.032, 0, 0)
+basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+mesh = SubResource("BoxWireMesh4D_5jhw1")
+
+[node name="LeftKataArm" type="Node4D" parent="Lergondo/Visual"]
+position = Vector4(0, 0.219, 0, 0)
+basis = Projection(-4.37114e-08, 0, -1, 0, 0, 1, 0, 0, 1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
+
+[node name="Shoulder" type="Node4D" parent="Lergondo/Visual/LeftKataArm"]
+position = Vector4(0, 0, -0.2, -0.2)
+basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, -0.696364, 0, 0.984808, 0.122788, 0.122788, 0, 0, -0.707107, 0.707107)
+
+[node name="ArmMesh" type="MeshInstance4D" parent="Lergondo/Visual/LeftKataArm/Shoulder"]
+position = Vector4(0, 0, -0.3, 0)
+mesh = SubResource("BoxWireMesh4D_rob6s")
+
+[node name="RightAnaArm" type="Node4D" parent="Lergondo/Visual"]
+position = Vector4(0, 0.219, 0, 0)
+basis = Projection(-4.37114e-08, 0, 1, 0, 0, 1, 0, 0, -1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
+
+[node name="Shoulder" type="Node4D" parent="Lergondo/Visual/RightAnaArm"]
+position = Vector4(2.106e-08, 0, -0.2, 0.2)
+basis = Projection(-0.684624, 0.148878, 0.71353, 6.18172e-08, 0.0790366, -0.67933, 0.217577, -0.696364, 0.696785, 0.394685, 0.586206, -0.122788, 0.198831, -0.600474, 0.316065, 0.707107)
+
+[node name="ArmMesh" type="MeshInstance4D" parent="Lergondo/Visual/RightAnaArm/Shoulder"]
+position = Vector4(0, 0, -0.125, 0)
+mesh = SubResource("BoxWireMesh4D_m338l")
+
+[node name="Node4D" type="Node4D" parent="Lergondo/Visual/RightAnaArm/Shoulder/ArmMesh"]
+position = Vector4(-7.45058e-08, 0, -0.175, 5.96046e-08)
+basis = Projection(0.424323, 0.887142, 0.0333715, -0.178368, -0.0183672, -0.0592899, -0.863696, -0.500175, -0.499103, 0.387247, -0.400383, 0.6638, 0.755321, -0.243934, -0.304316, 0.526668)
+
+[node name="ArmMesh2" type="MeshInstance4D" parent="Lergondo/Visual/RightAnaArm/Shoulder/ArmMesh/Node4D"]
+position = Vector4(0, 0, -0.175, 0)
+basis = Projection(1, 1.65619e-09, -7.59039e-09, 1.3909e-08, 9.53613e-09, 1, 2.23517e-08, 0, 2.36014e-08, 2.23517e-08, 1, 4.47035e-08, -8.9936e-09, 0, 3.72529e-08, 1)
+mesh = SubResource("BoxWireMesh4D_m338l")
+
+[node name="RightKataArm" type="Node4D" parent="Lergondo/Visual"]
+position = Vector4(0, 0.219, 0, 0)
+basis = Projection(-4.37114e-08, 0, -1, 0, 0, 1, 0, 0, -4.37114e-08, 0, 1.91069e-15, 1, -1, 0, 4.37114e-08, -4.37114e-08)
+
+[node name="Shoulder" type="Node4D" parent="Lergondo/Visual/RightKataArm"]
+position = Vector4(0, 0, -0.2, -0.2)
+basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, -0.696364, 0, 0.984808, 0.122788, 0.122788, 0, 0, -0.707107, 0.707107)
+
+[node name="ArmMesh" type="MeshInstance4D" parent="Lergondo/Visual/RightKataArm/Shoulder"]
+position = Vector4(0, 0, -0.3, 0)
+mesh = SubResource("BoxWireMesh4D_rob6s")
+
+[node name="LeftAnaArm" type="Node4D" parent="Lergondo/Visual"]
+position = Vector4(0, 0.219, 0, 0)
+basis = Projection(-1.19249e-08, 0, 1, 1.38943e-15, 0, 1, 0, 0, 4.37114e-08, 0, 1.91069e-15, -1, -1, 0, -1.19249e-08, -4.37114e-08)
+
+[node name="Shoulder" type="Node4D" parent="Lergondo/Visual/LeftAnaArm"]
+position = Vector4(0, 0, -0.2, 0.2)
+basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, 0.696364, 0, 0.984808, 0.122788, -0.122788, 0, 0, 0.707107, 0.707107)
+
+[node name="ArmMesh" type="MeshInstance4D" parent="Lergondo/Visual/LeftAnaArm/Shoulder"]
+position = Vector4(0, 0, -0.3, 0)
+mesh = SubResource("BoxWireMesh4D_rob6s")
+
+[node name="LeftAnaLeg" type="Node4D" parent="Lergondo/Visual"]
+position = Vector4(-0.1, -0.344, 0, 0.1)
+
+[node name="Leg" type="MeshInstance4D" parent="Lergondo/Visual/LeftAnaLeg"]
+position = Vector4(0, -0.344, 0, 0)
+mesh = SubResource("BoxWireMesh4D_ihaoq")
+
+[node name="RightAnaLeg" type="Node4D" parent="Lergondo/Visual"]
+position = Vector4(0.1, -0.344, 0, 0.1)
+
+[node name="Leg" type="MeshInstance4D" parent="Lergondo/Visual/RightAnaLeg"]
+position = Vector4(0, -0.344, 0, 0)
+mesh = SubResource("BoxWireMesh4D_ihaoq")
+
+[node name="LeftKataLeg" type="Node4D" parent="Lergondo/Visual"]
+position = Vector4(-0.1, -0.344, 0, -0.1)
+
+[node name="Leg" type="MeshInstance4D" parent="Lergondo/Visual/LeftKataLeg"]
+position = Vector4(0, -0.344, 0, 0)
+mesh = SubResource("BoxWireMesh4D_ihaoq")
+
+[node name="RightKataLeg" type="Node4D" parent="Lergondo/Visual"]
+position = Vector4(0.1, -0.344, 0, -0.1)
+
+[node name="Leg" type="MeshInstance4D" parent="Lergondo/Visual/RightKataLeg"]
+position = Vector4(0, -0.344, 0, 0)
+mesh = SubResource("BoxWireMesh4D_ihaoq")
+
+[node name="Hitbox" type="Node4D" parent="Lergondo" groups=["colliders"]]
+position = Vector4(0, 0.93871, 0, 0)
+script = ExtResource("23_hebeu")
+size = Vector4(0.3, 1.875, 0.3, 0.3)
+
+[node name="Label4D" parent="Lergondo" instance=ExtResource("22_frvbh")]
+position = Vector4(-0.750305, 2.53353, 1.90735e-06, 0)
+basis = Projection(0.763865, 0, 0.645367, -0.00353153, 0, 1, 0, 0, -0.644614, 0, 0.762686, -0.0527487, -0.0313488, 0, 0.0425693, 0.998602)
+text = "Lergondo: \"Ugh, there's nothing to do around here and this black background devoid of flashing lights is really hurting my eyes...\""
 
 [connection signal="text_changed" from="UI/Control/IPAddress" to="." method="_on_ip_address_text_changed"]
 [connection signal="pressed" from="UI/Control/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="UI/Control/Host" to="." method="_on_host_pressed"]
 [connection signal="button_down" from="UI/FailScreen/Back" to="." method="_on_back_button_down"]
+[connection signal="tree_entered" from="Lergondo" to="Lergondo" method="_on_tree_entered"]

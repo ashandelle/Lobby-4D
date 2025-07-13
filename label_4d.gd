@@ -67,6 +67,8 @@ func sanitize_character(character: String) -> String:
 			return "QUESTION"
 		"!":
 			return "EXCLAMATION"
+		"\"":
+			return "QUOTE"
 		"'":
 			return "APOSTROPHE"
 		":":
