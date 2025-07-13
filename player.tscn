@@ -1,10 +1,13 @@
-[gd_scene load_steps=19 format=3 uid="uid://pk3y18vt3ck5"]
+[gd_scene load_steps=25 format=3 uid="uid://pk3y18vt3ck5"]
 
 [ext_resource type="Script" path="res://player.gd" id="1_til5d"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://b1mhonniwj5uk" path="res://icosphere2.off" id="2_jfegv"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://3p4uxrothb5f" path="res://3-4 Duoprism In Tesseract.tres" id="4_f4ovm"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://da7qvo7wp2dtp" path="res://Bowl Mouth.tres" id="4_qs6na"]
 [ext_resource type="FontFile" uid="uid://df15ioou5vlv6" path="res://Helvetica.ttf" id="4_va2iu"]
+[ext_resource type="Texture2D" uid="uid://buo6raiyky6dp" path="res://checked.png" id="6_bhtnk"]
 [ext_resource type="Script" path="res://aabt.gd" id="6_in4ig"]
+[ext_resource type="Texture2D" uid="uid://dpluxa3q00k1a" path="res://unchecked.png" id="7_2yurx"]
 
 [sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_0bsch"]
 size = Vector4(0.5, 0.5, 0.5, 0.5)
@@ -14,6 +17,10 @@ size = Vector4(0.5, 0.5, 0.5, 0.5)
 [sub_resource type="WireMaterial4D" id="WireMaterial4D_h6dmi"]
 
 [sub_resource type="WireMaterial4D" id="WireMaterial4D_nwydi"]
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_idmqg"]
+line_thickness = 2.0
+albedo_color = Color(1, 0.493423, 0.97343, 1)
 
 [sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_5jhw1"]
 size = Vector4(0.4, 0.688, 0.3, 0.4)
@@ -243,6 +250,12 @@ _data = {
 "walk z": SubResource("Animation_cb4km")
 }
 
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_kev52"]
+size = Vector4(0.1, 0.1, 0.4, 0.1)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_b0klq"]
+size = Vector4(0.1, 0.1, 0.2, 0.1)
+
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_u5jju"]
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
@@ -262,6 +275,9 @@ properties/4/replication_mode = 2
 properties/5/path = NodePath(".:focusing")
 properties/5/spawn = true
 properties/5/replication_mode = 2
+properties/6/path = NodePath(".:cat_like")
+properties/6/spawn = true
+properties/6/replication_mode = 2
 
 [node name="Player" type="Node4D" groups=["players"]]
 rotation_edit_mode = 2
@@ -307,6 +323,53 @@ position = Vector4(0, 0.25, 0, 0)
 basis = Projection(0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, -2.18557e-08, 0.5, 0, 0, -0.5, -2.18557e-08)
 material_override = SubResource("WireMaterial4D_nwydi")
 mesh = ExtResource("4_qs6na")
+
+[node name="CatEars" type="Node4D" parent="Camera4D/Head"]
+position = Vector4(0, 0.228177, 0, 0)
+visible = false
+
+[node name="LeftKata" type="MeshInstance4D" parent="Camera4D/Head/CatEars"]
+position = Vector4(-0.154, 0.059, 0, -0.154)
+basis = Projection(0.122572, 0.0997611, 0, 0.122572, -0.105813, 0.260014, 0, -0.105813, 0, 0, 0.2, 0, -0.141421, 0, 0, 0.141421)
+mesh = ExtResource("4_f4ovm")
+
+[node name="Inner" type="MeshInstance4D" parent="Camera4D/Head/CatEars/LeftKata"]
+basis = Projection(0.75, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 0.75)
+material_override = SubResource("WireMaterial4D_idmqg")
+mesh = ExtResource("4_f4ovm")
+
+[node name="RightKata" type="MeshInstance4D" parent="Camera4D/Head/CatEars"]
+position = Vector4(0.154, 0.059, 0, -0.154)
+basis = Projection(-0.122572, 0.0997611, 0, 0.122572, 0.105813, 0.260014, 0, -0.105813, 0, 0, 0.2, 0, -0.141421, 0, 0, -0.141421)
+mesh = ExtResource("4_f4ovm")
+
+[node name="Inner" type="MeshInstance4D" parent="Camera4D/Head/CatEars/RightKata"]
+basis = Projection(0.75, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 0.75)
+rotation_edit_mode = 2
+material_override = SubResource("WireMaterial4D_idmqg")
+mesh = ExtResource("4_f4ovm")
+
+[node name="RightAna" type="MeshInstance4D" parent="Camera4D/Head/CatEars"]
+position = Vector4(0.154, 0.059, 0, 0.154)
+basis = Projection(-0.122572, 0.0997611, 0, -0.122572, 0.105813, 0.260014, 0, 0.105813, 0, 0, 0.2, 0, 0.141421, 0, 0, -0.141421)
+mesh = ExtResource("4_f4ovm")
+
+[node name="Inner" type="MeshInstance4D" parent="Camera4D/Head/CatEars/RightAna"]
+basis = Projection(0.75, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 0.75)
+rotation_edit_mode = 2
+material_override = SubResource("WireMaterial4D_idmqg")
+mesh = ExtResource("4_f4ovm")
+
+[node name="LeftAna" type="MeshInstance4D" parent="Camera4D/Head/CatEars"]
+position = Vector4(-0.154, 0.059, 0, 0.154)
+basis = Projection(0.122572, 0.0997611, 0, -0.122572, -0.105813, 0.260014, 0, 0.105813, 0, 0, 0.2, 0, 0.141421, 0, 0, 0.141421)
+mesh = ExtResource("4_f4ovm")
+
+[node name="Inner" type="MeshInstance4D" parent="Camera4D/Head/CatEars/LeftAna"]
+basis = Projection(0.75, 0, 0, 0, 0, 0.75, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 0.75)
+rotation_edit_mode = 2
+material_override = SubResource("WireMaterial4D_idmqg")
+mesh = ExtResource("4_f4ovm")
 
 [node name="Visual" type="MeshInstance4D" parent="."]
 position = Vector4(0, 0.906, 0, 0)
@@ -393,6 +456,25 @@ libraries = {
 "": SubResource("AnimationLibrary_h35hv")
 }
 
+[node name="Tail" type="Node4D" parent="Visual"]
+position = Vector4(0, -0.345869, 0.149877, 0)
+visible = false
+
+[node name="Segment1" type="MeshInstance4D" parent="Visual/Tail"]
+position = Vector4(0, 0.149, 0.144, 0)
+basis = Projection(1, 0, 0, 0, 0, 0.85115, -0.524923, 0, 0, 0.524923, 0.85115, 0, 0, 0, 0, 1)
+mesh = SubResource("BoxWireMesh4D_kev52")
+
+[node name="Segment2" type="MeshInstance4D" parent="Visual/Tail/Segment1"]
+position = Vector4(0, -0.0369557, 0.270657, 0)
+basis = Projection(1, 0, 0, 0, 0, 0.909439, 0.415836, 0, 0, -0.415836, 0.909439, 0, 0, 0, 0, 1)
+mesh = SubResource("BoxWireMesh4D_b0klq")
+
+[node name="Segment3" type="MeshInstance4D" parent="Visual/Tail/Segment1/Segment2"]
+position = Vector4(0, -0.043466, 0.160915, 0)
+basis = Projection(1, 0, 0, 0, 0, 0.859923, 0.510423, 0, 0, -0.510423, 0.859923, 0, 0, 0, 0, 1)
+mesh = SubResource("BoxWireMesh4D_b0klq")
+
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_u5jju")
 
@@ -426,13 +508,24 @@ color = Color(0.153778, 0.0886368, 0.0586853, 1)
 [node name="UsernameSelector" type="LineEdit" parent="UI/UsernameMenu"]
 layout_mode = 0
 offset_left = 94.0
-offset_top = 651.0
+offset_top = 508.0
 offset_right = 2454.0
-offset_bottom = 855.0
+offset_bottom = 712.0
 theme_override_fonts/font = ExtResource("4_va2iu")
 theme_override_font_sizes/font_size = 128
 placeholder_text = "Enter your username"
 max_length = 16
+
+[node name="CatCheckbox" type="CheckBox" parent="UI/UsernameMenu"]
+layout_mode = 0
+offset_left = 1004.0
+offset_top = 840.0
+offset_right = 1502.0
+offset_bottom = 936.0
+theme_override_font_sizes/font_size = 64
+theme_override_icons/checked = ExtResource("6_bhtnk")
+theme_override_icons/unchecked = ExtResource("7_2yurx")
+text = "Cat ears + tail"
 
 [node name="LabelContainer" type="Node2D" parent="UI"]
 

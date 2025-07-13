@@ -7,6 +7,9 @@ class_name Player extends Node4D
 @onready var right_ana_shoulder = $Visual/RightAnaArm/Shoulder
 @onready var right_kata_shoulder = $Visual/RightKataArm/Shoulder
 
+@onready var tail = $Visual/Tail
+@onready var ears = $Camera4D/Head/CatEars
+
 @export var speed := 4.0 # changing this won't change the speed, as it's set every frame somewhere around line 80.
 
 @export var running_speed := 8.0
@@ -28,6 +31,8 @@ var in_chat := false
 @export var focusMouseSensitivity := 0.0
 
 @export var shoulder_angle = -1.35
+
+@export var cat_like := false
 
 @export var jump_force := 4.0
 
@@ -248,6 +253,8 @@ func _process(delta):
 		
 		if username_label.text != username:
 			username_label.text = username
+			tail.visible = cat_like
+			ears.visible = cat_like
 			visible = true
 		
 		if focusing:
@@ -279,6 +286,9 @@ func _process(delta):
 		right_ana_shoulder.rotation.position.x = shoulder_angle
 		left_kata_shoulder.rotation.position.x = shoulder_angle
 		right_kata_shoulder.rotation.position.x = shoulder_angle
+		
+		if cat_like:
+			tail.rotation.position.x = sin(time * 1.5) * 0.05
 
 
 func _input(event):
@@ -328,6 +338,7 @@ func _on_username_selector_text_submitted(new_text):
 			username = "Player" + str(randi() % 100)
 		else:
 			username = new_text
+		cat_like = $UI/UsernameMenu/CatCheckbox.button_pressed
 		username_menu.visible = false
 		locked = false
 		ChatSystem.visible = true

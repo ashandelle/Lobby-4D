@@ -347,6 +347,10 @@ static func scale_model(mesh: ArrayWireMesh4D, scale: float):
 	for i in mesh.vertices.size():
 		mesh.vertices[i] *= scale
 
+static func scale_model_non_uniformally(mesh: ArrayWireMesh4D, scale: Vector4):
+	for i in mesh.vertices.size():
+		mesh.vertices[i] *= scale
+
 ## Scales the last last_points points by the scale vector. Calculates the average position of the last points.
 static func scale_last(mesh: ArrayWireMesh4D, last_points: int, scale: Vector4):
 	var average_position = get_average_position_of_last_points(mesh, last_points)
