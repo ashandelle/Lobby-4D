@@ -918,7 +918,6 @@ mesh = ExtResource("47_hvst8")
 
 [node name="Visual" type="MeshInstance4D" parent="Lergondo"]
 position = Vector4(0, 1.032, 0, 0)
-basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 mesh = SubResource("BoxWireMesh4D_5jhw1")
 
 [node name="LeftKataArm" type="Node4D" parent="Lergondo/Visual"]
