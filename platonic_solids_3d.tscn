@@ -24,9 +24,16 @@ position = Vector4(2.128, 0.25, 0, 0)
 material_override = ExtResource("1_ssqxv")
 mesh = SubResource("BoxWireMesh4D_6jbwo")
 
+[node name="Tetrahedron" type="MeshInstance4D" parent="Pedestal1"]
+position = Vector4(0, 1, 0, 0)
+basis = Projection(0.617096, 0.426254, 0, 0, -0.298093, 0.431555, 0.536098, 0, 0.304685, -0.441099, 0.524499, 0, 0, 0, 0, 0.75)
+material_override = ExtResource("8_0uxbl")
+mesh = ExtResource("1_2icfa")
+script = ExtResource("2_xffbn")
+
 [node name="Pedestal2" type="MeshInstance4D" parent="."]
 position = Vector4(0.657, 0.25, 2.023, 0)
-basis = Projection(-0.45399, 0, -0.891007, 0, 0, 1, 0, 0, 0.891007, 0, -0.45399, 0, 0, 0, 0, 1)
+basis = Projection(0.309017, 0, 0.951057, 0, 0, 1, 0, 0, -0.951057, 0, 0.309017, 0, 0, 0, 0, 1)
 material_override = ExtResource("1_ssqxv")
 mesh = SubResource("BoxWireMesh4D_6jbwo")
 
@@ -68,12 +75,12 @@ default_height = 0.7
 
 [node name="AprilFools" type="Node4D" parent="."]
 position = Vector4(0.657, 0, -2.023, 0)
-basis = Projection(-0.45399, 0, 0.891007, 0, 0, 1, 0, 0, -0.891007, 0, -0.45399, 0, 0, 0, 0, 1)
+basis = Projection(0.309017, 0, -0.951057, 0, 0, 1, 0, 0, 0.951057, 0, 0.309017, 0, 0, 0, 0, 1)
 script = ExtResource("7_pq5tb")
 
 [node name="Pedestal5" type="MeshInstance4D" parent="AprilFools"]
 position = Vector4(0, 0.25, 0, 0)
-basis = Projection(-0.45399, 0, 0.891007, 0, 0, 1, 0, 0, -0.891007, 0, -0.45399, 0, 0, 0, 0, 1)
+basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 material_override = ExtResource("1_ssqxv")
 mesh = SubResource("BoxWireMesh4D_6jbwo")
 
@@ -84,10 +91,3 @@ material_override = ExtResource("5_h2i7r")
 mesh = ExtResource("3_82nmj")
 script = ExtResource("2_xffbn")
 default_height = 0.7
-
-[node name="Tetrahedron" type="MeshInstance4D" parent="."]
-position = Vector4(2.127, 1, 0, 0)
-basis = Projection(0.617096, 0.426254, 0, 0, -0.298093, 0.431555, 0.536098, 0, 0.304685, -0.441099, 0.524499, 0, 0, 0, 0, 0.75)
-material_override = ExtResource("8_0uxbl")
-mesh = ExtResource("1_2icfa")
-script = ExtResource("2_xffbn")
