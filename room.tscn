@@ -1,9 +1,9 @@
 [gd_scene load_steps=26 format=4 uid="uid://cd7r3udtos8ln"]
 
 [ext_resource type="Script" path="res://room.gd" id="1_g0jsc"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://ccl74dv6fxd8l" path="res://torus.tres" id="3_2mpeo"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://coa83uplsxxnx" path="res://Picture of 24 Cell.tres" id="4_eesit"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://bihpac538noll" path="res://Icosahedron.off" id="3_58qfv"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://cffvdkabksnsu" path="res://Picture of Duocylinder.tres" id="4_gqaam"]
+[ext_resource type="ArrayWireMesh4D" path="res://modified pic of 24-cell.tres" id="4_mmbsi"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://dtsuy8sucfeb" path="res://16-cell.tres" id="6_28wua"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://bmh4xql62jmla" path="res://Klein Bottle.tres" id="7_tt2mc"]
 [ext_resource type="Script" path="res://aabt.gd" id="8_p3u2i"]
@@ -189,9 +189,9 @@ mesh = SubResource("BoxWireMesh4D_sltnf")
 basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0)
 
 [node name="Content" type="MeshInstance4D" parent="Painting/Flattener"]
-basis = Projection(0.072528, 0.0185918, 0.0662875, 0, -0.0242989, -0.083175, 0.0499148, 0, 0.0644146, -0.0523094, -0.0558076, 0, 0, 0, 0, 0.1)
+basis = Projection(0.18132, 0.0464795, 0.165719, 0, -0.0607472, -0.207937, 0.124787, 0, 0.161036, -0.130773, -0.139519, 0, 0, 0, 0, 1)
 material_override = SubResource("WireMaterial4D_e36q5")
-mesh = ExtResource("3_2mpeo")
+mesh = ExtResource("3_58qfv")
 
 [node name="Painting2" type="Node4D" parent="."]
 position = Vector4(-1, 1.7, -0.732, -1.5)
@@ -206,9 +206,9 @@ position = Vector4(0, 0, 0, 0.025)
 mesh = SubResource("BoxWireMesh4D_sltnf")
 
 [node name="Content" type="MeshInstance4D" parent="Painting2"]
-basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08)
+basis = Projection(0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, -2.18557e-08, 0.5, 0, 0, -0.5, -2.18557e-08)
 material_override = SubResource("WireMaterial4D_n4swk")
-mesh = ExtResource("4_eesit")
+mesh = ExtResource("4_mmbsi")
 
 [node name="Painting3" type="Node4D" parent="."]
 position = Vector4(1, 1.7, -0.732, -1.5)
