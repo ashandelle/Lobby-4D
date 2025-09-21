@@ -269,9 +269,9 @@ func _process(delta):
 		
 		var current_camera := RenderingServer4D.get_current_camera(get_viewport())
 		if current_camera:
-			var camera_basis := current_camera.global_basis
-			var position_in_camera_space := (position - current_camera.global_position) * Basis4D.transposed(camera_basis)
-			if (current_camera.is_position_behind(position + (Vector4.UP * 2)) or (abs(position_in_camera_space.w) > (abs(position_in_camera_space.z) * current_camera.w_fade_slope * 2.0) + current_camera.w_fade_distance)):
+			#var camera_basis := current_camera.global_basis
+			#var position_in_camera_space := (position - current_camera.global_position) * Basis4D.transposed(camera_basis)
+			if current_camera.is_position_behind(position + (Vector4.UP * 2)):# or (abs(position_in_camera_space.w) > (abs(position_in_camera_space.z) * current_camera.w_fade_slope * 2.0) + current_camera.w_fade_distance):
 				username_label.visible = false
 			else:
 				username_label.visible = true
