@@ -326,6 +326,7 @@ mesh = ExtResource("4_qs6na")
 
 [node name="CatEars" type="Node4D" parent="Camera4D/Head"]
 position = Vector4(0, 0.228177, 0, 0)
+visible = false
 
 [node name="LeftKata" type="MeshInstance4D" parent="Camera4D/Head/CatEars"]
 position = Vector4(-0.154, 0.059, 0, -0.154)

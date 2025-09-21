@@ -355,8 +355,10 @@ func _on_username_selector_text_submitted(new_text):
 @rpc("any_peer", "call_local", "reliable")
 func send_message(message: String, exclude_self = false):
 	if !exclude_self or !(is_multiplayer_authority() or simple_singleplayer):
-		ChatSystem.chat_box.text += message + "\n"
-		ChatSystem.recent.text += message + "\n"
+		var escaped_message := message.replace("[font_size", "") # fuck you miners
+		
+		ChatSystem.chat_box.text += escaped_message + "\n"
+		ChatSystem.recent.text += escaped_message + "\n"
 		ChatSystem.show_chat_box()
 
 #@rpc("any_peer", "call_remote", "unreliable_ordered", 3)
