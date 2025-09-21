@@ -7,6 +7,8 @@ class_name Player extends Node4D
 @onready var right_ana_shoulder = $Visual/RightAnaArm/Shoulder
 @onready var right_kata_shoulder = $Visual/RightKataArm/Shoulder
 
+@onready var fps_label := $UI/FPSLabel
+
 @onready var tail = $Visual/Tail
 @onready var ears = $Camera4D/Head/CatEars
 
@@ -135,6 +137,9 @@ func _process(delta):
 		#$UI/ColorRect.visible = false
 	
 	if (is_multiplayer_authority() or simple_singleplayer) and !locked:
+		if fps_label.visible:
+			fps_label.text = str(Engine.get_frames_per_second()) + " FPS"
+		
 		if Input.is_action_pressed("focus"):
 			camera.w_fade_distance = lerp(camera.w_fade_distance, 0.0, 1.0 - pow(2.0, -delta / 0.075))
 			camera.w_fade_slope = lerp(camera.w_fade_slope, 0.2, 1.0 - pow(2.0, -delta / 0.075))
@@ -264,14 +269,17 @@ func _process(delta):
 		
 		var current_camera := RenderingServer4D.get_current_camera(get_viewport())
 		if current_camera:
-			if current_camera.is_position_behind(global_position + (Vector4.UP * 2)):
+			var camera_basis := current_camera.global_basis
+			var position_in_camera_space := (position - current_camera.global_position) * Basis4D.transposed(camera_basis)
+			if (current_camera.is_position_behind(position + (Vector4.UP * 2)) or (abs(position_in_camera_space.w) > (abs(position_in_camera_space.z) * current_camera.w_fade_slope * 2.0) + current_camera.w_fade_distance)):
 				username_label.visible = false
 			else:
 				username_label.visible = true
-				var label_position = current_camera.world_to_viewport(global_position + (Vector4.UP * 2))
+				
+				var label_position = current_camera.world_to_viewport(position + (Vector4.UP * 2))
 				var viewport_size = get_viewport().size
 				username_container.position = (label_position / Vector2(viewport_size)) * Vector2(2560.0, 1440.0)
-				username_container.scale.x = 1.0 * (current_camera.focal_length_4d / current_camera.global_position.distance_to(global_position + (Vector4.UP * 2)))
+				username_container.scale.x = 1.0 * (current_camera.focal_length_4d / current_camera.global_position.distance_to(position + (Vector4.UP * 2)))
 				username_container.scale.y = username_container.scale.x
 	
 	if !in_tutorial:
@@ -368,7 +376,7 @@ func _chat_message_entered(new_text: String):
 			
 			match command:
 				"help":
-					send_message("[color=green]Commands and their output are only visible to you. Here are all of the commands:\ntoggle_depth_fade - toggles whether far away objects fade out or not\ndepth_start - sets the distance at which depth fading begins\nusername - sets your username\nfar - sets how far you can see if depth fading is enabled\ncrosshair - type a number afterward as the argument. 0 is off, 2 is always visible, 1 is only in ground view.\ntoggle_ground_plane - shows a red line in ground view that helps you line things up.\nmouse_sens - this command prints your mouse sensitivity. if you type a number after it, it sets your mouse sensitivity to it.\nexit - exit to menu.\nfocus_mouse_sens - changes the mouse sensitivity specifically when focusing. If set to 0.0, this setting is ignored. (default value)\nground_view_look_style - changes how rotation works in ground view. 0 is standard, 1 is where you're locked to left and right and must use the mouse button to look ana and kata.[/color]")
+					send_message("[color=green]Commands and their output are only visible to you. Here are all of the commands:\ntoggle_depth_fade - toggles whether far away objects fade out or not\ndepth_start - sets the distance at which depth fading begins\nusername - sets your username\nfar - sets how far you can see if depth fading is enabled\ncrosshair - type a number afterward as the argument. 0 is off, 2 is always visible, 1 is only in ground view.\ntoggle_ground_plane - shows a red line in ground view that helps you line things up.\nmouse_sens - this command prints your mouse sensitivity. if you type a number after it, it sets your mouse sensitivity to it.\nexit - exit to menu.\nfocus_mouse_sens - changes the mouse sensitivity specifically when focusing. If set to 0.0, this setting is ignored. (default value)\nground_view_look_style - changes how rotation works in ground view. 0 is standard, 1 is where you're locked to left and right and must use the mouse button to look ana and kata.\nfps - toggles FPS label.[/color]")
 				"toggle_depth_fade":
 					camera.depth_fade = !camera.depth_fade
 					send_message("[color=green]Depth fade set to " + str(camera.depth_fade) + "![/color]")
@@ -449,6 +457,9 @@ func _chat_message_entered(new_text: String):
 					else:
 						focusMouseSensitivity = float(line.substr(first_space + 1)) / 100.0
 						send_message("[color=green]Focus mouse sensitivity changed.[/color]")
+				"fps":
+					fps_label.visible = !fps_label.visible
+					send_message("[color=green]FPS counter toggled.[/color]")
 				_:
 					send_message("[color=red]Error: unrecognized command \"" + command + "\". Consider using /help for the command list.[/color]")
 		else:
@@ -491,7 +502,7 @@ func save_settings():
 	settings_file.store_float(focusMouseSensitivity)
 	
 	var combined: int = crosshair_mode
-	combined += 4 if camera.depth_fade else 0
+	combined += 4 if camera.depth_fade_mode != Camera4D.DEPTH_FADE_DISABLED else 0
 	combined += 8 if ground_plane_visualizer else 0
 	combined += 16 * ground_view_rotation_mode
 	
@@ -505,14 +516,12 @@ func load_settings() -> bool:
 		camera.depth_fade_start = settings_file.get_float()
 		camera.clip_far = settings_file.get_float()
 		mouseSensitivity = settings_file.get_float()
-		
-		if settings_file.get_length() > 13: # support old versions of the save file
-			focusMouseSensitivity = settings_file.get_float()
+		focusMouseSensitivity = settings_file.get_float()
 		
 		var combined: int = settings_file.get_8()
 		ground_view_rotation_mode = combined & 16
 		ground_plane_visualizer = bool(combined & 8)
-		camera.depth_fade = bool(combined & 4)
+		camera.depth_fade_mode = Camera4D.DEPTH_FADE_Z_ONLY if bool(combined & 4) else Camera4D.DEPTH_FADE_DISABLED
 		crosshair_mode = combined & 3
 		
 		return true
