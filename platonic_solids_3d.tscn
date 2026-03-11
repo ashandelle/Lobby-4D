@@ -80,7 +80,6 @@ script = ExtResource("7_pq5tb")
 
 [node name="Pedestal5" type="MeshInstance4D" parent="AprilFools"]
 position = Vector4(0, 0.25, 0, 0)
-basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 material_override = ExtResource("1_ssqxv")
 mesh = SubResource("BoxWireMesh4D_6jbwo")
 

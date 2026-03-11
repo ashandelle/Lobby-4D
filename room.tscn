@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://room.gd" id="1_g0jsc"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://bihpac538noll" path="res://Icosahedron.off" id="3_58qfv"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://cffvdkabksnsu" path="res://Picture of Duocylinder.tres" id="4_gqaam"]
-[ext_resource type="ArrayWireMesh4D" path="res://modified pic of 24-cell.tres" id="4_mmbsi"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://c85yj6ohkxqh3" path="res://modified pic of 24-cell.tres" id="4_mmbsi"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://dtsuy8sucfeb" path="res://16-cell.tres" id="6_28wua"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://bmh4xql62jmla" path="res://Klein Bottle.tres" id="7_tt2mc"]
 [ext_resource type="Script" path="res://aabt.gd" id="8_p3u2i"]
