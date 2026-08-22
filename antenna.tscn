@@ -1,11 +1,11 @@
 [gd_scene load_steps=7 format=3 uid="uid://de741jkpju7if"]
 
-[ext_resource type="WireMaterial4D" path="res://antenna_material.tres" id="1_2iwbm"]
-[ext_resource type="ArrayWireMesh4D" path="res://antenna_mesh.tres" id="2_w2d86"]
-[ext_resource type="WireMaterial4D" path="res://off_led.tres" id="3_ewjlb"]
-[ext_resource type="BoxWireMesh4D" path="res://led.tres" id="4_hli0n"]
+[ext_resource type="WireMaterial4D" uid="uid://camnbc0hmlksf" path="res://antenna_material.tres" id="1_2iwbm"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://bngmq2i3ab8qm" path="res://antenna_mesh.tres" id="2_w2d86"]
+[ext_resource type="WireMaterial4D" uid="uid://df2q0jottobhp" path="res://off_led.tres" id="3_ewjlb"]
+[ext_resource type="BoxWireMesh4D" uid="uid://clskhqcnjkage" path="res://led.tres" id="4_hli0n"]
 [ext_resource type="Script" path="res://blinking_led.gd" id="5_gl6eq"]
-[ext_resource type="WireMaterial4D" path="res://red_led.tres" id="6_l7xd8"]
+[ext_resource type="WireMaterial4D" uid="uid://cctqmdoc75n6i" path="res://red_led.tres" id="6_l7xd8"]
 
 [node name="Antenna" type="MeshInstance4D"]
 material_override = ExtResource("1_2iwbm")
