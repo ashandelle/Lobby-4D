@@ -42,7 +42,7 @@
 [ext_resource type="PackedScene" uid="uid://dj516hk2gcfcn" path="res://platonic_solids.tscn" id="40_knndu"]
 [ext_resource type="PackedScene" uid="uid://dnikr24uj1gtu" path="res://platonic_solids_3d.tscn" id="41_iy040"]
 [ext_resource type="PackedScene" uid="uid://3pql3gr6b3my" path="res://platonic_solids_2d.tscn" id="42_3h1jp"]
-[ext_resource type="PackedScene" path="res://mesh_instance_5d.tscn" id="43_gtfuu"]
+[ext_resource type="PackedScene" uid="uid://bbyewgip236rr" path="res://mesh_instance_5d.tscn" id="43_gtfuu"]
 [ext_resource type="Resource" uid="uid://dbl0vxut50i6" path="res://Penteract.tres" id="44_wuvej"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://b1mhonniwj5uk" path="res://icosphere2.off" id="46_nfos6"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://da7qvo7wp2dtp" path="res://Bowl Mouth.tres" id="47_hvst8"]
@@ -803,9 +803,9 @@ script = ExtResource("23_hebeu")
 size = Vector4(1, 1, 1, 1)
 
 [node name="Label4D" parent="OneWheel" instance=ExtResource("22_frvbh")]
-position = Vector4(0, 1.5, 0, 0)
+position = Vector4(0, 2, 0, 0)
 basis = Projection(-1, 0, 0, -8.74228e-08, 0, 1, 0, 0, 0, 0, 1, 0, 8.74228e-08, 0, 0, -1)
-text = "This is the one-wheel, it's an enemy in my upcoming 4D game Arena4D."
+text = "This is the one-wheel, it's an enemy from Arena4D, my highscore 4D robot fighting arcade game! It's on my itch.io page for 5 dollars, and it actually has gameplay unlike Lobby4D."
 
 [node name="Table2" type="MeshInstance4D" parent="."]
 position = Vector4(-10, 1.05, 43.06, -5.305)

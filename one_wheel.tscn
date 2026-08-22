@@ -1,10 +1,10 @@
 [gd_scene load_steps=7 format=3 uid="uid://buj21pe8ylxv0"]
 
-[ext_resource type="ArrayWireMesh4D" path="res://wheel.tres" id="2_8doij"]
-[ext_resource type="WireMaterial4D" path="res://one wheel color.tres" id="3_0kklc"]
-[ext_resource type="PackedScene" uid="uid://botioof3x223" path="res://cannon.tscn" id="4_1eh63"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://bdijwr6gii60t" path="res://12-12 duoprism.tres" id="2_ly1v2"]
+[ext_resource type="WireMaterial4D" uid="uid://b440mh5w7l0t0" path="res://one wheel color.tres" id="3_0kklc"]
+[ext_resource type="PackedScene" uid="uid://dk1fpppiu8uat" path="res://cannon.tscn" id="4_1eh63"]
 [ext_resource type="ArrayWireMesh4D" path="res://Single Tread.tres" id="5_edgyg"]
-[ext_resource type="WireMaterial4D" path="res://tire_tread.tres" id="5_igqfm"]
+[ext_resource type="WireMaterial4D" uid="uid://3cct6xnahxd7" path="res://tire_tread.tres" id="5_igqfm"]
 [ext_resource type="PackedScene" uid="uid://de741jkpju7if" path="res://antenna.tscn" id="6_a0iq5"]
 
 [node name="OneWheel" type="Node4D" groups=["bodies", "enemies"]]
@@ -14,7 +14,7 @@
 [node name="Wheel" type="MeshInstance4D" parent="Visual"]
 basis = Projection(-4.37114e-08, 0, -1, 0, 0, 1, 0, 0, 1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
 material_override = ExtResource("3_0kklc")
-mesh = ExtResource("2_8doij")
+mesh = ExtResource("2_ly1v2")
 
 [node name="Treads" type="Node4D" parent="Visual/Wheel"]
 basis = Projection(-4.37114e-08, 0, 1, 0, 0, 1, 0, 0, -1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
