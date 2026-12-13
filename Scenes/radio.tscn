@@ -1,0 +1,73 @@
+[gd_scene format=4 uid="uid://ba68s6vubcjrb"]
+
+[ext_resource type="Script" uid="uid://71q0yf2spily" path="res://Scenes/radio.gd" id="1_6wp2p"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://b1mhonniwj5uk" path="res://Offs/icosphere2.off" id="1_wcdmh"]
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_o6yel"]
+line_thickness = 2.0
+albedo_color = Color(0.282763, 0.282763, 0.282763, 1)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_yc4ox"]
+size = Vector4(0.3, 0.2, 0.175, 0.3)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_qkc58"]
+line_thickness = 2.0
+albedo_color = Color(0.859799, 0.78844, 0.509062, 1)
+
+[sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_tvafk"]
+size = Vector4(0.301, 0.051, 0, 0.301)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_5d1qg"]
+line_thickness = 3.0
+albedo_color = Color(0.832644, 0.832644, 0.832644, 1)
+
+[sub_resource type="ArrayWireMesh4D" id="ArrayWireMesh4D_4fqrf"]
+edge_indices = PackedInt32Array(0, 1, 0, 2, 0, 3)
+vertices = PackedVector4Array(0, 0, 0, 0, 0.13, 0.15, 0, -0.076, -0.13, 0.15, 0, -0.076, 0, 0.15, 0, 0.15)
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_kjvl3"]
+line_thickness = 1.0
+albedo_color = Color(0.174144, 0.174144, 0.174144, 1)
+
+[node name="Radio" type="Node4D"]
+script = ExtResource("1_6wp2p")
+
+[node name="Body" type="MeshInstance4D" parent="."]
+material_override = SubResource("WireMaterial4D_o6yel")
+mesh = SubResource("BoxWireMesh4D_yc4ox")
+
+[node name="Front" type="MeshInstance4D" parent="."]
+position = Vector4(0, 0.075, -0.087, 0)
+material_override = SubResource("WireMaterial4D_qkc58")
+mesh = SubResource("BoxWireMesh4D_tvafk")
+
+[node name="Antenna" type="MeshInstance4D" parent="."]
+position = Vector4(0, 0.1, 0, 0)
+material_override = SubResource("WireMaterial4D_5d1qg")
+mesh = SubResource("ArrayWireMesh4D_4fqrf")
+
+[node name="RightAnaSpeaker" type="MeshInstance4D" parent="."]
+position = Vector4(0.075, -0.025, -0.087, 0.075)
+basis = Projection(0.07, 0, 0, 0, 0, 0.07, 0, 0, 0, 0, -3.0598e-09, 0.07, 0, 0, -0.1, -4.37114e-09)
+material_override = SubResource("WireMaterial4D_kjvl3")
+mesh = ExtResource("1_wcdmh")
+
+[node name="RightKataSpeaker" type="MeshInstance4D" parent="."]
+position = Vector4(0.075, -0.025, -0.087, -0.075)
+basis = Projection(0.07, 0, 0, 0, 0, 0.07, 0, 0, 0, 0, -3.0598e-09, 0.07, 0, 0, -0.1, -4.37114e-09)
+material_override = SubResource("WireMaterial4D_kjvl3")
+mesh = ExtResource("1_wcdmh")
+
+[node name="LeftAnaSpeaker" type="MeshInstance4D" parent="."]
+position = Vector4(-0.075, -0.025, -0.087, 0.075)
+basis = Projection(0.07, 0, 0, 0, 0, 0.07, 0, 0, 0, 0, -3.0598e-09, 0.07, 0, 0, -0.1, -4.37114e-09)
+material_override = SubResource("WireMaterial4D_kjvl3")
+mesh = ExtResource("1_wcdmh")
+
+[node name="LeftKataSpeaker" type="MeshInstance4D" parent="."]
+position = Vector4(-0.075, -0.025, -0.087, -0.075)
+basis = Projection(0.07, 0, 0, 0, 0, 0.07, 0, 0, 0, 0, -3.0598e-09, 0.07, 0, 0, -0.1, -4.37114e-09)
+material_override = SubResource("WireMaterial4D_kjvl3")
+mesh = ExtResource("1_wcdmh")
+
+[node name="Audio" type="AudioStreamPlayer" parent="."]

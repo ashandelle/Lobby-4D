@@ -1,0 +1,15 @@
+[remap]
+
+importer="godot_4d.off_geometry_format.array_wire_mesh_4d"
+type="ArrayWireMesh4D"
+uid="uid://dtjj33r8x7w8s"
+path="res://.godot/imported/low poly human.off-4ad4eedfb1e1a939c38baafc01ad83ee.res"
+
+[deps]
+
+source_file="res://Offs/low poly human.off"
+dest_files=["res://.godot/imported/low poly human.off-4ad4eedfb1e1a939c38baafc01ad83ee.res"]
+
+[params]
+
+deduplicate_edges=true

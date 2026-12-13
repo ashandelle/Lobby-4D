@@ -1,0 +1,15 @@
+[remap]
+
+importer="godot_4d.off_geometry_format.array_wire_mesh_4d"
+type="ArrayWireMesh4D"
+uid="uid://b1mhonniwj5uk"
+path="res://.godot/imported/icosphere2.off-70947b6d3e2c636d04b3313fb7fd3243.res"
+
+[deps]
+
+source_file="res://Offs/icosphere2.off"
+dest_files=["res://.godot/imported/icosphere2.off-70947b6d3e2c636d04b3313fb7fd3243.res"]
+
+[params]
+
+deduplicate_edges=true

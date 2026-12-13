@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bbyewgip236rr"]
+
+[ext_resource type="Script" uid="uid://d2p2sv50j33b4" path="res://Scenes/mesh_instance_5d.gd" id="1_al475"]
+
+[node name="MeshInstance5D" type="Node4D"]
+script = ExtResource("1_al475")
+
+[node name="Visual" type="MeshInstance4D" parent="."]

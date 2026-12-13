@@ -25,7 +25,7 @@ buses/default_bus_layout=""
 
 [autoload]
 
-ChatSystem="*res://chat_system.tscn"
+ChatSystem="*res://Scenes/chat_system.tscn"
 
 [debug]
 

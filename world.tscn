@@ -1,51 +1,51 @@
-[gd_scene load_steps=89 format=4 uid="uid://clanektq2lf1t"]
+[gd_scene format=4 uid="uid://clanektq2lf1t"]
 
-[ext_resource type="Script" path="res://world.gd" id="1_by7dh"]
-[ext_resource type="PackedScene" uid="uid://pk3y18vt3ck5" path="res://player.tscn" id="1_na2rm"]
-[ext_resource type="ArrayWireMesh4D" path="res://Dodecahedral Prism.tres" id="4_73yne"]
-[ext_resource type="Script" path="res://spinny_loady_thing.gd" id="4_pmws6"]
-[ext_resource type="Texture2D" uid="uid://b2n5qt2n6sbxw" path="res://FiveCircles.png" id="4_ppfqn"]
-[ext_resource type="FontFile" uid="uid://df15ioou5vlv6" path="res://Helvetica.ttf" id="5_dy8ge"]
-[ext_resource type="ArrayWireMesh4D" path="res://24-cell.tres" id="5_jgjv1"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://bmh4xql62jmla" path="res://Klein Bottle.tres" id="6_n80y7"]
-[ext_resource type="ArrayWireMesh4D" path="res://Cylinder.tres" id="7_8v3dg"]
-[ext_resource type="PackedScene" uid="uid://c1mudxl5awxx2" path="res://aabt.tscn" id="7_gyj0r"]
-[ext_resource type="Script" path="res://double rotate.gd" id="8_t0a02"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://dac2k0dqqynqe" path="res://120-cell.tres" id="9_0jaou"]
-[ext_resource type="WireMaterial4D" uid="uid://pev3cbdv5sxc" path="res://120 Cell Material.tres" id="9_vnxl3"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://m8ceic6v2u6v" path="res://axes.tres" id="10_057n1"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://14im16ugtr7s" path="res://rainbow_duocylinder_high_poly.tres" id="11_5ijq4"]
-[ext_resource type="PackedScene" uid="uid://cd7r3udtos8ln" path="res://room.tscn" id="12_iagy2"]
-[ext_resource type="ArrayWireMesh4D" path="res://Duostar.tres" id="13_2r3dn"]
-[ext_resource type="WireMaterial4D" uid="uid://df1m8lw376l6l" path="res://Duostar Material.tres" id="15_1kl6b"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://bsb2x5h8tu8y4" path="res://Cubinder.tres" id="15_atoe6"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://co1t1jalfadnh" path="res://Ramp.tres" id="16_llqga"]
-[ext_resource type="PackedScene" uid="uid://butl2ec2t2548" path="res://bush_1.tscn" id="17_8ctd8"]
-[ext_resource type="WireMaterial4D" uid="uid://bpn5lj8lqhiqc" path="res://Water.tres" id="18_fo34g"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://cm028tbimt7fu" path="res://River3.tres" id="18_vtb5n"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://0ynm1ksg6q0x" path="res://PenteractOld.tres" id="21_ifafl"]
-[ext_resource type="PackedScene" uid="uid://c3lq6rvlmja4u" path="res://label_4d.tscn" id="22_frvbh"]
-[ext_resource type="Script" path="res://aabt.gd" id="23_hebeu"]
-[ext_resource type="WireMaterial4D" path="res://Penteract Material.tres" id="23_ra7nv"]
-[ext_resource type="PackedScene" uid="uid://c18ixaflgxmlu" path="res://parkour_course.tscn" id="24_nktov"]
-[ext_resource type="Script" path="res://planar_tesseract.gd" id="27_4eb1m"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://ck4kijuundpax" path="res://2D Surf Tesseract.tres" id="28_mtkaw"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://bfug1x8l181rf" path="res://600-cell.tres" id="29_3e3u3"]
-[ext_resource type="Script" path="res://600_cell.gd" id="30_1ni61"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://bglqxx2e5wj8m" path="res://Spherinder.tres" id="31_wda60"]
-[ext_resource type="Script" path="res://back.gd" id="32_tq3bv"]
-[ext_resource type="Script" path="res://3d_room.gd" id="32_y5gep"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://dtjj33r8x7w8s" path="res://low poly human.off" id="33_jk6yq"]
-[ext_resource type="PackedScene" uid="uid://ba68s6vubcjrb" path="res://radio.tscn" id="35_e0e81"]
-[ext_resource type="AudioStream" uid="uid://m374qeemojc7" path="res://Through What.mp3" id="36_chain"]
-[ext_resource type="PackedScene" uid="uid://buj21pe8ylxv0" path="res://one_wheel.tscn" id="39_t0yfw"]
-[ext_resource type="PackedScene" uid="uid://dj516hk2gcfcn" path="res://platonic_solids.tscn" id="40_knndu"]
-[ext_resource type="PackedScene" uid="uid://dnikr24uj1gtu" path="res://platonic_solids_3d.tscn" id="41_iy040"]
-[ext_resource type="PackedScene" uid="uid://3pql3gr6b3my" path="res://platonic_solids_2d.tscn" id="42_3h1jp"]
-[ext_resource type="PackedScene" uid="uid://bbyewgip236rr" path="res://mesh_instance_5d.tscn" id="43_gtfuu"]
-[ext_resource type="Resource" uid="uid://dbl0vxut50i6" path="res://Penteract.tres" id="44_wuvej"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://b1mhonniwj5uk" path="res://icosphere2.off" id="46_nfos6"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://da7qvo7wp2dtp" path="res://Bowl Mouth.tres" id="47_hvst8"]
+[ext_resource type="Script" uid="uid://c4tthk2km8nnb" path="res://world.gd" id="1_by7dh"]
+[ext_resource type="PackedScene" uid="uid://pk3y18vt3ck5" path="res://Scenes/player.tscn" id="1_na2rm"]
+[ext_resource type="ArrayWireMesh4D" path="res://Meshes/Dodecahedral Prism.tres" id="4_73yne"]
+[ext_resource type="Script" uid="uid://bu3ne3nprv5bx" path="res://spinny_loady_thing.gd" id="4_pmws6"]
+[ext_resource type="Texture2D" uid="uid://b2n5qt2n6sbxw" path="res://Textures/FiveCircles.png" id="4_ppfqn"]
+[ext_resource type="FontFile" uid="uid://df15ioou5vlv6" path="res://Fonts/Helvetica.ttf" id="5_dy8ge"]
+[ext_resource type="ArrayWireMesh4D" path="res://Meshes/24-cell.tres" id="5_jgjv1"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://bmh4xql62jmla" path="res://Meshes/Klein Bottle.tres" id="6_n80y7"]
+[ext_resource type="ArrayWireMesh4D" path="res://Meshes/Cylinder.tres" id="7_8v3dg"]
+[ext_resource type="PackedScene" uid="uid://c1mudxl5awxx2" path="res://Scenes/aabt.tscn" id="7_gyj0r"]
+[ext_resource type="Script" uid="uid://cxn2q62mc3n1k" path="res://double rotate.gd" id="8_t0a02"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://dac2k0dqqynqe" path="res://Meshes/120-cell.tres" id="9_0jaou"]
+[ext_resource type="WireMaterial4D" uid="uid://pev3cbdv5sxc" path="res://Materials/120 Cell Material.tres" id="9_vnxl3"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://m8ceic6v2u6v" path="res://Meshes/axes.tres" id="10_057n1"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://14im16ugtr7s" path="res://Meshes/rainbow_duocylinder_high_poly.tres" id="11_5ijq4"]
+[ext_resource type="PackedScene" uid="uid://cd7r3udtos8ln" path="res://Scenes/room.tscn" id="12_iagy2"]
+[ext_resource type="ArrayWireMesh4D" path="res://Meshes/Duostar.tres" id="13_2r3dn"]
+[ext_resource type="WireMaterial4D" uid="uid://df1m8lw376l6l" path="res://Materials/Duostar Material.tres" id="15_1kl6b"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://bsb2x5h8tu8y4" path="res://Meshes/Cubinder.tres" id="15_atoe6"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://co1t1jalfadnh" path="res://Meshes/Ramp.tres" id="16_llqga"]
+[ext_resource type="PackedScene" uid="uid://butl2ec2t2548" path="res://Scenes/bush_1.tscn" id="17_8ctd8"]
+[ext_resource type="WireMaterial4D" uid="uid://bpn5lj8lqhiqc" path="res://Materials/Water.tres" id="18_fo34g"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://cm028tbimt7fu" path="res://Meshes/River3.tres" id="18_vtb5n"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://0ynm1ksg6q0x" path="res://Meshes/PenteractOld.tres" id="21_ifafl"]
+[ext_resource type="PackedScene" uid="uid://c3lq6rvlmja4u" path="res://Scenes/label_4d.tscn" id="22_frvbh"]
+[ext_resource type="Script" uid="uid://d4b4k3nplim5c" path="res://Scenes/aabt.gd" id="23_hebeu"]
+[ext_resource type="WireMaterial4D" path="res://Materials/Penteract Material.tres" id="23_ra7nv"]
+[ext_resource type="PackedScene" uid="uid://c18ixaflgxmlu" path="res://Scenes/parkour_course.tscn" id="24_nktov"]
+[ext_resource type="Script" uid="uid://mh7wrb2ir13l" path="res://planar_tesseract.gd" id="27_4eb1m"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://ck4kijuundpax" path="res://Meshes/2D Surf Tesseract.tres" id="28_mtkaw"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://bfug1x8l181rf" path="res://Meshes/600-cell.tres" id="29_3e3u3"]
+[ext_resource type="Script" uid="uid://k44q6ewsnq3" path="res://600_cell.gd" id="30_1ni61"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://bglqxx2e5wj8m" path="res://Meshes/Spherinder.tres" id="31_wda60"]
+[ext_resource type="Script" uid="uid://bdf1akqt1rrvb" path="res://back.gd" id="32_tq3bv"]
+[ext_resource type="Script" uid="uid://cdc5dyfb64jx7" path="res://3d_room.gd" id="32_y5gep"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://dtjj33r8x7w8s" path="res://Offs/low poly human.off" id="33_jk6yq"]
+[ext_resource type="PackedScene" uid="uid://ba68s6vubcjrb" path="res://Scenes/radio.tscn" id="35_e0e81"]
+[ext_resource type="AudioStream" uid="uid://m374qeemojc7" path="res://Audio/Through What.mp3" id="36_chain"]
+[ext_resource type="PackedScene" uid="uid://buj21pe8ylxv0" path="res://OneWheel/one_wheel.tscn" id="39_t0yfw"]
+[ext_resource type="PackedScene" uid="uid://dj516hk2gcfcn" path="res://Scenes/platonic_solids.tscn" id="40_knndu"]
+[ext_resource type="PackedScene" uid="uid://dnikr24uj1gtu" path="res://Scenes/platonic_solids_3d.tscn" id="41_iy040"]
+[ext_resource type="PackedScene" uid="uid://3pql3gr6b3my" path="res://Scenes/platonic_solids_2d.tscn" id="42_3h1jp"]
+[ext_resource type="PackedScene" uid="uid://bbyewgip236rr" path="res://Scenes/mesh_instance_5d.tscn" id="43_gtfuu"]
+[ext_resource type="Resource" uid="uid://dbl0vxut50i6" path="res://Meshes/Penteract.tres" id="44_wuvej"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://b1mhonniwj5uk" path="res://Offs/icosphere2.off" id="46_nfos6"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://da7qvo7wp2dtp" path="res://Meshes/Bowl Mouth.tres" id="47_hvst8"]
 
 [sub_resource type="Theme" id="Theme_rajfs"]
 default_font = ExtResource("5_dy8ge")
@@ -122,8 +122,8 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aeh0b"]
 _data = {
-"RESET": SubResource("Animation_e8efa"),
-"move": SubResource("Animation_4oo6a")
+&"RESET": SubResource("Animation_e8efa"),
+&"move": SubResource("Animation_4oo6a")
 }
 
 [sub_resource type="WireMaterial4D" id="WireMaterial4D_xd8so"]
@@ -278,8 +278,8 @@ tracks/2/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xx6rc"]
 _data = {
-"RESET": SubResource("Animation_6y0tp"),
-"radio bounce": SubResource("Animation_qcxki")
+&"RESET": SubResource("Animation_6y0tp"),
+&"radio bounce": SubResource("Animation_qcxki")
 }
 
 [sub_resource type="WireMaterial4D" id="WireMaterial4D_k6f4i"]
@@ -313,19 +313,19 @@ size = Vector4(0.1, 0.1, 0.35, 0.1)
 [sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_ihaoq"]
 size = Vector4(0.2, 0.688, 0.2, 0.2)
 
-[node name="World" type="Node4D"]
+[node name="World" type="Node4D" unique_id=1462843742]
 script = ExtResource("1_by7dh")
 player_scene = ExtResource("1_na2rm")
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=553209424]
 
-[node name="Control" type="Control" parent="UI"]
+[node name="Control" type="Control" parent="UI" unique_id=1349362153]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 2560.0
 offset_bottom = 1440.0
 
-[node name="Background" type="ColorRect" parent="UI/Control"]
+[node name="Background" type="ColorRect" parent="UI/Control" unique_id=1700667798]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -334,8 +334,8 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.121984, 0.184571, 0.337072, 1)
 
-[node name="IPAddress" type="LineEdit" parent="UI/Control"]
-layout_mode = 2
+[node name="IPAddress" type="LineEdit" parent="UI/Control" unique_id=377319973]
+layout_mode = 0
 offset_left = 85.0
 offset_top = 1260.0
 offset_right = 1564.0
@@ -344,8 +344,8 @@ theme_override_fonts/font = ExtResource("5_dy8ge")
 theme_override_font_sizes/font_size = 128
 placeholder_text = "IP Address"
 
-[node name="Join" type="Button" parent="UI/Control"]
-layout_mode = 2
+[node name="Join" type="Button" parent="UI/Control" unique_id=143278358]
+layout_mode = 0
 offset_left = 1647.0
 offset_top = 1260.0
 offset_right = 2002.0
@@ -355,8 +355,8 @@ theme_override_font_sizes/font_size = 128
 disabled = true
 text = "Join"
 
-[node name="Host" type="Button" parent="UI/Control"]
-layout_mode = 2
+[node name="Host" type="Button" parent="UI/Control" unique_id=1961902734]
+layout_mode = 0
 offset_left = 2072.0
 offset_top = 1259.0
 offset_right = 2483.0
@@ -365,7 +365,7 @@ theme_override_fonts/font = ExtResource("5_dy8ge")
 theme_override_font_sizes/font_size = 128
 text = "Host"
 
-[node name="PortBox" type="SpinBox" parent="UI/Control"]
+[node name="PortBox" type="SpinBox" parent="UI/Control" unique_id=178306749]
 layout_mode = 0
 offset_left = 88.0
 offset_top = 1066.0
@@ -376,7 +376,7 @@ max_value = 999999.0
 allow_greater = true
 prefix = "Port:"
 
-[node name="Explanation" type="Label" parent="UI/Control"]
+[node name="Explanation" type="Label" parent="UI/Control" unique_id=1442931871]
 layout_mode = 0
 offset_left = 68.0
 offset_top = 32.0
@@ -391,7 +391,7 @@ To join a server: Ask the host for the port and IP and enter them in. Press Join
 Singleplayer: To play singleplayer, just press host, the IP and port don't matter in that case."
 autowrap_mode = 3
 
-[node name="LoadingScreen" type="Control" parent="UI"]
+[node name="LoadingScreen" type="Control" parent="UI" unique_id=1752431748]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -400,7 +400,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Background" type="ColorRect" parent="UI/LoadingScreen"]
+[node name="Background" type="ColorRect" parent="UI/LoadingScreen" unique_id=967431807]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -409,7 +409,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.537255)
 
-[node name="LoadingText" type="Label" parent="UI/LoadingScreen"]
+[node name="LoadingText" type="Label" parent="UI/LoadingScreen" unique_id=1276724628]
 layout_mode = 0
 offset_left = 68.0
 offset_top = 99.0
@@ -421,19 +421,19 @@ text = "Connecting..."
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="SpinnyLoadyThing" type="Sprite2D" parent="UI/LoadingScreen"]
+[node name="SpinnyLoadyThing" type="Sprite2D" parent="UI/LoadingScreen" unique_id=2096884076]
 position = Vector2(1280, 828)
 texture = ExtResource("4_ppfqn")
 script = ExtResource("4_pmws6")
 
-[node name="FailScreen" type="Control" parent="UI"]
+[node name="FailScreen" type="Control" parent="UI" unique_id=450267312]
 visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 2560.0
 offset_bottom = 1440.0
 
-[node name="Background" type="ColorRect" parent="UI/FailScreen"]
+[node name="Background" type="ColorRect" parent="UI/FailScreen" unique_id=1529159743]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -442,7 +442,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.567887, 0.0929079, 0.078534, 1)
 
-[node name="Explanation" type="Label" parent="UI/FailScreen"]
+[node name="Explanation" type="Label" parent="UI/FailScreen" unique_id=180757823]
 layout_mode = 0
 offset_left = 68.0
 offset_top = 32.0
@@ -453,7 +453,7 @@ theme_override_font_sizes/font_size = 128
 text = "Invalid IP or something, I don't know! All I know is that it failed to connect to a server. Make sure your friend has their server open, and that you have the IP and Port correct."
 autowrap_mode = 3
 
-[node name="ErrorLabel" type="Label" parent="UI/FailScreen"]
+[node name="ErrorLabel" type="Label" parent="UI/FailScreen" unique_id=302803739]
 layout_mode = 0
 offset_left = 68.0
 offset_top = 871.0
@@ -465,7 +465,7 @@ text = "ERROR: 20"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Back" type="Button" parent="UI/FailScreen"]
+[node name="Back" type="Button" parent="UI/FailScreen" unique_id=1612268296]
 layout_mode = 0
 offset_left = 998.0
 offset_top = 1284.0
@@ -475,542 +475,538 @@ theme_override_fonts/font = ExtResource("5_dy8ge")
 theme_override_font_sizes/font_size = 64
 text = "Back to menu"
 
-[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
-_spawnable_scenes = PackedStringArray("res://player.tscn")
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1013361969]
+_spawnable_scenes = PackedStringArray("uid://pk3y18vt3ck5")
 spawn_path = NodePath("..")
 
-[node name="Table" type="MeshInstance4D" parent="."]
+[node name="Table" type="MeshInstance4D" parent="." unique_id=110473773]
 position = Vector4(4.275, 0, 4.955, -2.55)
 basis = Projection(0.533408, 0, -0.0462931, 0.84459, 0.592142, -4.37114e-08, -0.692588, -0.411934, 0.604023, 0, 0.719846, -0.34202, 2.58833e-08, 1, -3.0274e-08, -1.80062e-08)
 material_override = SubResource("WireMaterial4D_yygr1")
 mesh = ExtResource("4_73yne")
 
-[node name="AABT" parent="Table" instance=ExtResource("7_gyj0r")]
+[node name="AABT" parent="Table" unique_id=379637194 instance=ExtResource("7_gyj0r")]
 position = Vector4(0, 0.5, 0, 0)
 size = Vector4(0.8, 1, 0.8, 0.8)
 
-[node name="24 Cell" type="MeshInstance4D" parent="."]
+[node name="24 Cell" type="MeshInstance4D" parent="." unique_id=52990629]
 position = Vector4(4.275, 1.089, 4.955, -2.55)
 basis = Projection(0.236455, 0, -0.039226, -0.0710645, 0.0395203, 0.176777, 0.167868, 0.0388378, 0.0588654, 0, -0.0678364, 0.233309, -0.0395203, 0.176777, -0.167868, -0.0388378)
 material_override = SubResource("WireMaterial4D_jbwmy")
 mesh = ExtResource("5_jgjv1")
 
-[node name="Klein Bottle" type="MeshInstance4D" parent="."]
+[node name="Klein Bottle" type="MeshInstance4D" parent="." unique_id=71663151]
 position = Vector4(-3.835, 0, 0.495, -1.165)
 basis = Projection(0.84311, 0, -0.273692, 0.46288, 0, 1, 0, 0, 0, 0, 0.860786, 0.508966, -0.537741, 0, -0.429115, 0.725738)
 mesh = ExtResource("6_n80y7")
 
-[node name="MeshInstance4D" type="MeshInstance4D" parent="Klein Bottle"]
+[node name="MeshInstance4D" type="MeshInstance4D" parent="Klein Bottle" unique_id=321914081]
 basis = Projection(0.3, 0, 0, 0, 0, -1.31134e-08, 0.3, 1.31134e-08, 0, 0, -3.93403e-08, 0.9, 0, 1, 4.37114e-08, 1.91069e-15)
 mesh = ExtResource("7_8v3dg")
 
-[node name="Tesseract" type="MeshInstance4D" parent="."]
+[node name="Tesseract" type="MeshInstance4D" parent="." unique_id=1493327209]
 position = Vector4(-4.315, 1.5, -3.685, 2.42)
 material_override = SubResource("WireMaterial4D_b60d3")
 mesh = SubResource("BoxWireMesh4D_xorx3")
 script = ExtResource("8_t0a02")
 
-[node name="120 Cell" type="MeshInstance4D" parent="."]
+[node name="120 Cell" type="MeshInstance4D" parent="." unique_id=1723078276]
 position = Vector4(5.395, 1.5, 1.17, 3.145)
 material_override = ExtResource("9_vnxl3")
 mesh = ExtResource("9_0jaou")
 script = ExtResource("8_t0a02")
 
-[node name="Axes" type="MeshInstance4D" parent="."]
+[node name="Axes" type="MeshInstance4D" parent="." unique_id=284155665]
 mesh = ExtResource("10_057n1")
 
-[node name="DuocylinderLabel" parent="." instance=ExtResource("22_frvbh")]
+[node name="DuocylinderLabel" parent="." unique_id=28503710 instance=ExtResource("22_frvbh")]
 position = Vector4(0.155, 2.5, 4, 2.2)
 basis = Projection(-1, 0, 8.74228e-08, 0, 0, 1, 0, 0, -8.74228e-08, 0, -1, 0, 0, 0, 0, 1)
 text = "If you place a circle at every point of another circle, perpendicular to that circle, you get this shape."
 character_height = 0.05
 
-[node name="Duocylinder" type="MeshInstance4D" parent="."]
+[node name="Duocylinder" type="MeshInstance4D" parent="." unique_id=1656932255]
 position = Vector4(0.155, 1.5, 4.035, 2.19)
 basis = Projection(0.682597, 0.631685, 0.328558, 0.164577, -0.607902, 0.515463, 0.46498, -0.385417, 0.246936, -0.57422, 0.72975, -0.277056, -0.321775, -0.074463, 0.378561, 0.864643)
 mesh = ExtResource("11_5ijq4")
 script = ExtResource("8_t0a02")
 
-[node name="Room" parent="." instance=ExtResource("12_iagy2")]
+[node name="Room" parent="." unique_id=773592740 instance=ExtResource("12_iagy2")]
 position = Vector4(-20, 0, 10, -20)
 
-[node name="Duostar" type="MeshInstance4D" parent="."]
+[node name="Duostar" type="MeshInstance4D" parent="." unique_id=1009244605]
 position = Vector4(-0.99, 0.406, -4.595, -5.14)
 basis = Projection(0.954631, 0.297791, 0, 0, -0.297791, 0.954631, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 material_override = ExtResource("15_1kl6b")
 mesh = ExtResource("13_2r3dn")
 
-[node name="Label4D" parent="Duostar" instance=ExtResource("22_frvbh")]
+[node name="Label4D" parent="Duostar" unique_id=1985939474 instance=ExtResource("22_frvbh")]
 position = Vector4(0.34577, 0.991961, 4.76837e-07, 0)
 basis = Projection(0.956305, -0.292372, 0, 0, 0.292372, 0.956305, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 text = "This is the cartesian product of two stars. I call it the duostar."
 max_width = 20.0
 
-[node name="RollingCubinder" type="Node4D" parent="."]
+[node name="RollingCubinder" type="Node4D" parent="." unique_id=1208734438]
 position = Vector4(20, 0.5, 0, -20)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="RollingCubinder"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="RollingCubinder" unique_id=660951200]
 root_node = NodePath("../..")
-libraries = {
-"": SubResource("AnimationLibrary_aeh0b")
-}
-autoplay = "move"
+libraries/ = SubResource("AnimationLibrary_aeh0b")
+autoplay = &"move"
 
-[node name="Cubinder" type="MeshInstance4D" parent="RollingCubinder"]
-basis = Projection(-4.37114e-08, 0, -1, 0, 0, 1, 0, 0, 1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
+[node name="Cubinder" type="MeshInstance4D" parent="RollingCubinder" unique_id=1148487457]
+basis = Projection(-4.371139e-08, 0, -1, 0, 0, 1, 0, 0, 1, 0, -4.371139e-08, 0, 0, 0, 0, 1)
 material_override = SubResource("WireMaterial4D_xd8so")
 mesh = ExtResource("15_atoe6")
 
-[node name="Ramp" type="MeshInstance4D" parent="RollingCubinder"]
+[node name="Ramp" type="MeshInstance4D" parent="RollingCubinder" unique_id=611361737]
 position = Vector4(1, -0.5, -0.112, -1)
 basis = Projection(-4.37114e-08, 0, 1, 0, 0, 1, 0, 0, -1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
 material_override = SubResource("WireMaterial4D_ku6ii")
 mesh = ExtResource("16_llqga")
 
-[node name="AABT" type="Node4D" parent="RollingCubinder/Ramp"]
+[node name="AABT" type="Node4D" parent="RollingCubinder/Ramp" unique_id=1296104936]
 position = Vector4(0.5, 0.5, 1, 1)
 script = ExtResource("23_hebeu")
 size = Vector4(2, 1, 1, 2)
 ignore_parent_rotation = false
 
-[node name="Stop" type="MeshInstance4D" parent="RollingCubinder"]
+[node name="Stop" type="MeshInstance4D" parent="RollingCubinder" unique_id=1233494580]
 position = Vector4(0, 0, 2.753, 0)
 material_override = SubResource("WireMaterial4D_hyjr0")
 mesh = SubResource("BoxWireMesh4D_syd15")
 
-[node name="AABT" type="Node4D" parent="RollingCubinder/Stop"]
+[node name="AABT" type="Node4D" parent="RollingCubinder/Stop" unique_id=188446192]
 script = ExtResource("23_hebeu")
 size = Vector4(1, 1, 0.5, 1)
 
-[node name="Bush1" parent="." instance=ExtResource("17_8ctd8")]
+[node name="Bush1" parent="." unique_id=568504012 instance=ExtResource("17_8ctd8")]
 position = Vector4(30, 0, 10, -10)
 
-[node name="Bush4" parent="." instance=ExtResource("17_8ctd8")]
+[node name="Bush4" parent="." unique_id=116657503 instance=ExtResource("17_8ctd8")]
 position = Vector4(31.495, 0, 17.335, -14.225)
 
-[node name="Bush3" parent="." instance=ExtResource("17_8ctd8")]
+[node name="Bush3" parent="." unique_id=44607607 instance=ExtResource("17_8ctd8")]
 position = Vector4(24.695, 0, 14.435, -3.74)
 
-[node name="Bush2" parent="." instance=ExtResource("17_8ctd8")]
+[node name="Bush2" parent="." unique_id=1992109018 instance=ExtResource("17_8ctd8")]
 position = Vector4(39.47, 0, 9.14, -7.845)
 
-[node name="River" type="MeshInstance4D" parent="."]
+[node name="River" type="MeshInstance4D" parent="." unique_id=1785346565]
 position = Vector4(-33.225, 0, -1.015, 5.74)
 material_override = ExtResource("18_fo34g")
 mesh = ExtResource("18_vtb5n")
 
-[node name="RiverLabel" parent="." instance=ExtResource("22_frvbh")]
+[node name="RiverLabel" parent="." unique_id=1733400510 instance=ExtResource("22_frvbh")]
 position = Vector4(-33, 2.45203, -1, 4.55)
 text = "In 3D, the ground is 2D, and 1D manifolds divide it. In 4D, the ground is 3D, and so 1D manifolds do not divide it. You can walk around this river. Also, rivers look very cool twisting in 3 dimensions. Activate ground view by pressing G."
 character_height = 0.2
 
-[node name="Penteract" type="MeshInstance4D" parent="."]
+[node name="Penteract" type="MeshInstance4D" parent="." unique_id=1593687245]
 position = Vector4(3.815, 1, -10.065, 1.945)
 basis = Projection(2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2)
 material_override = ExtResource("23_ra7nv")
 mesh = ExtResource("21_ifafl")
 
-[node name="Label4D" parent="Penteract" instance=ExtResource("22_frvbh")]
+[node name="Label4D" parent="Penteract" unique_id=108295550 instance=ExtResource("22_frvbh")]
 position = Vector4(1.19209e-07, 1.0263, 0, 5.96046e-08)
 text = "This is the penteract, or 5-cube. It has 10 tesseract sides, 40 cube ridges, 80 square faces, 80 edges, and 32 vertices. Now this is a completely fake model, I created it by taking a tesseract, and extruding it 0 meters into the W axis (yes you can extrude into an axis the shape has, it just looks stupid) and then scaling the second tesseract down by half. It's quite literally a tesseract inside a tesseract. I've colored each edge based on its 5D coordinate."
 character_height = 0.05
 
-[node name="AABT" type="Node4D" parent="Penteract"]
+[node name="AABT" type="Node4D" parent="Penteract" unique_id=620438295]
 script = ExtResource("23_hebeu")
 size = Vector4(2, 2, 2, 2)
 
-[node name="Floor" type="Node4D" parent="." groups=["colliders"]]
+[node name="Floor" type="Node4D" parent="." unique_id=1499152506 groups=["colliders"]]
 position = Vector4(0, -0.5, 0, 0)
 script = ExtResource("23_hebeu")
 size = Vector4(256, 1, 256, 256)
 
-[node name="ParkourCourse" parent="." instance=ExtResource("24_nktov")]
+[node name="ParkourCourse" parent="." unique_id=580646523 instance=ExtResource("24_nktov")]
 position = Vector4(8.57, 0, 33.765, 6.32)
 
-[node name="PlanarTesseract" type="MeshInstance4D" parent="."]
+[node name="PlanarTesseract" type="MeshInstance4D" parent="." unique_id=849664342]
 position = Vector4(-7.135, 1, -6.11, -2.305)
 basis = Projection(0.866025, 0, 0, -0.5, 0, 0.978148, 0.207912, 0, 0, -0.207912, 0.978148, 0, 0.5, 0, 0, 0.866025)
 material_override = SubResource("WireMaterial4D_3hvk8")
 mesh = ExtResource("28_mtkaw")
 script = ExtResource("27_4eb1m")
 
-[node name="Label4D" parent="." instance=ExtResource("22_frvbh")]
+[node name="Label4D" parent="." unique_id=102074334 instance=ExtResource("22_frvbh")]
 position = Vector4(-7.135, 2.5, -6.055, -2.29)
 basis = Projection(0.34202, 0, 0, -0.939693, 0, 1, 0, 0, 0, 0, 1, 0, 0.939693, 0, 0, 0.34202)
 text = "This is a tesseract with every square face filled in. This should hopefully make it look better, especially when focusing. (Hold right click to focus)"
 
-[node name="600 Cell" type="MeshInstance4D" parent="."]
+[node name="600 Cell" type="MeshInstance4D" parent="." unique_id=450838661]
 position = Vector4(5.235, 1.5, -3.71, -6.835)
 material_override = SubResource("WireMaterial4D_iaxtn")
 mesh = ExtResource("29_3e3u3")
 script = ExtResource("30_1ni61")
 
-[node name="3DRoom" type="Node4D" parent="."]
+[node name="3DRoom" type="Node4D" parent="." unique_id=1009190759]
 position = Vector4(16.81, 0, -17.605, 9.89)
 
-[node name="Room" type="MeshInstance4D" parent="3DRoom"]
+[node name="Room" type="MeshInstance4D" parent="3DRoom" unique_id=95595306]
 position = Vector4(0, 1.5, 0, 0)
 mesh = SubResource("BoxWireMesh4D_w7r24")
 script = ExtResource("32_y5gep")
 
-[node name="Door" type="MeshInstance4D" parent="3DRoom"]
+[node name="Door" type="MeshInstance4D" parent="3DRoom" unique_id=944916751]
 position = Vector4(-3.45, 1, 3, 0)
 mesh = SubResource("BoxWireMesh4D_pa8s0")
 
-[node name="Painting" type="MeshInstance4D" parent="3DRoom"]
+[node name="Painting" type="MeshInstance4D" parent="3DRoom" unique_id=2074522153]
 position = Vector4(-3.975, 1.5, -1, 0)
 basis = Projection(-4.37114e-08, 0, -1, 0, 0, 1, 0, 0, 1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
 mesh = SubResource("BoxWireMesh4D_obadh")
 
-[node name="InnerFrame" type="MeshInstance4D" parent="3DRoom/Painting"]
+[node name="InnerFrame" type="MeshInstance4D" parent="3DRoom/Painting" unique_id=2032740678]
 mesh = SubResource("BoxWireMesh4D_av2sx")
 
-[node name="Flattener" type="Node4D" parent="3DRoom/Painting"]
+[node name="Flattener" type="Node4D" parent="3DRoom/Painting" unique_id=1821864856]
 position = Vector4(0, 0, -0.025, 0)
 basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1e-05, 0, 0, 0, 0, 1e-05)
 
-[node name="Content" type="MeshInstance4D" parent="3DRoom/Painting/Flattener"]
+[node name="Content" type="MeshInstance4D" parent="3DRoom/Painting/Flattener" unique_id=1519973454]
 basis = Projection(0.0708297, 0.0553617, 0.0939055, 0, -0.0977903, 0.0817535, 0.0255623, 0, -0.0481688, -0.0845662, 0.0861878, 0, 0, 0, 0, 0.1)
 material_override = SubResource("WireMaterial4D_m0d0o")
 mesh = SubResource("ArrayWireMesh4D_km3vm")
 
-[node name="Back" type="MeshInstance4D" parent="3DRoom/Painting"]
+[node name="Back" type="MeshInstance4D" parent="3DRoom/Painting" unique_id=1701007646]
 position = Vector4(0, 0, -0.05, 0)
 mesh = SubResource("ArrayWireMesh4D_vqy2h")
 script = ExtResource("32_tq3bv")
 
-[node name="Painting2" type="MeshInstance4D" parent="3DRoom"]
+[node name="Painting2" type="MeshInstance4D" parent="3DRoom" unique_id=503486930]
 position = Vector4(-3.975, 1.5, 0.5, 0)
 basis = Projection(-4.37114e-08, 0, -1, 0, 0, 1, 0, 0, 1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
 mesh = SubResource("BoxWireMesh4D_obadh")
 
-[node name="InnerFrame" type="MeshInstance4D" parent="3DRoom/Painting2"]
+[node name="InnerFrame" type="MeshInstance4D" parent="3DRoom/Painting2" unique_id=8184994]
 mesh = SubResource("BoxWireMesh4D_av2sx")
 
-[node name="Flattener" type="Node4D" parent="3DRoom/Painting2"]
+[node name="Flattener" type="Node4D" parent="3DRoom/Painting2" unique_id=1432465029]
 position = Vector4(0, 0, -0.025, 0)
 basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1e-05, 0, 0, 0, 0, 1e-05)
 
-[node name="Content" type="MeshInstance4D" parent="3DRoom/Painting2/Flattener"]
+[node name="Content" type="MeshInstance4D" parent="3DRoom/Painting2/Flattener" unique_id=678417244]
 basis = Projection(0.175944, 0.0808068, 0.0501387, 0, -0.0883983, 0.177849, 0.02357, 0, -0.0350624, -0.0428959, 0.192173, 0, 0, 0, 0, 0.2)
 material_override = SubResource("WireMaterial4D_k6ic3")
 mesh = SubResource("ArrayWireMesh4D_iphou")
 
-[node name="Back" type="MeshInstance4D" parent="3DRoom/Painting2"]
+[node name="Back" type="MeshInstance4D" parent="3DRoom/Painting2" unique_id=2029550603]
 position = Vector4(0, 0, -0.05, 0)
 mesh = SubResource("ArrayWireMesh4D_vqy2h")
 script = ExtResource("32_tq3bv")
 
-[node name="Painting3" type="MeshInstance4D" parent="3DRoom"]
+[node name="Painting3" type="MeshInstance4D" parent="3DRoom" unique_id=1015524418]
 position = Vector4(0.715, 1.5, -2.975, 0)
 mesh = SubResource("BoxWireMesh4D_obadh")
 
-[node name="InnerFrame" type="MeshInstance4D" parent="3DRoom/Painting3"]
+[node name="InnerFrame" type="MeshInstance4D" parent="3DRoom/Painting3" unique_id=1813798623]
 mesh = SubResource("BoxWireMesh4D_av2sx")
 
-[node name="Flattener" type="Node4D" parent="3DRoom/Painting3"]
+[node name="Flattener" type="Node4D" parent="3DRoom/Painting3" unique_id=1929304536]
 position = Vector4(0, 0, -0.025, 0)
 basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1e-05, 0, 0, 0, 0, 1e-05)
 
-[node name="Content" type="MeshInstance4D" parent="3DRoom/Painting3/Flattener"]
+[node name="Content" type="MeshInstance4D" parent="3DRoom/Painting3/Flattener" unique_id=1461686281]
 basis = Projection(0.1, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0.1)
 material_override = SubResource("WireMaterial4D_2v5en")
 mesh = SubResource("ArrayWireMesh4D_wv7x5")
 
-[node name="Desk" type="MeshInstance4D" parent="3DRoom"]
+[node name="Desk" type="MeshInstance4D" parent="3DRoom" unique_id=1209422697]
 position = Vector4(2.95, 0.85, -2.45, 0)
 mesh = SubResource("BoxWireMesh4D_7am5h")
 
-[node name="AABT" type="Node4D" parent="3DRoom/Desk"]
+[node name="AABT" type="Node4D" parent="3DRoom/Desk" unique_id=625420450]
 script = ExtResource("23_hebeu")
 size = Vector4(2, 0.1, 1, 0.1)
 
-[node name="Leg1" type="MeshInstance4D" parent="3DRoom/Desk"]
+[node name="Leg1" type="MeshInstance4D" parent="3DRoom/Desk" unique_id=1061871754]
 position = Vector4(-0.95, -0.45, -0.45, 0)
 mesh = SubResource("BoxWireMesh4D_ekbc4")
 
-[node name="Leg2" type="MeshInstance4D" parent="3DRoom/Desk"]
+[node name="Leg2" type="MeshInstance4D" parent="3DRoom/Desk" unique_id=1953343747]
 position = Vector4(0.95, -0.45, -0.45, 0)
 mesh = SubResource("BoxWireMesh4D_ekbc4")
 
-[node name="Leg3" type="MeshInstance4D" parent="3DRoom/Desk"]
+[node name="Leg3" type="MeshInstance4D" parent="3DRoom/Desk" unique_id=1529163150]
 position = Vector4(-0.95, -0.45, 0.45, 0)
 mesh = SubResource("BoxWireMesh4D_ekbc4")
 
-[node name="Leg4" type="MeshInstance4D" parent="3DRoom/Desk"]
+[node name="Leg4" type="MeshInstance4D" parent="3DRoom/Desk" unique_id=1249380849]
 position = Vector4(0.95, -0.45, 0.45, 0)
 mesh = SubResource("BoxWireMesh4D_ekbc4")
 
-[node name="RightWall" type="Node4D" parent="3DRoom"]
+[node name="RightWall" type="Node4D" parent="3DRoom" unique_id=930746708]
 position = Vector4(4, 1.5, 0, 0)
 script = ExtResource("23_hebeu")
 size = Vector4(0.1, 3, 6, 0.1)
 
-[node name="LeftWall" type="Node4D" parent="3DRoom"]
+[node name="LeftWall" type="Node4D" parent="3DRoom" unique_id=1289420415]
 position = Vector4(-4, 1.5, 0, 0)
 script = ExtResource("23_hebeu")
 size = Vector4(0.1, 3, 6, 0.1)
 
-[node name="FrontWall" type="Node4D" parent="3DRoom"]
+[node name="FrontWall" type="Node4D" parent="3DRoom" unique_id=597771548]
 position = Vector4(0.5, 1.5, 3, 0)
 script = ExtResource("23_hebeu")
 size = Vector4(6.95, 3, 0.1, 0.1)
 
-[node name="BackWall" type="Node4D" parent="3DRoom"]
+[node name="BackWall" type="Node4D" parent="3DRoom" unique_id=1618582854]
 position = Vector4(0, 1.5, -3, 0)
 script = ExtResource("23_hebeu")
 size = Vector4(8, 3, 0.1, 0.1)
 
-[node name="Ceiling" type="Node4D" parent="3DRoom"]
+[node name="Ceiling" type="Node4D" parent="3DRoom" unique_id=1590668647]
 position = Vector4(0, 3, 0, 0)
 script = ExtResource("23_hebeu")
 size = Vector4(8, 0.1, 6, 0.1)
 
-[node name="Human" type="MeshInstance4D" parent="3DRoom"]
+[node name="Human" type="MeshInstance4D" parent="3DRoom" unique_id=671537331]
 position = Vector4(1.505, 0, 2.01, 0)
 basis = Projection(-0.00721579, 0, 0.00692332, 0, 0.00692332, -4.37114e-10, 0.00721579, 0, 3.02628e-10, 0.01, 3.15412e-10, 0, 0, 0, 0, 1)
 material_override = SubResource("WireMaterial4D_ew2k7")
 mesh = ExtResource("33_jk6yq")
 
-[node name="Spherinder" type="MeshInstance4D" parent="."]
+[node name="Spherinder" type="MeshInstance4D" parent="." unique_id=1873571620]
 position = Vector4(-4.09, 0.5, 2.785, -6.11)
 basis = Projection(1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1)
 mesh = ExtResource("31_wda60")
 
-[node name="AABT" type="Node4D" parent="Spherinder"]
+[node name="AABT" type="Node4D" parent="Spherinder" unique_id=624541546]
 script = ExtResource("23_hebeu")
 size = Vector4(1, 1, 1, 1)
 
-[node name="RadioOrigin" type="Node4D" parent="."]
+[node name="RadioOrigin" type="Node4D" parent="." unique_id=1074968653]
 position = Vector4(-10, 1.2, 43.06, -5.305)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="RadioOrigin"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="RadioOrigin" unique_id=945687898]
 root_node = NodePath("../Radio")
-libraries = {
-"": SubResource("AnimationLibrary_xx6rc")
-}
-autoplay = "radio bounce"
+libraries/ = SubResource("AnimationLibrary_xx6rc")
+autoplay = &"radio bounce"
 
-[node name="Radio" parent="RadioOrigin" instance=ExtResource("35_e0e81")]
+[node name="Radio" parent="RadioOrigin" unique_id=2081617693 instance=ExtResource("35_e0e81")]
 song = ExtResource("36_chain")
 
-[node name="OneWheel" parent="." instance=ExtResource("39_t0yfw")]
+[node name="OneWheel" parent="." unique_id=1744063748 instance=ExtResource("39_t0yfw")]
 position = Vector4(-12.124, 0.5, -15.448, -11.828)
 basis = Projection(-1, 0, 8.74228e-08, 0, 0, 1, 0, 0, -8.74228e-08, 0, -1, 0, 0, 0, 0, 1)
 
-[node name="AABT" type="Node4D" parent="OneWheel"]
+[node name="AABT" type="Node4D" parent="OneWheel" unique_id=822327815]
 script = ExtResource("23_hebeu")
 size = Vector4(1, 1, 1, 1)
 
-[node name="Label4D" parent="OneWheel" instance=ExtResource("22_frvbh")]
+[node name="Label4D" parent="OneWheel" unique_id=1544864056 instance=ExtResource("22_frvbh")]
 position = Vector4(0, 2, 0, 0)
 basis = Projection(-1, 0, 0, -8.74228e-08, 0, 1, 0, 0, 0, 0, 1, 0, 8.74228e-08, 0, 0, -1)
 text = "This is the one-wheel, it's an enemy from Arena4D, my highscore 4D robot fighting arcade game! It's on my itch.io page for 5 dollars, and it actually has gameplay unlike Lobby4D."
 
-[node name="Table2" type="MeshInstance4D" parent="."]
+[node name="Table2" type="MeshInstance4D" parent="." unique_id=2001799303]
 position = Vector4(-10, 1.05, 43.06, -5.305)
 material_override = SubResource("WireMaterial4D_k6f4i")
 mesh = SubResource("BoxWireMesh4D_w66vp")
 
-[node name="Leg1" type="MeshInstance4D" parent="Table2"]
+[node name="Leg1" type="MeshInstance4D" parent="Table2" unique_id=1326272127]
 position = Vector4(0.35, -0.55, 0.35, 0.35)
 material_override = SubResource("WireMaterial4D_k6f4i")
 mesh = SubResource("BoxWireMesh4D_3iund")
 
-[node name="Leg2" type="MeshInstance4D" parent="Table2"]
+[node name="Leg2" type="MeshInstance4D" parent="Table2" unique_id=960013603]
 position = Vector4(0.35, -0.55, -0.35, -0.35)
 material_override = SubResource("WireMaterial4D_k6f4i")
 mesh = SubResource("BoxWireMesh4D_3iund")
 
-[node name="Leg3" type="MeshInstance4D" parent="Table2"]
+[node name="Leg3" type="MeshInstance4D" parent="Table2" unique_id=1054615293]
 position = Vector4(-0.35, -0.55, 0.35, -0.35)
 material_override = SubResource("WireMaterial4D_k6f4i")
 mesh = SubResource("BoxWireMesh4D_3iund")
 
-[node name="Leg4" type="MeshInstance4D" parent="Table2"]
+[node name="Leg4" type="MeshInstance4D" parent="Table2" unique_id=2314194]
 position = Vector4(-0.35, -0.55, -0.35, 0.35)
 material_override = SubResource("WireMaterial4D_k6f4i")
 mesh = SubResource("BoxWireMesh4D_3iund")
 
-[node name="Leg5" type="MeshInstance4D" parent="Table2"]
+[node name="Leg5" type="MeshInstance4D" parent="Table2" unique_id=1727160520]
 position = Vector4(-0.35, -0.55, 0.35, 0.35)
 material_override = SubResource("WireMaterial4D_k6f4i")
 mesh = SubResource("BoxWireMesh4D_3iund")
 
-[node name="Leg6" type="MeshInstance4D" parent="Table2"]
+[node name="Leg6" type="MeshInstance4D" parent="Table2" unique_id=316763079]
 position = Vector4(0.35, -0.55, 0.35, -0.35)
 material_override = SubResource("WireMaterial4D_k6f4i")
 mesh = SubResource("BoxWireMesh4D_3iund")
 
-[node name="Leg7" type="MeshInstance4D" parent="Table2"]
+[node name="Leg7" type="MeshInstance4D" parent="Table2" unique_id=1349928383]
 position = Vector4(0.35, -0.55, -0.35, 0.35)
 material_override = SubResource("WireMaterial4D_k6f4i")
 mesh = SubResource("BoxWireMesh4D_3iund")
 
-[node name="Leg8" type="MeshInstance4D" parent="Table2"]
+[node name="Leg8" type="MeshInstance4D" parent="Table2" unique_id=993777535]
 position = Vector4(-0.35, -0.55, -0.35, -0.35)
 material_override = SubResource("WireMaterial4D_k6f4i")
 mesh = SubResource("BoxWireMesh4D_3iund")
 
-[node name="Label4D" parent="Table2" instance=ExtResource("22_frvbh")]
+[node name="Label4D" parent="Table2" unique_id=49830808 instance=ExtResource("22_frvbh")]
 position = Vector4(0, 1.5, 0, 0)
 text = "In 4D, volume falls off with the inverse cube, so this radio gets very quiet very quickly. This song was made by my friend VectorGraphics (they have a youtube channel, check it out)! It's a parody of two awful videos spreading misinformation about higher dimensions. Also, the position in the song is not synced across the network unfortunately."
 
-[node name="PlatonicSolids" parent="." instance=ExtResource("40_knndu")]
+[node name="PlatonicSolids" parent="." unique_id=27301626 instance=ExtResource("40_knndu")]
 position = Vector4(-0.378775, 0, 20.387, -18.554)
 basis = Projection(2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2)
 
-[node name="PlatonicSolids3D" parent="." instance=ExtResource("41_iy040")]
+[node name="PlatonicSolids3D" parent="." unique_id=1118161397 instance=ExtResource("41_iy040")]
 position = Vector4(-1.12279, 0, 20.3944, -32.7232)
 basis = Projection(1.75, 0, 0, 0, 0, 1.75, 0, 0, 0, 0, 1.75, 0, 0, 0, 0, 1.75)
 
-[node name="PlatonicSolids2D" parent="." instance=ExtResource("42_3h1jp")]
+[node name="PlatonicSolids2D" parent="." unique_id=1580605573 instance=ExtResource("42_3h1jp")]
 position = Vector4(-1.02395, 2.84457e-21, 20.2256, -28.133)
 basis = Projection(8.74228e-08, 0, -7.64274e-15, -2, 0, 2, 0, 0, -8.74228e-08, 0, -1, 3.00927e-36, -1, 0, 8.74228e-08, -4.37114e-08)
 
-[node name="Label4D2" parent="." instance=ExtResource("22_frvbh")]
+[node name="Label4D2" parent="." unique_id=1701440771 instance=ExtResource("22_frvbh")]
 position = Vector4(8.40673, 3, -10, 2)
 text = "A few months later: THIS is an actual penteract. it only spins and slices if you're near it though, it's quite laggy."
 
-[node name="MeshInstance5D" parent="." instance=ExtResource("43_gtfuu")]
+[node name="MeshInstance5D" parent="." unique_id=698464153 instance=ExtResource("43_gtfuu")]
 position = Vector4(8.16773, 1, -10.114, 1.996)
 basis = Projection(0.197913, -0.0107473, -0.978424, -0.0583219, -4.00571e-16, -0.983442, 0, 0.181225, 2.09825e-08, -0.180893, 0.0605006, -0.98164, -0.980219, -0.00216997, -0.197551, -0.0117756)
 mesh = ExtResource("44_wuvej")
 
-[node name="Lergondo" type="Node4D" parent="." groups=["players"]]
+[node name="Lergondo" type="Node4D" parent="." unique_id=1779993656 groups=["players"]]
 position = Vector4(5, 0, -24, -14)
 basis = Projection(-0.0736731, 0, -0.0624982, 0.995322, 0, 1, 0, 0, -0.0215005, 0, -0.997703, -0.0642391, 0.997051, 0, -0.0261326, 0.0721602)
 rotation_edit_mode = 2
 
-[node name="Head" type="Node4D" parent="Lergondo"]
+[node name="Head" type="Node4D" parent="Lergondo" unique_id=1555623178]
 position = Vector4(0, 1.626, 0, 0)
 basis = Projection(0.921004, 0, 0.389552, 0, -0.0504797, 0.991568, 0.119347, 0, -0.386267, -0.129584, 0.913239, 0, 0, 0, 0, 1)
 rotation_edit_mode = 2
 
-[node name="HeadMesh" type="MeshInstance4D" parent="Lergondo/Head"]
+[node name="HeadMesh" type="MeshInstance4D" parent="Lergondo/Head" unique_id=1842371010]
 mesh = SubResource("BoxWireMesh4D_0bsch")
 
-[node name="Eyes" type="Node4D" parent="Lergondo/Head"]
+[node name="Eyes" type="Node4D" parent="Lergondo/Head" unique_id=381318936]
 position = Vector4(0, 0.075, -0.25, 0)
 basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4.37114e-08, -1, 0, 0, 1, 4.37114e-08)
 
-[node name="LeftEye" type="MeshInstance4D" parent="Lergondo/Head/Eyes"]
+[node name="LeftEye" type="MeshInstance4D" parent="Lergondo/Head/Eyes" unique_id=598757696]
 position = Vector4(-0.125, 0, 0, 0)
 basis = Projection(0.05, 0, 0, 0, 0, 0.025, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 1)
 material_override = SubResource("WireMaterial4D_73qh4")
 mesh = ExtResource("46_nfos6")
 
-[node name="RightEye" type="MeshInstance4D" parent="Lergondo/Head/Eyes"]
+[node name="RightEye" type="MeshInstance4D" parent="Lergondo/Head/Eyes" unique_id=1197052688]
 position = Vector4(0.125, 0, 0, 0)
 basis = Projection(0.05, 0, 0, 0, 0, 0.025, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 1)
 material_override = SubResource("WireMaterial4D_h6dmi")
 mesh = ExtResource("46_nfos6")
 
-[node name="Mouth" type="Node4D" parent="Lergondo/Head"]
+[node name="Mouth" type="Node4D" parent="Lergondo/Head" unique_id=731887207]
 position = Vector4(0, -0.095, -0.25, 0)
 basis = Projection(1, 0, 0, 0, 0, -0.5, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 
-[node name="Mesh" type="MeshInstance4D" parent="Lergondo/Head/Mouth"]
+[node name="Mesh" type="MeshInstance4D" parent="Lergondo/Head/Mouth" unique_id=76640085]
 position = Vector4(0, 0.25, 0, 0)
 basis = Projection(0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, -2.18557e-08, 0.5, 0, 0, -0.5, -2.18557e-08)
 material_override = SubResource("WireMaterial4D_nwydi")
 mesh = ExtResource("47_hvst8")
 
-[node name="Visual" type="MeshInstance4D" parent="Lergondo"]
+[node name="Visual" type="MeshInstance4D" parent="Lergondo" unique_id=1277926910]
 position = Vector4(0, 1.032, 0, 0)
 mesh = SubResource("BoxWireMesh4D_5jhw1")
 
-[node name="LeftKataArm" type="Node4D" parent="Lergondo/Visual"]
+[node name="LeftKataArm" type="Node4D" parent="Lergondo/Visual" unique_id=1260028481]
 position = Vector4(0, 0.219, 0, 0)
 basis = Projection(-4.37114e-08, 0, -1, 0, 0, 1, 0, 0, 1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
 
-[node name="Shoulder" type="Node4D" parent="Lergondo/Visual/LeftKataArm"]
+[node name="Shoulder" type="Node4D" parent="Lergondo/Visual/LeftKataArm" unique_id=521785702]
 position = Vector4(0, 0, -0.2, -0.2)
 basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, -0.696364, 0, 0.984808, 0.122788, 0.122788, 0, 0, -0.707107, 0.707107)
 
-[node name="ArmMesh" type="MeshInstance4D" parent="Lergondo/Visual/LeftKataArm/Shoulder"]
+[node name="ArmMesh" type="MeshInstance4D" parent="Lergondo/Visual/LeftKataArm/Shoulder" unique_id=31206759]
 position = Vector4(0, 0, -0.3, 0)
 mesh = SubResource("BoxWireMesh4D_rob6s")
 
-[node name="RightAnaArm" type="Node4D" parent="Lergondo/Visual"]
+[node name="RightAnaArm" type="Node4D" parent="Lergondo/Visual" unique_id=1222361170]
 position = Vector4(0, 0.219, 0, 0)
 basis = Projection(-4.37114e-08, 0, 1, 0, 0, 1, 0, 0, -1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
 
-[node name="Shoulder" type="Node4D" parent="Lergondo/Visual/RightAnaArm"]
+[node name="Shoulder" type="Node4D" parent="Lergondo/Visual/RightAnaArm" unique_id=912474059]
 position = Vector4(2.106e-08, 0, -0.2, 0.2)
 basis = Projection(-0.684624, 0.148878, 0.71353, 6.18172e-08, 0.0790366, -0.67933, 0.217577, -0.696364, 0.696785, 0.394685, 0.586206, -0.122788, 0.198831, -0.600474, 0.316065, 0.707107)
 
-[node name="ArmMesh" type="MeshInstance4D" parent="Lergondo/Visual/RightAnaArm/Shoulder"]
+[node name="ArmMesh" type="MeshInstance4D" parent="Lergondo/Visual/RightAnaArm/Shoulder" unique_id=1596649033]
 position = Vector4(0, 0, -0.125, 0)
 mesh = SubResource("BoxWireMesh4D_m338l")
 
-[node name="Node4D" type="Node4D" parent="Lergondo/Visual/RightAnaArm/Shoulder/ArmMesh"]
+[node name="Node4D" type="Node4D" parent="Lergondo/Visual/RightAnaArm/Shoulder/ArmMesh" unique_id=1973332290]
 position = Vector4(-7.45058e-08, 0, -0.175, 5.96046e-08)
 basis = Projection(0.424323, 0.887142, 0.0333715, -0.178368, -0.0183672, -0.0592899, -0.863696, -0.500175, -0.499103, 0.387247, -0.400383, 0.6638, 0.755321, -0.243934, -0.304316, 0.526668)
 
-[node name="ArmMesh2" type="MeshInstance4D" parent="Lergondo/Visual/RightAnaArm/Shoulder/ArmMesh/Node4D"]
+[node name="ArmMesh2" type="MeshInstance4D" parent="Lergondo/Visual/RightAnaArm/Shoulder/ArmMesh/Node4D" unique_id=1221450370]
 position = Vector4(0, 0, -0.175, 0)
 basis = Projection(1, 1.65619e-09, -7.59039e-09, 1.3909e-08, 9.53613e-09, 1, 2.23517e-08, 0, 2.36014e-08, 2.23517e-08, 1, 4.47035e-08, -8.9936e-09, 0, 3.72529e-08, 1)
 mesh = SubResource("BoxWireMesh4D_m338l")
 
-[node name="RightKataArm" type="Node4D" parent="Lergondo/Visual"]
+[node name="RightKataArm" type="Node4D" parent="Lergondo/Visual" unique_id=1643605203]
 position = Vector4(0, 0.219, 0, 0)
 basis = Projection(-4.37114e-08, 0, -1, 0, 0, 1, 0, 0, -4.37114e-08, 0, 1.91069e-15, 1, -1, 0, 4.37114e-08, -4.37114e-08)
 
-[node name="Shoulder" type="Node4D" parent="Lergondo/Visual/RightKataArm"]
+[node name="Shoulder" type="Node4D" parent="Lergondo/Visual/RightKataArm" unique_id=1504458074]
 position = Vector4(0, 0, -0.2, -0.2)
 basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, -0.696364, 0, 0.984808, 0.122788, 0.122788, 0, 0, -0.707107, 0.707107)
 
-[node name="ArmMesh" type="MeshInstance4D" parent="Lergondo/Visual/RightKataArm/Shoulder"]
+[node name="ArmMesh" type="MeshInstance4D" parent="Lergondo/Visual/RightKataArm/Shoulder" unique_id=1005589374]
 position = Vector4(0, 0, -0.3, 0)
 mesh = SubResource("BoxWireMesh4D_rob6s")
 
-[node name="LeftAnaArm" type="Node4D" parent="Lergondo/Visual"]
+[node name="LeftAnaArm" type="Node4D" parent="Lergondo/Visual" unique_id=911645635]
 position = Vector4(0, 0.219, 0, 0)
 basis = Projection(-1.19249e-08, 0, 1, 1.38943e-15, 0, 1, 0, 0, 4.37114e-08, 0, 1.91069e-15, -1, -1, 0, -1.19249e-08, -4.37114e-08)
 
-[node name="Shoulder" type="Node4D" parent="Lergondo/Visual/LeftAnaArm"]
+[node name="Shoulder" type="Node4D" parent="Lergondo/Visual/LeftAnaArm" unique_id=838763656]
 position = Vector4(0, 0, -0.2, 0.2)
 basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, 0.696364, 0, 0.984808, 0.122788, -0.122788, 0, 0, 0.707107, 0.707107)
 
-[node name="ArmMesh" type="MeshInstance4D" parent="Lergondo/Visual/LeftAnaArm/Shoulder"]
+[node name="ArmMesh" type="MeshInstance4D" parent="Lergondo/Visual/LeftAnaArm/Shoulder" unique_id=1637691124]
 position = Vector4(0, 0, -0.3, 0)
 mesh = SubResource("BoxWireMesh4D_rob6s")
 
-[node name="LeftAnaLeg" type="Node4D" parent="Lergondo/Visual"]
+[node name="LeftAnaLeg" type="Node4D" parent="Lergondo/Visual" unique_id=857977020]
 position = Vector4(-0.1, -0.344, 0, 0.1)
 
-[node name="Leg" type="MeshInstance4D" parent="Lergondo/Visual/LeftAnaLeg"]
+[node name="Leg" type="MeshInstance4D" parent="Lergondo/Visual/LeftAnaLeg" unique_id=1208227635]
 position = Vector4(0, -0.344, 0, 0)
 mesh = SubResource("BoxWireMesh4D_ihaoq")
 
-[node name="RightAnaLeg" type="Node4D" parent="Lergondo/Visual"]
+[node name="RightAnaLeg" type="Node4D" parent="Lergondo/Visual" unique_id=1088692841]
 position = Vector4(0.1, -0.344, 0, 0.1)
 
-[node name="Leg" type="MeshInstance4D" parent="Lergondo/Visual/RightAnaLeg"]
+[node name="Leg" type="MeshInstance4D" parent="Lergondo/Visual/RightAnaLeg" unique_id=1823139270]
 position = Vector4(0, -0.344, 0, 0)
 mesh = SubResource("BoxWireMesh4D_ihaoq")
 
-[node name="LeftKataLeg" type="Node4D" parent="Lergondo/Visual"]
+[node name="LeftKataLeg" type="Node4D" parent="Lergondo/Visual" unique_id=8149396]
 position = Vector4(-0.1, -0.344, 0, -0.1)
 
-[node name="Leg" type="MeshInstance4D" parent="Lergondo/Visual/LeftKataLeg"]
+[node name="Leg" type="MeshInstance4D" parent="Lergondo/Visual/LeftKataLeg" unique_id=239062347]
 position = Vector4(0, -0.344, 0, 0)
 mesh = SubResource("BoxWireMesh4D_ihaoq")
 
-[node name="RightKataLeg" type="Node4D" parent="Lergondo/Visual"]
+[node name="RightKataLeg" type="Node4D" parent="Lergondo/Visual" unique_id=1419687672]
 position = Vector4(0.1, -0.344, 0, -0.1)
 
-[node name="Leg" type="MeshInstance4D" parent="Lergondo/Visual/RightKataLeg"]
+[node name="Leg" type="MeshInstance4D" parent="Lergondo/Visual/RightKataLeg" unique_id=731391289]
 position = Vector4(0, -0.344, 0, 0)
 mesh = SubResource("BoxWireMesh4D_ihaoq")
 
-[node name="Hitbox" type="Node4D" parent="Lergondo" groups=["colliders"]]
+[node name="Hitbox" type="Node4D" parent="Lergondo" unique_id=1023056005 groups=["colliders"]]
 position = Vector4(0, 0.93871, 0, 0)
 script = ExtResource("23_hebeu")
 size = Vector4(0.3, 1.875, 0.3, 0.3)
 
-[node name="Label4D" parent="Lergondo" instance=ExtResource("22_frvbh")]
+[node name="Label4D" parent="Lergondo" unique_id=475217901 instance=ExtResource("22_frvbh")]
 position = Vector4(-0.750305, 2.53353, 1.90735e-06, 0)
 basis = Projection(0.763865, 0, 0.645367, -0.00353153, 0, 1, 0, 0, -0.644614, 0, 0.762686, -0.0527487, -0.0313488, 0, 0.0425693, 0.998602)
 text = "Lergondo: \"Ugh, there's nothing to do in this tech demo and this black background devoid of flashing lights is really hurting my eyes...\""

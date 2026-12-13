@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c3neuqdbpidrd"]
+
+[ext_resource type="Script" uid="uid://c572tv8uaaw03" path="res://Scenes/generate_meshes.gd" id="1_beuu0"]
+
+[node name="GenerateMeshes" type="Node" unique_id=1026491990]
+script = ExtResource("1_beuu0")

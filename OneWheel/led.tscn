@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cow8dvrhgoa33"]
+
+[ext_resource type="WireMaterial4D" path="res://green_led.tres" id="1_8bclu"]
+[ext_resource type="BoxWireMesh4D" uid="uid://clskhqcnjkage" path="res://Meshes/led.tres" id="2_6a2x6"]
+[ext_resource type="Script" uid="uid://ceixuk88b3tnt" path="res://OneWheel/blinking_led.gd" id="3_a2gah"]
+[ext_resource type="WireMaterial4D" uid="uid://df2q0jottobhp" path="res://Materials/off_led.tres" id="4_i0x7d"]
+
+[node name="LED" type="MeshInstance4D"]
+material_override = ExtResource("1_8bclu")
+mesh = ExtResource("2_6a2x6")
+script = ExtResource("3_a2gah")
+led_on_material = ExtResource("1_8bclu")
+led_off_material = ExtResource("4_i0x7d")

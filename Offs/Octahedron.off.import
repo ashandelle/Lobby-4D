@@ -1,0 +1,15 @@
+[remap]
+
+importer="godot_4d.off_geometry_format.array_wire_mesh_4d"
+type="ArrayWireMesh4D"
+uid="uid://c8wyefstdnq8v"
+path="res://.godot/imported/Octahedron.off-bd7e14b8876134dd76847cb99379b7dc.res"
+
+[deps]
+
+source_file="res://Offs/Octahedron.off"
+dest_files=["res://.godot/imported/Octahedron.off-bd7e14b8876134dd76847cb99379b7dc.res"]
+
+[params]
+
+deduplicate_edges=true

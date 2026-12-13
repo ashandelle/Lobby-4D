@@ -1,0 +1,15 @@
+[remap]
+
+importer="godot_4d.off_geometry_format.array_wire_mesh_4d"
+type="ArrayWireMesh4D"
+uid="uid://be1fng5xxrteg"
+path="res://.godot/imported/Tetrahedron.off-f29eaf2afc1748357a6d084afb6807e1.res"
+
+[deps]
+
+source_file="res://Offs/Tetrahedron.off"
+dest_files=["res://.godot/imported/Tetrahedron.off-f29eaf2afc1748357a6d084afb6807e1.res"]
+
+[params]
+
+deduplicate_edges=true

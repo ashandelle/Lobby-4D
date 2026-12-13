@@ -1,33 +1,17 @@
-[gd_scene load_steps=31 format=3 uid="uid://bphgkmf2t5wod"]
+[gd_scene format=3 uid="uid://bphgkmf2t5wod"]
 
-[ext_resource type="FontFile" uid="uid://df15ioou5vlv6" path="res://Helvetica.ttf" id="1_dha5k"]
-[ext_resource type="Script" path="res://menu.gd" id="1_los8f"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://b1mhonniwj5uk" path="res://icosphere2.off" id="2_h4cnt"]
-[ext_resource type="ArrayWireMesh4D" uid="uid://da7qvo7wp2dtp" path="res://Bowl Mouth.tres" id="3_0qeu6"]
-[ext_resource type="Script" path="res://blink.gd" id="3_06m3u"]
-[ext_resource type="Script" path="res://random_anim_start.gd" id="4_5lngi"]
+[ext_resource type="FontFile" uid="uid://df15ioou5vlv6" path="res://Fonts/Helvetica.ttf" id="1_dha5k"]
+[ext_resource type="Script" uid="uid://dulheu3jpxpwn" path="res://menu.gd" id="1_los8f"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://b1mhonniwj5uk" path="res://Offs/icosphere2.off" id="2_h4cnt"]
+[ext_resource type="ArrayWireMesh4D" uid="uid://da7qvo7wp2dtp" path="res://Meshes/Bowl Mouth.tres" id="3_0qeu6"]
+[ext_resource type="Script" uid="uid://bpr20tvg1os67" path="res://blink.gd" id="3_06m3u"]
+[ext_resource type="Script" uid="uid://suug3n715jwe" path="res://random_anim_start.gd" id="4_5lngi"]
 
 [sub_resource type="WireMaterial4D" id="WireMaterial4D_dwyns"]
 line_thickness = 10.0
 
 [sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_xqvom"]
 size = Vector4(6.37, 2.5, 2, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_24lkk"]
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 10
-border_width_top = 10
-border_width_right = 10
-border_width_bottom = 10
-border_color = Color(1, 0.501961, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mlm1u"]
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 10
-border_width_top = 10
-border_width_right = 10
-border_width_bottom = 10
-border_color = Color(1, 0.501961, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k7vg4"]
 bg_color = Color(0, 0, 0, 1)
@@ -37,15 +21,15 @@ border_width_right = 10
 border_width_bottom = 10
 border_color = Color(1, 1, 1, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cwyoc"]
-bg_color = Color(0.160567, 0.160567, 0.160567, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mlm1u"]
+bg_color = Color(0, 0, 0, 1)
 border_width_left = 10
 border_width_top = 10
 border_width_right = 10
 border_width_bottom = 10
-border_color = Color(0.798701, 0.798701, 0.798701, 1)
+border_color = Color(1, 0.501961, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_27rp7"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_24lkk"]
 bg_color = Color(0, 0, 0, 1)
 border_width_left = 10
 border_width_top = 10
@@ -60,6 +44,22 @@ border_width_top = 10
 border_width_right = 10
 border_width_bottom = 10
 border_color = Color(1, 0.501961, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_27rp7"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(1, 0.501961, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cwyoc"]
+bg_color = Color(0.160567, 0.160567, 0.160567, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.798701, 0.798701, 0.798701, 1)
 
 [sub_resource type="BoxWireMesh4D" id="BoxWireMesh4D_0bsch"]
 size = Vector4(0.5, 0.5, 0.5, 0.5)
@@ -102,8 +102,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_cacik"]
 _data = {
-"RESET": SubResource("Animation_2peks"),
-"blink": SubResource("Animation_w80ns")
+&"RESET": SubResource("Animation_2peks"),
+&"blink": SubResource("Animation_w80ns")
 }
 
 [sub_resource type="WireMaterial4D" id="WireMaterial4D_nwydi"]
@@ -247,8 +247,8 @@ tracks/4/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_41whg"]
 _data = {
-"RESET": SubResource("Animation_ovxks"),
-"idle": SubResource("Animation_m6p0x")
+&"RESET": SubResource("Animation_ovxks"),
+&"idle": SubResource("Animation_m6p0x")
 }
 
 [sub_resource type="Animation" id="Animation_345cp"]
@@ -285,32 +285,32 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0m8th"]
 _data = {
-"RESET": SubResource("Animation_345cp"),
-"blink": SubResource("Animation_6xdrv")
+&"RESET": SubResource("Animation_345cp"),
+&"blink": SubResource("Animation_6xdrv")
 }
 
-[node name="Menu" type="Node4D"]
+[node name="Menu" type="Node4D" unique_id=1266038824]
 script = ExtResource("1_los8f")
 
-[node name="Camera4D" type="Camera4D" parent="."]
+[node name="Camera4D" type="Camera4D" parent="." unique_id=1123417664]
 position = Vector4(0.395, 2.275, 1.92, 0)
 basis = Projection(0.990461, 0, 0, 0.13779, 0, 1, 0, 0, 0, 0, 1, 0, -0.13779, 0, 0, 0.990461)
 current = true
+depth_fade_start = 35.0
 w_fade_mode = 3
 w_fade_color_negative = Color(0, 0.498039, 1, 1)
 w_fade_color_positive = Color(1, 0.498039, 0, 1)
 w_fade_distance = 0.5
-depth_fade_start = 35.0
 
-[node name="Box" type="MeshInstance4D" parent="."]
+[node name="Box" type="MeshInstance4D" parent="." unique_id=244904160]
 position = Vector4(-2.635, 0.25, 0.35, 0)
 basis = Projection(0.874217, 0, -0.419771, 0.244003, 0, 1, 0, 0, 0.47871, 0, 0.82915, -0.288698, -0.0811287, 0, 0.369191, 0.925806)
 material_override = SubResource("WireMaterial4D_dwyns")
 mesh = SubResource("BoxWireMesh4D_xqvom")
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=891689315]
 
-[node name="Title" type="Label" parent="UI"]
+[node name="Title" type="Label" parent="UI" unique_id=1942023101]
 offset_left = 1433.0
 offset_top = 37.0
 offset_right = 2527.0
@@ -319,7 +319,7 @@ theme_override_fonts/font = ExtResource("1_dha5k")
 theme_override_font_sizes/font_size = 256
 text = "Lobby 4D"
 
-[node name="VersionLabel" type="Label" parent="UI"]
+[node name="VersionLabel" type="Label" parent="UI" unique_id=1680287244]
 offset_left = 2202.0
 offset_top = 1375.0
 offset_right = 2548.0
@@ -329,397 +329,389 @@ theme_override_font_sizes/font_size = 64
 text = "v1.4.1"
 horizontal_alignment = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=857802713]
 offset_left = 1444.0
 offset_top = 339.0
 offset_right = 2510.0
 offset_bottom = 1351.0
 
-[node name="Start" type="Button" parent="UI/VBoxContainer"]
+[node name="Start" type="Button" parent="UI/VBoxContainer" unique_id=1608001757]
 custom_minimum_size = Vector2(0, 205.275)
 layout_mode = 2
 size_flags_vertical = 2
-theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_dha5k")
 theme_override_font_sizes/font_size = 128
-theme_override_styles/hover = SubResource("StyleBoxFlat_24lkk")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_mlm1u")
 theme_override_styles/normal = SubResource("StyleBoxFlat_k7vg4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mlm1u")
+theme_override_styles/hover = SubResource("StyleBoxFlat_24lkk")
 text = "Start"
 
-[node name="Tutorial" type="Button" parent="UI/VBoxContainer"]
+[node name="Tutorial" type="Button" parent="UI/VBoxContainer" unique_id=1233803018]
 custom_minimum_size = Vector2(0, 205.275)
 layout_mode = 2
 size_flags_vertical = 2
-theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_dha5k")
 theme_override_font_sizes/font_size = 128
-theme_override_styles/disabled = SubResource("StyleBoxFlat_cwyoc")
-theme_override_styles/hover = SubResource("StyleBoxFlat_27rp7")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_dreb7")
 theme_override_styles/normal = SubResource("StyleBoxFlat_k7vg4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dreb7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_27rp7")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_cwyoc")
 text = "Tutorial"
 
-[node name="Exit" type="Button" parent="UI/VBoxContainer"]
+[node name="Exit" type="Button" parent="UI/VBoxContainer" unique_id=745129301]
 custom_minimum_size = Vector2(0, 205.275)
 layout_mode = 2
 size_flags_vertical = 2
-theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_dha5k")
 theme_override_font_sizes/font_size = 128
-theme_override_styles/disabled = SubResource("StyleBoxFlat_cwyoc")
-theme_override_styles/hover = SubResource("StyleBoxFlat_27rp7")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_dreb7")
 theme_override_styles/normal = SubResource("StyleBoxFlat_k7vg4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dreb7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_27rp7")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_cwyoc")
 text = "Exit"
 
-[node name="Player" type="Node4D" parent="."]
+[node name="Player" type="Node4D" parent="." unique_id=2120531265]
 position = Vector4(-0.194095, 1.04033, -0.0520582, 0.176415)
 basis = Projection(-0.857805, 0, 0.496091, -0.134401, 0, 1, 0, 0, -0.512095, 0, -0.802587, 0.305961, 0.0439166, 0, 0.331281, 0.94251)
 rotation_edit_mode = 2
 
-[node name="Neck" type="Node4D" parent="Player"]
+[node name="Neck" type="Node4D" parent="Player" unique_id=701631802]
 position = Vector4(0, 1.25, 0, 0)
-basis = Projection(0.984808, -0.173648, 0, 0, 0.173648, 0.984808, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+basis = Projection(0.98480797, -0.17364822, 0, 0, 0.17364822, 0.98480797, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 
-[node name="HeadMesh" type="MeshInstance4D" parent="Player/Neck"]
+[node name="HeadMesh" type="MeshInstance4D" parent="Player/Neck" unique_id=1368573861]
 position = Vector4(0, 0.25, 0, 0)
 mesh = SubResource("BoxWireMesh4D_0bsch")
 
-[node name="Eyes" type="Node4D" parent="Player/Neck"]
+[node name="Eyes" type="Node4D" parent="Player/Neck" unique_id=1685722170]
 position = Vector4(0, 0.325, -0.25, 0)
 basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4.37114e-08, -1, 0, 0, 1, 4.37114e-08)
 
-[node name="LeftEye" type="MeshInstance4D" parent="Player/Neck/Eyes"]
+[node name="LeftEye" type="MeshInstance4D" parent="Player/Neck/Eyes" unique_id=1900404752]
 position = Vector4(-0.125, 0, 0, 0)
 basis = Projection(0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 1)
 material_override = SubResource("WireMaterial4D_73qh4")
 mesh = ExtResource("2_h4cnt")
 
-[node name="RightEye" type="MeshInstance4D" parent="Player/Neck/Eyes"]
+[node name="RightEye" type="MeshInstance4D" parent="Player/Neck/Eyes" unique_id=1953894332]
 position = Vector4(0.125, 0, 0, 0)
 basis = Projection(0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 1)
 material_override = SubResource("WireMaterial4D_h6dmi")
 mesh = ExtResource("2_h4cnt")
 
-[node name="Blink" type="AnimationPlayer" parent="Player/Neck/Eyes"]
-libraries = {
-"": SubResource("AnimationLibrary_cacik")
-}
+[node name="Blink" type="AnimationPlayer" parent="Player/Neck/Eyes" unique_id=776060197]
+libraries/ = SubResource("AnimationLibrary_cacik")
 script = ExtResource("3_06m3u")
 
-[node name="Mouth" type="Node4D" parent="Player/Neck"]
+[node name="Mouth" type="Node4D" parent="Player/Neck" unique_id=1623004451]
 position = Vector4(0, 0.085, -0.25, 0)
 
-[node name="Mesh" type="MeshInstance4D" parent="Player/Neck/Mouth"]
+[node name="Mesh" type="MeshInstance4D" parent="Player/Neck/Mouth" unique_id=821681435]
 position = Vector4(0, 0.25, 0, 0)
 basis = Projection(0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, -2.18557e-08, 0.5, 0, 0, -0.5, -2.18557e-08)
 material_override = SubResource("WireMaterial4D_nwydi")
 mesh = ExtResource("3_0qeu6")
 
-[node name="Visual" type="MeshInstance4D" parent="Player"]
+[node name="Visual" type="MeshInstance4D" parent="Player" unique_id=837229366]
 position = Vector4(0, 0.906, 0, 0)
 mesh = SubResource("BoxWireMesh4D_5jhw1")
 
-[node name="LeftKataArm" type="Node4D" parent="Player/Visual"]
+[node name="LeftKataArm" type="Node4D" parent="Player/Visual" unique_id=2024530671]
 position = Vector4(0, 0.219, 0, 0)
 basis = Projection(-4.37114e-08, 0, -1, 0, 0, 1, 0, 0, 1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
 
-[node name="Shoulder" type="Node4D" parent="Player/Visual/LeftKataArm"]
+[node name="Shoulder" type="Node4D" parent="Player/Visual/LeftKataArm" unique_id=1895875799]
 position = Vector4(0, 0, -0.2, -0.2)
 basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, -0.696364, 0, 0.984808, 0.122788, 0.122788, 0, 0, -0.707107, 0.707107)
 
-[node name="ArmMesh" type="MeshInstance4D" parent="Player/Visual/LeftKataArm/Shoulder"]
+[node name="ArmMesh" type="MeshInstance4D" parent="Player/Visual/LeftKataArm/Shoulder" unique_id=1688897035]
 position = Vector4(0, 0, -0.3, 0)
 mesh = SubResource("BoxWireMesh4D_rob6s")
 
-[node name="RightAnaArm" type="Node4D" parent="Player/Visual"]
+[node name="RightAnaArm" type="Node4D" parent="Player/Visual" unique_id=405974879]
 position = Vector4(0, 0.219, 0, 0)
 basis = Projection(-4.37114e-08, 0, 1, 0, 0, 1, 0, 0, -1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
 
-[node name="Shoulder" type="Node4D" parent="Player/Visual/RightAnaArm"]
+[node name="Shoulder" type="Node4D" parent="Player/Visual/RightAnaArm" unique_id=324545436]
 position = Vector4(0, 0, -0.2, 0.2)
 basis = Projection(-1, 0, 6.18172e-08, 6.18172e-08, 0, -0.173648, 0.696364, -0.696364, 0, 0.984808, 0.122788, -0.122788, 8.74228e-08, 0, 0.707107, 0.707107)
 
-[node name="ArmMesh" type="MeshInstance4D" parent="Player/Visual/RightAnaArm/Shoulder"]
+[node name="ArmMesh" type="MeshInstance4D" parent="Player/Visual/RightAnaArm/Shoulder" unique_id=61154460]
 position = Vector4(0, 0, -0.3, 0)
 mesh = SubResource("BoxWireMesh4D_rob6s")
 
-[node name="RightKataArm" type="Node4D" parent="Player/Visual"]
+[node name="RightKataArm" type="Node4D" parent="Player/Visual" unique_id=1701354153]
 position = Vector4(0, 0.219, 0, 0)
 basis = Projection(-4.37114e-08, 0, -1, 0, 0, 1, 0, 0, -4.37114e-08, 0, 1.91069e-15, 1, -1, 0, 4.37114e-08, -4.37114e-08)
 
-[node name="Shoulder" type="Node4D" parent="Player/Visual/RightKataArm"]
+[node name="Shoulder" type="Node4D" parent="Player/Visual/RightKataArm" unique_id=2038805914]
 position = Vector4(0, 0, -0.2, -0.2)
 basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, -0.696364, 0, 0.984808, 0.122788, 0.122788, 0, 0, -0.707107, 0.707107)
 
-[node name="ArmMesh" type="MeshInstance4D" parent="Player/Visual/RightKataArm/Shoulder"]
+[node name="ArmMesh" type="MeshInstance4D" parent="Player/Visual/RightKataArm/Shoulder" unique_id=2012748865]
 position = Vector4(0, 0, -0.3, 0)
 mesh = SubResource("BoxWireMesh4D_rob6s")
 
-[node name="LeftAnaArm" type="Node4D" parent="Player/Visual"]
+[node name="LeftAnaArm" type="Node4D" parent="Player/Visual" unique_id=1884356500]
 position = Vector4(0, 0.219, 0, 0)
 basis = Projection(-1.19249e-08, 0, 1, 1.38943e-15, 0, 1, 0, 0, 4.37114e-08, 0, 1.91069e-15, -1, -1, 0, -1.19249e-08, -4.37114e-08)
 
-[node name="Shoulder" type="Node4D" parent="Player/Visual/LeftAnaArm"]
+[node name="Shoulder" type="Node4D" parent="Player/Visual/LeftAnaArm" unique_id=1590164386]
 position = Vector4(0, 0, -0.2, 0.2)
 basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, 0.696364, 0, 0.984808, 0.122788, -0.122788, 0, 0, 0.707107, 0.707107)
 
-[node name="ArmMesh" type="MeshInstance4D" parent="Player/Visual/LeftAnaArm/Shoulder"]
+[node name="ArmMesh" type="MeshInstance4D" parent="Player/Visual/LeftAnaArm/Shoulder" unique_id=1159620306]
 position = Vector4(0, 0, -0.3, 0)
 mesh = SubResource("BoxWireMesh4D_rob6s")
 
-[node name="LeftAnaLeg" type="Node4D" parent="Player/Visual"]
+[node name="LeftAnaLeg" type="Node4D" parent="Player/Visual" unique_id=206062997]
 position = Vector4(-0.1, -0.344, 0, 0.1)
 basis = Projection(1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1)
 
-[node name="Leg" type="MeshInstance4D" parent="Player/Visual/LeftAnaLeg"]
+[node name="Leg" type="MeshInstance4D" parent="Player/Visual/LeftAnaLeg" unique_id=1642621953]
 position = Vector4(0, -0.172, 0, 0)
 mesh = SubResource("BoxWireMesh4D_ihaoq")
 
-[node name="Knee" type="Node4D" parent="Player/Visual/LeftAnaLeg/Leg"]
+[node name="Knee" type="Node4D" parent="Player/Visual/LeftAnaLeg/Leg" unique_id=1546901252]
 position = Vector4(0, -0.172, 0, 0)
-basis = Projection(1, 0, 0, 0, 0, 0.233445, -0.97237, 0, 0, 0.97237, 0.233445, 0, 0, 0, 0, 1)
+basis = Projection(1, 0, 0, 0, 0, 0.23344542, -0.9723699, 0, 0, 0.9723699, 0.23344542, 0, 0, 0, 0, 1)
 
-[node name="Leg2" type="MeshInstance4D" parent="Player/Visual/LeftAnaLeg/Leg/Knee"]
+[node name="Leg2" type="MeshInstance4D" parent="Player/Visual/LeftAnaLeg/Leg/Knee" unique_id=2044004141]
 position = Vector4(0, -0.172, 0, 0)
 mesh = SubResource("BoxWireMesh4D_ihaoq")
 
-[node name="RightAnaLeg" type="Node4D" parent="Player/Visual"]
+[node name="RightAnaLeg" type="Node4D" parent="Player/Visual" unique_id=263022338]
 position = Vector4(0.1, -0.344, 0, 0.1)
 basis = Projection(1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1)
 
-[node name="Leg" type="MeshInstance4D" parent="Player/Visual/RightAnaLeg"]
+[node name="Leg" type="MeshInstance4D" parent="Player/Visual/RightAnaLeg" unique_id=1228214713]
 position = Vector4(0, -0.172, 0, 0)
 mesh = SubResource("BoxWireMesh4D_ihaoq")
 
-[node name="Knee" type="Node4D" parent="Player/Visual/RightAnaLeg/Leg"]
+[node name="Knee" type="Node4D" parent="Player/Visual/RightAnaLeg/Leg" unique_id=1686595378]
 position = Vector4(0, -0.172, 0, 0)
-basis = Projection(1, 0, 0, 0, 0, 0.233445, -0.97237, 0, 0, 0.97237, 0.233445, 0, 0, 0, 0, 1)
+basis = Projection(1, 0, 0, 0, 0, 0.23344542, -0.9723699, 0, 0, 0.9723699, 0.23344542, 0, 0, 0, 0, 1)
 
-[node name="Leg2" type="MeshInstance4D" parent="Player/Visual/RightAnaLeg/Leg/Knee"]
+[node name="Leg2" type="MeshInstance4D" parent="Player/Visual/RightAnaLeg/Leg/Knee" unique_id=1511086075]
 position = Vector4(0, -0.172, 0, 0)
 mesh = SubResource("BoxWireMesh4D_ihaoq")
 
-[node name="RightKataLeg" type="Node4D" parent="Player/Visual"]
+[node name="RightKataLeg" type="Node4D" parent="Player/Visual" unique_id=1136528600]
 position = Vector4(0.1, -0.344, 0, -0.1)
 basis = Projection(1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1)
 
-[node name="Leg" type="MeshInstance4D" parent="Player/Visual/RightKataLeg"]
+[node name="Leg" type="MeshInstance4D" parent="Player/Visual/RightKataLeg" unique_id=295144418]
 position = Vector4(0, -0.172, 0, 0)
 mesh = SubResource("BoxWireMesh4D_ihaoq")
 
-[node name="Knee" type="Node4D" parent="Player/Visual/RightKataLeg/Leg"]
+[node name="Knee" type="Node4D" parent="Player/Visual/RightKataLeg/Leg" unique_id=2105595320]
 position = Vector4(0, -0.172, 0, 0)
-basis = Projection(1, 0, 0, 0, 0, 0.233445, -0.97237, 0, 0, 0.97237, 0.233445, 0, 0, 0, 0, 1)
+basis = Projection(1, 0, 0, 0, 0, 0.23344542, -0.9723699, 0, 0, 0.9723699, 0.23344542, 0, 0, 0, 0, 1)
 
-[node name="Leg2" type="MeshInstance4D" parent="Player/Visual/RightKataLeg/Leg/Knee"]
+[node name="Leg2" type="MeshInstance4D" parent="Player/Visual/RightKataLeg/Leg/Knee" unique_id=1636533311]
 position = Vector4(0, -0.172, 0, 0)
 mesh = SubResource("BoxWireMesh4D_ihaoq")
 
-[node name="LeftKataLeg" type="Node4D" parent="Player/Visual"]
+[node name="LeftKataLeg" type="Node4D" parent="Player/Visual" unique_id=504583503]
 position = Vector4(-0.1, -0.344, 0, -0.1)
 basis = Projection(1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1)
 
-[node name="Leg" type="MeshInstance4D" parent="Player/Visual/LeftKataLeg"]
+[node name="Leg" type="MeshInstance4D" parent="Player/Visual/LeftKataLeg" unique_id=1605500918]
 position = Vector4(0, -0.172, 0, 0)
 mesh = SubResource("BoxWireMesh4D_ihaoq")
 
-[node name="Knee" type="Node4D" parent="Player/Visual/LeftKataLeg/Leg"]
+[node name="Knee" type="Node4D" parent="Player/Visual/LeftKataLeg/Leg" unique_id=881327298]
 position = Vector4(0, -0.172, 0, 0)
-basis = Projection(1, 0, 0, 0, 0, 0.233445, -0.97237, 0, 0, 0.97237, 0.233445, 0, 0, 0, 0, 1)
+basis = Projection(1, 0, 0, 0, 0, 0.23344542, -0.9723699, 0, 0, 0.9723699, 0.23344542, 0, 0, 0, 0, 1)
 
-[node name="Leg2" type="MeshInstance4D" parent="Player/Visual/LeftKataLeg/Leg/Knee"]
+[node name="Leg2" type="MeshInstance4D" parent="Player/Visual/LeftKataLeg/Leg/Knee" unique_id=2014769615]
 position = Vector4(0, -0.172, 0, 0)
 mesh = SubResource("BoxWireMesh4D_ihaoq")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
-libraries = {
-"": SubResource("AnimationLibrary_41whg")
-}
-autoplay = "idle"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=1886978027]
+libraries/ = SubResource("AnimationLibrary_41whg")
+autoplay = &"idle"
 script = ExtResource("4_5lngi")
 
-[node name="Player2" type="Node4D" parent="."]
+[node name="Player2" type="Node4D" parent="." unique_id=1452363932]
 position = Vector4(-1.00191, 1.04033, 0.453488, 0.0528575)
 basis = Projection(-0.857805, 0, 0.496091, -0.134401, 0, 1, 0, 0, -0.512095, 0, -0.802587, 0.305961, 0.0439166, 0, 0.331281, 0.94251)
 rotation_edit_mode = 2
 
-[node name="Neck" type="Node4D" parent="Player2"]
+[node name="Neck" type="Node4D" parent="Player2" unique_id=1666798988]
 position = Vector4(0, 1.25, 0, 0)
-basis = Projection(0.984808, -0.173648, 0, 0, 0.173648, 0.984808, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+basis = Projection(0.98480797, -0.17364822, 0, 0, 0.17364822, 0.98480797, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 
-[node name="HeadMesh" type="MeshInstance4D" parent="Player2/Neck"]
+[node name="HeadMesh" type="MeshInstance4D" parent="Player2/Neck" unique_id=1612247098]
 position = Vector4(0, 0.25, 0, 0)
 mesh = SubResource("BoxWireMesh4D_0bsch")
 
-[node name="Eyes" type="Node4D" parent="Player2/Neck"]
+[node name="Eyes" type="Node4D" parent="Player2/Neck" unique_id=672663565]
 position = Vector4(0, 0.325, -0.25, 0)
 basis = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4.37114e-08, -1, 0, 0, 1, 4.37114e-08)
 
-[node name="LeftEye" type="MeshInstance4D" parent="Player2/Neck/Eyes"]
+[node name="LeftEye" type="MeshInstance4D" parent="Player2/Neck/Eyes" unique_id=1758556633]
 position = Vector4(-0.125, 0, 0, 0)
 basis = Projection(0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 1)
 material_override = SubResource("WireMaterial4D_73qh4")
 mesh = ExtResource("2_h4cnt")
 
-[node name="RightEye" type="MeshInstance4D" parent="Player2/Neck/Eyes"]
+[node name="RightEye" type="MeshInstance4D" parent="Player2/Neck/Eyes" unique_id=1711730355]
 position = Vector4(0.125, 0, 0, 0)
 basis = Projection(0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, 1)
 material_override = SubResource("WireMaterial4D_h6dmi")
 mesh = ExtResource("2_h4cnt")
 
-[node name="Blink" type="AnimationPlayer" parent="Player2/Neck/Eyes"]
-libraries = {
-"": SubResource("AnimationLibrary_0m8th")
-}
+[node name="Blink" type="AnimationPlayer" parent="Player2/Neck/Eyes" unique_id=2088160646]
+libraries/ = SubResource("AnimationLibrary_0m8th")
 script = ExtResource("3_06m3u")
 
-[node name="Mouth" type="Node4D" parent="Player2/Neck"]
+[node name="Mouth" type="Node4D" parent="Player2/Neck" unique_id=1537180197]
 position = Vector4(0, 0.085, -0.25, 0)
 
-[node name="Mesh" type="MeshInstance4D" parent="Player2/Neck/Mouth"]
+[node name="Mesh" type="MeshInstance4D" parent="Player2/Neck/Mouth" unique_id=2066026246]
 position = Vector4(0, 0.25, 0, 0)
 basis = Projection(0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, -2.18557e-08, 0.5, 0, 0, -0.5, -2.18557e-08)
 material_override = SubResource("WireMaterial4D_nwydi")
 mesh = ExtResource("3_0qeu6")
 
-[node name="Visual" type="MeshInstance4D" parent="Player2"]
+[node name="Visual" type="MeshInstance4D" parent="Player2" unique_id=874604728]
 position = Vector4(0, 0.906, 0, 0)
 mesh = SubResource("BoxWireMesh4D_5jhw1")
 
-[node name="LeftKataArm" type="Node4D" parent="Player2/Visual"]
+[node name="LeftKataArm" type="Node4D" parent="Player2/Visual" unique_id=1475852479]
 position = Vector4(0, 0.219, 0, 0)
 basis = Projection(-4.37114e-08, 0, -1, 0, 0, 1, 0, 0, 1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
 
-[node name="Shoulder" type="Node4D" parent="Player2/Visual/LeftKataArm"]
+[node name="Shoulder" type="Node4D" parent="Player2/Visual/LeftKataArm" unique_id=372616442]
 position = Vector4(0, 0, -0.2, -0.2)
 basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, -0.696364, 0, 0.984808, 0.122788, 0.122788, 0, 0, -0.707107, 0.707107)
 
-[node name="ArmMesh" type="MeshInstance4D" parent="Player2/Visual/LeftKataArm/Shoulder"]
+[node name="ArmMesh" type="MeshInstance4D" parent="Player2/Visual/LeftKataArm/Shoulder" unique_id=962433049]
 position = Vector4(0, 0, -0.3, 0)
 mesh = SubResource("BoxWireMesh4D_rob6s")
 
-[node name="RightAnaArm" type="Node4D" parent="Player2/Visual"]
+[node name="RightAnaArm" type="Node4D" parent="Player2/Visual" unique_id=937834001]
 position = Vector4(0, 0.219, 0, 0)
 basis = Projection(-4.37114e-08, 0, 1, 0, 0, 1, 0, 0, -1, 0, -4.37114e-08, 0, 0, 0, 0, 1)
 
-[node name="Shoulder" type="Node4D" parent="Player2/Visual/RightAnaArm"]
+[node name="Shoulder" type="Node4D" parent="Player2/Visual/RightAnaArm" unique_id=2075471715]
 position = Vector4(0, 0, -0.2, 0.2)
 basis = Projection(-1, 0, 6.18172e-08, 6.18172e-08, 0, -0.173648, 0.696364, -0.696364, 0, 0.984808, 0.122788, -0.122788, 8.74228e-08, 0, 0.707107, 0.707107)
 
-[node name="ArmMesh" type="MeshInstance4D" parent="Player2/Visual/RightAnaArm/Shoulder"]
+[node name="ArmMesh" type="MeshInstance4D" parent="Player2/Visual/RightAnaArm/Shoulder" unique_id=942998341]
 position = Vector4(0, 0, -0.3, 0)
 mesh = SubResource("BoxWireMesh4D_rob6s")
 
-[node name="RightKataArm" type="Node4D" parent="Player2/Visual"]
+[node name="RightKataArm" type="Node4D" parent="Player2/Visual" unique_id=1365885455]
 position = Vector4(0, 0.219, 0, 0)
 basis = Projection(-4.37114e-08, 0, -1, 0, 0, 1, 0, 0, -4.37114e-08, 0, 1.91069e-15, 1, -1, 0, 4.37114e-08, -4.37114e-08)
 
-[node name="Shoulder" type="Node4D" parent="Player2/Visual/RightKataArm"]
+[node name="Shoulder" type="Node4D" parent="Player2/Visual/RightKataArm" unique_id=478597925]
 position = Vector4(0, 0, -0.2, -0.2)
 basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, -0.696364, 0, 0.984808, 0.122788, 0.122788, 0, 0, -0.707107, 0.707107)
 
-[node name="ArmMesh" type="MeshInstance4D" parent="Player2/Visual/RightKataArm/Shoulder"]
+[node name="ArmMesh" type="MeshInstance4D" parent="Player2/Visual/RightKataArm/Shoulder" unique_id=1953595356]
 position = Vector4(0, 0, -0.3, 0)
 mesh = SubResource("BoxWireMesh4D_rob6s")
 
-[node name="LeftAnaArm" type="Node4D" parent="Player2/Visual"]
+[node name="LeftAnaArm" type="Node4D" parent="Player2/Visual" unique_id=212528267]
 position = Vector4(0, 0.219, 0, 0)
 basis = Projection(-1.19249e-08, 0, 1, 1.38943e-15, 0, 1, 0, 0, 4.37114e-08, 0, 1.91069e-15, -1, -1, 0, -1.19249e-08, -4.37114e-08)
 
-[node name="Shoulder" type="Node4D" parent="Player2/Visual/LeftAnaArm"]
+[node name="Shoulder" type="Node4D" parent="Player2/Visual/LeftAnaArm" unique_id=290860476]
 position = Vector4(0, 0, -0.2, 0.2)
 basis = Projection(1, 0, 0, 0, 0, 0.173648, -0.696364, 0.696364, 0, 0.984808, 0.122788, -0.122788, 0, 0, 0.707107, 0.707107)
 
-[node name="ArmMesh" type="MeshInstance4D" parent="Player2/Visual/LeftAnaArm/Shoulder"]
+[node name="ArmMesh" type="MeshInstance4D" parent="Player2/Visual/LeftAnaArm/Shoulder" unique_id=1187826446]
 position = Vector4(0, 0, -0.3, 0)
 mesh = SubResource("BoxWireMesh4D_rob6s")
 
-[node name="LeftAnaLeg" type="Node4D" parent="Player2/Visual"]
+[node name="LeftAnaLeg" type="Node4D" parent="Player2/Visual" unique_id=1006922225]
 position = Vector4(-0.1, -0.344, 0, 0.1)
 basis = Projection(1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1)
 
-[node name="Leg" type="MeshInstance4D" parent="Player2/Visual/LeftAnaLeg"]
+[node name="Leg" type="MeshInstance4D" parent="Player2/Visual/LeftAnaLeg" unique_id=131748713]
 position = Vector4(0, -0.172, 0, 0)
 mesh = SubResource("BoxWireMesh4D_ihaoq")
 
-[node name="Knee" type="Node4D" parent="Player2/Visual/LeftAnaLeg/Leg"]
+[node name="Knee" type="Node4D" parent="Player2/Visual/LeftAnaLeg/Leg" unique_id=1251003206]
 position = Vector4(0, -0.172, 0, 0)
-basis = Projection(1, 0, 0, 0, 0, 0.233445, -0.97237, 0, 0, 0.97237, 0.233445, 0, 0, 0, 0, 1)
+basis = Projection(1, 0, 0, 0, 0, 0.23344542, -0.9723699, 0, 0, 0.9723699, 0.23344542, 0, 0, 0, 0, 1)
 
-[node name="Leg2" type="MeshInstance4D" parent="Player2/Visual/LeftAnaLeg/Leg/Knee"]
+[node name="Leg2" type="MeshInstance4D" parent="Player2/Visual/LeftAnaLeg/Leg/Knee" unique_id=524285092]
 position = Vector4(0, -0.172, 0, 0)
 mesh = SubResource("BoxWireMesh4D_ihaoq")
 
-[node name="RightAnaLeg" type="Node4D" parent="Player2/Visual"]
+[node name="RightAnaLeg" type="Node4D" parent="Player2/Visual" unique_id=326242095]
 position = Vector4(0.1, -0.344, 0, 0.1)
 basis = Projection(1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1)
 
-[node name="Leg" type="MeshInstance4D" parent="Player2/Visual/RightAnaLeg"]
+[node name="Leg" type="MeshInstance4D" parent="Player2/Visual/RightAnaLeg" unique_id=340594600]
 position = Vector4(0, -0.172, 0, 0)
 mesh = SubResource("BoxWireMesh4D_ihaoq")
 
-[node name="Knee" type="Node4D" parent="Player2/Visual/RightAnaLeg/Leg"]
+[node name="Knee" type="Node4D" parent="Player2/Visual/RightAnaLeg/Leg" unique_id=1924842324]
 position = Vector4(0, -0.172, 0, 0)
-basis = Projection(1, 0, 0, 0, 0, 0.233445, -0.97237, 0, 0, 0.97237, 0.233445, 0, 0, 0, 0, 1)
+basis = Projection(1, 0, 0, 0, 0, 0.23344542, -0.9723699, 0, 0, 0.9723699, 0.23344542, 0, 0, 0, 0, 1)
 
-[node name="Leg2" type="MeshInstance4D" parent="Player2/Visual/RightAnaLeg/Leg/Knee"]
+[node name="Leg2" type="MeshInstance4D" parent="Player2/Visual/RightAnaLeg/Leg/Knee" unique_id=1007754497]
 position = Vector4(0, -0.172, 0, 0)
 mesh = SubResource("BoxWireMesh4D_ihaoq")
 
-[node name="RightKataLeg" type="Node4D" parent="Player2/Visual"]
+[node name="RightKataLeg" type="Node4D" parent="Player2/Visual" unique_id=436308237]
 position = Vector4(0.1, -0.344, 0, -0.1)
 basis = Projection(1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1)
 
-[node name="Leg" type="MeshInstance4D" parent="Player2/Visual/RightKataLeg"]
+[node name="Leg" type="MeshInstance4D" parent="Player2/Visual/RightKataLeg" unique_id=1359934502]
 position = Vector4(0, -0.172, 0, 0)
 mesh = SubResource("BoxWireMesh4D_ihaoq")
 
-[node name="Knee" type="Node4D" parent="Player2/Visual/RightKataLeg/Leg"]
+[node name="Knee" type="Node4D" parent="Player2/Visual/RightKataLeg/Leg" unique_id=1262823895]
 position = Vector4(0, -0.172, 0, 0)
-basis = Projection(1, 0, 0, 0, 0, 0.233445, -0.97237, 0, 0, 0.97237, 0.233445, 0, 0, 0, 0, 1)
+basis = Projection(1, 0, 0, 0, 0, 0.23344542, -0.9723699, 0, 0, 0.9723699, 0.23344542, 0, 0, 0, 0, 1)
 
-[node name="Leg2" type="MeshInstance4D" parent="Player2/Visual/RightKataLeg/Leg/Knee"]
+[node name="Leg2" type="MeshInstance4D" parent="Player2/Visual/RightKataLeg/Leg/Knee" unique_id=1979467052]
 position = Vector4(0, -0.172, 0, 0)
 mesh = SubResource("BoxWireMesh4D_ihaoq")
 
-[node name="LeftKataLeg" type="Node4D" parent="Player2/Visual"]
+[node name="LeftKataLeg" type="Node4D" parent="Player2/Visual" unique_id=1597446503]
 position = Vector4(-0.1, -0.344, 0, -0.1)
 basis = Projection(1, 0, 0, 0, 0, -4.37114e-08, 1, 0, 0, -1, -4.37114e-08, 0, 0, 0, 0, 1)
 
-[node name="Leg" type="MeshInstance4D" parent="Player2/Visual/LeftKataLeg"]
+[node name="Leg" type="MeshInstance4D" parent="Player2/Visual/LeftKataLeg" unique_id=2087528365]
 position = Vector4(0, -0.172, 0, 0)
 mesh = SubResource("BoxWireMesh4D_ihaoq")
 
-[node name="Knee" type="Node4D" parent="Player2/Visual/LeftKataLeg/Leg"]
+[node name="Knee" type="Node4D" parent="Player2/Visual/LeftKataLeg/Leg" unique_id=1172097694]
 position = Vector4(0, -0.172, 0, 0)
-basis = Projection(1, 0, 0, 0, 0, 0.233445, -0.97237, 0, 0, 0.97237, 0.233445, 0, 0, 0, 0, 1)
+basis = Projection(1, 0, 0, 0, 0, 0.23344542, -0.9723699, 0, 0, 0.9723699, 0.23344542, 0, 0, 0, 0, 1)
 
-[node name="Leg2" type="MeshInstance4D" parent="Player2/Visual/LeftKataLeg/Leg/Knee"]
+[node name="Leg2" type="MeshInstance4D" parent="Player2/Visual/LeftKataLeg/Leg/Knee" unique_id=87948882]
 position = Vector4(0, -0.172, 0, 0)
 mesh = SubResource("BoxWireMesh4D_ihaoq")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Player2"]
-libraries = {
-"": SubResource("AnimationLibrary_41whg")
-}
-autoplay = "idle"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player2" unique_id=2122974013]
+libraries/ = SubResource("AnimationLibrary_41whg")
+autoplay = &"idle"
 script = ExtResource("4_5lngi")
 
 [connection signal="button_down" from="UI/VBoxContainer/Start" to="." method="_on_start_button_down"]

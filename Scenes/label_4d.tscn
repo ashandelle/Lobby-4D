@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c3lq6rvlmja4u"]
+
+[ext_resource type="Script" uid="uid://bw061mq70nmkk" path="res://Scenes/label_4d.gd" id="1_s5a6x"]
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_rtll4"]
+line_thickness = 2.0
+
+[sub_resource type="WireMaterial4D" id="WireMaterial4D_nmyxc"]
+line_thickness = 12.0
+albedo_color = Color(0, 0, 0, 1)
+
+[node name="Label4D" type="Node4D" unique_id=1673854172]
+script = ExtResource("1_s5a6x")
+
+[node name="Mesh" type="MeshInstance4D" parent="." unique_id=257462443]
+material_override = SubResource("WireMaterial4D_rtll4")
+
+[node name="Outline" type="MeshInstance4D" parent="." unique_id=32142472]
+position = Vector4(0, 0, -0.001, 0)
+visible = false
+material_override = SubResource("WireMaterial4D_nmyxc")

@@ -4,7 +4,7 @@ class_name Model
 
 ## Saves the model as a .tres resource to the project file folder. (more specifically res://Meshes/) Don't use in a place where the player would run the command, as res:// becomes a read-only directory after the project is exported. If the model is meant to be a texture, use "Textures/Name".
 static func save(mesh: ArrayWireMesh4D, name: String):
-	var path = "res://" + name + ".tres"
+	var path = "res://Meshes/" + name + ".tres"
 	
 	ResourceSaver.save(mesh, path)
 

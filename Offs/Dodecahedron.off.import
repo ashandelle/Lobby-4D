@@ -1,0 +1,15 @@
+[remap]
+
+importer="godot_4d.off_geometry_format.array_wire_mesh_4d"
+type="ArrayWireMesh4D"
+uid="uid://7upe0ykpp1u7"
+path="res://.godot/imported/Dodecahedron.off-f56894cc1b5b5761c7afc154cf24b6bc.res"
+
+[deps]
+
+source_file="res://Offs/Dodecahedron.off"
+dest_files=["res://.godot/imported/Dodecahedron.off-f56894cc1b5b5761c7afc154cf24b6bc.res"]
+
+[params]
+
+deduplicate_edges=true
