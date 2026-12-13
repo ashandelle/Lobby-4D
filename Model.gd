@@ -558,8 +558,12 @@ static func create_tree() -> ArrayWireMesh4D:
 	return mesh
 
 static func flip_mesh_vertically(mesh: ArrayWireMesh4D):
-	for i in mesh.vertices.size():
-		mesh.vertices[i] *= Vector4(1.0, -1.0, 1.0, 1.0)
+	var vertices := mesh.vertices
+	
+	for i in vertices.size():
+		vertices[i] *= Vector4(1.0, -1.0, 1.0, 1.0)
+	
+	mesh.vertices = vertices
 
 ## Creates an icosahedron. Use unused_axis to put it on a specific volume. The axis order is as follows: XYZW
 static func create_icosahedron(unused_axis = 3) -> ArrayWireMesh4D:
