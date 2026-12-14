@@ -48,12 +48,24 @@ func update():
 
 ## Returns whether this AABT collides with other.
 func collides_with(other: AABT) -> bool:
-	var x_collision: bool = maximum.x > other.minimum.x and other.maximum.x > minimum.x
-	var y_collision: bool = maximum.y > other.minimum.y and other.maximum.y > minimum.y
-	var z_collision: bool = maximum.z > other.minimum.z and other.maximum.z > minimum.z
-	var w_collision: bool = maximum.w > other.minimum.w and other.maximum.w > minimum.w
-	
-	return x_collision and y_collision and z_collision and w_collision
+	var collision := true # Using "collision = collision and" for boolean short circuiting
+	collision = collision and maximum.x > other.minimum.x and other.maximum.x > minimum.x
+	collision = collision and maximum.z > other.minimum.z and other.maximum.z > minimum.z
+	collision = collision and maximum.w > other.minimum.w and other.maximum.w > minimum.w
+	collision = collision and maximum.y > other.minimum.y and other.maximum.y > minimum.y
+	return collision
+
+## Returns whether this AABT collides with other when the y axis is removed.
+func shadow_collides_with(other: AABT) -> bool:
+	var collision := true # Using "collision = collision and" for boolean short circuiting
+	collision = collision and maximum.x > other.minimum.x and other.maximum.x > minimum.x
+	collision = collision and maximum.z > other.minimum.z and other.maximum.z > minimum.z
+	collision = collision and maximum.w > other.minimum.w and other.maximum.w > minimum.w
+	return collision
+
+## Returns whether this AABT collides with other when projected onto the y axis.
+func height_collides_with(other: AABT) -> bool:
+	return maximum.y > other.minimum.y and other.maximum.y > minimum.y
 
 ## Gets the collision normal of where other collides with self.
 func get_collision_normal(other: AABT) -> Vector4:
@@ -86,19 +98,19 @@ static func furthest_axis_index(vector: Vector4) -> int:
 
 ## Returns if self is above other.
 func is_above(other: AABT) -> bool:
-	var x_collision: bool = maximum.x > other.minimum.x and other.maximum.x > minimum.x
-	var z_collision: bool = maximum.z > other.minimum.z and other.maximum.z > minimum.z
-	var w_collision: bool = maximum.w > other.minimum.w and other.maximum.w > minimum.w
-	
-	return x_collision and minimum.y > 0.5 * (other.maximum.y + other.minimum.y) and z_collision and w_collision
+	return minimum.y > 0.5 * (other.maximum.y + other.minimum.y)
 
 ## Returns if self is below other.
 func is_below(other: AABT) -> bool:
-	var x_collision: bool = maximum.x > other.minimum.x and other.maximum.x > minimum.x
-	var z_collision: bool = maximum.z > other.minimum.z and other.maximum.z > minimum.z
-	var w_collision: bool = maximum.w > other.minimum.w and other.maximum.w > minimum.w
-	
-	return x_collision and maximum.y < 0.5 * (other.maximum.y + other.minimum.y) and z_collision and w_collision
+	return maximum.y < 0.5 * (other.maximum.y + other.minimum.y)
+
+## Returns if self is directly above other.
+func is_directly_above(other: AABT) -> bool:
+	return shadow_collides_with(other) and minimum.y > 0.5 * (other.maximum.y + other.minimum.y)
+
+## Returns if self is directly below other.
+func is_directly_below(other: AABT) -> bool:
+	return shadow_collides_with(other) and maximum.y < 0.5 * (other.maximum.y + other.minimum.y)
 
 static func raycast(aabts: Array[AABT], ray_origin: Vector4, ray_dir: Vector4) -> AABT:
 	var furthest := INF
