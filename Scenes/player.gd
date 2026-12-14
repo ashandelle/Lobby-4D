@@ -83,6 +83,10 @@ var crosshair_mode: crosshair_modes = crosshair_modes.OFF
 
 @export var focusing := false
 
+@export var max_reach: float = 3.0
+var holding: Holdable = null
+@export var helddist := 1.0
+
 ## Velocity on the Y axis.
 var vertical_velocity := 0.0
 
@@ -150,6 +154,29 @@ func _process(delta):
 			camera.w_fade_slope = lerp(camera.w_fade_slope, 1.0, 1.0 - pow(2.0, -delta / 0.2))
 			speed = 4.0
 			focusing = false
+		
+		if Input.is_action_just_pressed("scroll up"):
+			helddist = min(max_reach, helddist) * 1.1
+		if Input.is_action_just_pressed("scroll down"):
+			helddist = max(0.1, helddist / 1.1)
+		if helddist > max_reach and holding != null:
+			holding.letgo.rpc_id(1, self.get_path())
+			holding = null
+		
+		if Input.is_action_just_pressed("grab"):
+			var pickup := get_tree().get_nodes_in_group("pickup")
+			var aabts: Array[AABT] = []
+			aabts.assign(pickup)
+			var item = AABT.raycast(aabts, camera.global_position, -camera.global_basis.z, max_reach)
+			
+			if item != null and holding == null:
+				holding = item.get_parent()
+				helddist = (camera.global_position - 0.5 * (item.maximum + item.minimum)).length()
+				holding.hold.rpc_id(1, self.get_path())
+		
+		if Input.is_action_just_released("grab") and holding != null:
+			holding.letgo.rpc_id(1, self.get_path())
+			holding = null
 		
 		hitbox.update()
 		var grounded = false

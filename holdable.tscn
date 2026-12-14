@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dvgpnrsfxp5xs"]
+
+[ext_resource type="Script" uid="uid://cgdirft2ccbtm" path="res://holdable.gd" id="1_1qt36"]
+[ext_resource type="Script" uid="uid://d4b4k3nplim5c" path="res://Scenes/aabt.gd" id="2_dp1c1"]
+
+[sub_resource type="BoxPolyMesh4D" id="BoxPolyMesh4D_hisf2"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_hisf2"]
+properties/0/path = NodePath("Hitbox:size")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Hitbox:position")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:position")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath("Hitbox:minimum")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+properties/4/path = NodePath("Hitbox:maximum")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+
+[node name="Holdable" type="Node4D" unique_id=1660371636]
+script = ExtResource("1_1qt36")
+collision = true
+
+[node name="Hitbox" type="Node4D" parent="." unique_id=117474037 groups=["colliders"]]
+position = Vector4(0, 0.5, 0, 0)
+script = ExtResource("2_dp1c1")
+size = Vector4(1, 1, 1, 1)
+
+[node name="MeshInstance" type="MeshInstance4D" parent="." unique_id=789298044]
+position = Vector4(0, 0.5, 0, 0)
+mesh = SubResource("BoxPolyMesh4D_hisf2")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=2139821599]
+replication_config = SubResource("SceneReplicationConfig_hisf2")
