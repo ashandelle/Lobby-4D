@@ -112,8 +112,8 @@ func is_directly_above(other: AABT) -> bool:
 func is_directly_below(other: AABT) -> bool:
 	return shadow_collides_with(other) and maximum.y < 0.5 * (other.maximum.y + other.minimum.y)
 
-static func raycast(aabts: Array[AABT], ray_origin: Vector4, ray_dir: Vector4) -> AABT:
-	var furthest := INF
+static func raycast(aabts: Array[AABT], ray_origin: Vector4, ray_dir: Vector4, max_dist := INF) -> AABT:
+	var furthest := max_dist
 	var hit: AABT = null
 	
 	var ray_dir_inv = ray_dir.inverse()
@@ -122,23 +122,23 @@ static func raycast(aabts: Array[AABT], ray_origin: Vector4, ray_dir: Vector4) -
 		var tmin = 0.0
 		var tmax = furthest
 		
-		var t1 = (box.min[0] - ray_origin[0]) * ray_dir_inv[0];
-		var t2 = (box.max[0] - ray_origin[0]) * ray_dir_inv[0];
+		var t1 = (box.minimum[0] - ray_origin[0]) * ray_dir_inv[0];
+		var t2 = (box.maximum[0] - ray_origin[0]) * ray_dir_inv[0];
 		tmin = min(max(t1, tmin), max(t2, tmin));
 		tmax = max(min(t1, tmax), min(t2, tmax));
 		
-		t1 = (box.min[1] - ray_origin[1]) * ray_dir_inv[1];
-		t2 = (box.max[1] - ray_origin[1]) * ray_dir_inv[1];
+		t1 = (box.minimum[1] - ray_origin[1]) * ray_dir_inv[1];
+		t2 = (box.maximum[1] - ray_origin[1]) * ray_dir_inv[1];
 		tmin = min(max(t1, tmin), max(t2, tmin));
 		tmax = max(min(t1, tmax), min(t2, tmax));
 		
-		t1 = (box.min[2] - ray_origin[2]) * ray_dir_inv[2];
-		t2 = (box.max[2] - ray_origin[2]) * ray_dir_inv[2];
+		t1 = (box.minimum[2] - ray_origin[2]) * ray_dir_inv[2];
+		t2 = (box.maximum[2] - ray_origin[2]) * ray_dir_inv[2];
 		tmin = min(max(t1, tmin), max(t2, tmin));
 		tmax = max(min(t1, tmax), min(t2, tmax));
 		
-		t1 = (box.min[3] - ray_origin[3]) * ray_dir_inv[3];
-		t2 = (box.max[3] - ray_origin[3]) * ray_dir_inv[3];
+		t1 = (box.minimum[3] - ray_origin[3]) * ray_dir_inv[3];
+		t2 = (box.maximum[3] - ray_origin[3]) * ray_dir_inv[3];
 		tmin = min(max(t1, tmin), max(t2, tmin));
 		tmax = max(min(t1, tmax), min(t2, tmax));
 		
