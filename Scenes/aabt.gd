@@ -1,28 +1,63 @@
+@tool
 class_name AABT extends Node4D
 
 ## The size of the AABT. The origin is at the center of the tesseract.
-@export var size := Vector4.ZERO
+@export var size := Vector4.ZERO:
+	set(value):
+		size = value
+		
+		var gposition = _get_aabt_position()
+		
+		minimum = gposition - size / 2
+		maximum = gposition + size / 2
+
+var minimum := Vector4.ZERO
+
+var maximum := Vector4.ZERO
 
 ## If set to true, the AABT will ignore its parent rotation, meaning that if it's one unit to the left of its parent, no matter how the parent rotates, its position in global space will be one unit to the left of its parent.
 @export var ignore_parent_rotation := true
 
 var original_location := Vector4.ZERO
 
+func _get_aabt_position() -> Vector4:
+	if ignore_parent_rotation:
+		var parent = get_parent()
+		if parent == null:
+			return position
+		else:
+			return parent.global_position + position
+	else:
+		return global_position
+
+func _set_aabt_position(pos: Vector4):
+	if ignore_parent_rotation:
+		var parent = get_parent()
+		if parent == null:
+			position = pos
+		else:
+			position = pos - parent.global_position
+	else:
+		global_position = pos
+
+func update():
+	var gposition = _get_aabt_position()
+	
+	minimum = gposition - size / 2
+	maximum = gposition + size / 2
+
 ## Returns whether this AABT collides with other.
 func collides_with(other: AABT) -> bool:
-	var pos = get_aabt_position()
-	var other_pos = other.get_aabt_position()
-	
-	var x_collision: bool = pos.x + size.x * 0.5 > other_pos.x - other.size.x * 0.5 and other_pos.x + other.size.x * 0.5 > pos.x - size.x * 0.5
-	var y_collision: bool = pos.y + size.y * 0.5 > other_pos.y - other.size.y * 0.5 and other_pos.y + other.size.y * 0.5 > pos.y - size.y * 0.5
-	var z_collision: bool = pos.z + size.z * 0.5 > other_pos.z - other.size.z * 0.5 and other_pos.z + other.size.z * 0.5 > pos.z - size.z * 0.5
-	var w_collision: bool = pos.w + size.w * 0.5 > other_pos.w - other.size.w * 0.5 and other_pos.w + other.size.w * 0.5 > pos.w - size.w * 0.5
+	var x_collision: bool = maximum.x > other.minimum.x and other.maximum.x > minimum.x
+	var y_collision: bool = maximum.y > other.minimum.y and other.maximum.y > minimum.y
+	var z_collision: bool = maximum.z > other.minimum.z and other.maximum.z > minimum.z
+	var w_collision: bool = maximum.w > other.minimum.w and other.maximum.w > minimum.w
 	
 	return x_collision and y_collision and z_collision and w_collision
 
 ## Gets the collision normal of where other collides with self.
 func get_collision_normal(other: AABT) -> Vector4:
-	var transformed_position = (other.get_aabt_position() - get_aabt_position()) * (Vector4.ONE / size)
+	var transformed_position = ((other.maximum + other.minimum) - (maximum + minimum)) * (Vector4.ONE / size) / 2
 	var normal = Vector4.ZERO
 	var furthest_axis = furthest_axis_index(transformed_position)
 	normal[furthest_axis] = signf(transformed_position[furthest_axis])
@@ -31,7 +66,8 @@ func get_collision_normal(other: AABT) -> Vector4:
 
 ## Gets the collision normal of where other collides with self, but excludes the Y axis.
 func get_collision_normal_flat(other: AABT) -> Vector4:
-	var transformed_position = (other.get_aabt_position() - get_aabt_position()) * (Vector4(1.0, 0.0, 1.0, 1.0) / size)
+	var transformed_position = ((other.maximum + other.minimum) - (maximum + minimum)) * (Vector4.ONE / size) / 2
+	transformed_position.y = 0.0
 	var normal = Vector4.ZERO
 	var furthest_axis = furthest_axis_index(transformed_position)
 	normal[furthest_axis] = signf(transformed_position[furthest_axis])
@@ -39,7 +75,7 @@ func get_collision_normal_flat(other: AABT) -> Vector4:
 	return normal
 
 ## Returns the index of the axis with the highest absolute value.
-func furthest_axis_index(vector: Vector4) -> int:
+static func furthest_axis_index(vector: Vector4) -> int:
 	var highest_abs_value = 0.0
 	var winning_axis = 0
 	for axis in 4:
@@ -50,31 +86,56 @@ func furthest_axis_index(vector: Vector4) -> int:
 
 ## Returns if self is above other.
 func is_above(other: AABT) -> bool:
-	var pos = get_aabt_position()
-	var other_pos = other.get_aabt_position()
+	var x_collision: bool = maximum.x > other.minimum.x and other.maximum.x > minimum.x
+	var z_collision: bool = maximum.z > other.minimum.z and other.maximum.z > minimum.z
+	var w_collision: bool = maximum.w > other.minimum.w and other.maximum.w > minimum.w
 	
-	var x_collision: bool = pos.x + size.x * 0.5 > other_pos.x - other.size.x * 0.5 and other_pos.x + other.size.x * 0.5 > pos.x - size.x * 0.5
-	var z_collision: bool = pos.z + size.z * 0.5 > other_pos.z - other.size.z * 0.5 and other_pos.z + other.size.z * 0.5 > pos.z - size.z * 0.5
-	var w_collision: bool = pos.w + size.w * 0.5 > other_pos.w - other.size.w * 0.5 and other_pos.w + other.size.w * 0.5 > pos.w - size.w * 0.5
-	
-	return x_collision and pos.y - size.y * 0.5 > other_pos.y and z_collision and w_collision
+	return x_collision and minimum.y > 0.5 * (other.maximum.y + other.minimum.y) and z_collision and w_collision
 
 ## Returns if self is below other.
 func is_below(other: AABT) -> bool:
-	var pos = get_aabt_position()
-	var other_pos = other.get_aabt_position()
+	var x_collision: bool = maximum.x > other.minimum.x and other.maximum.x > minimum.x
+	var z_collision: bool = maximum.z > other.minimum.z and other.maximum.z > minimum.z
+	var w_collision: bool = maximum.w > other.minimum.w and other.maximum.w > minimum.w
 	
-	var x_collision: bool = pos.x + size.x * 0.5 > other_pos.x - other.size.x * 0.5 and other_pos.x + other.size.x * 0.5 > pos.x - size.x * 0.5
-	var z_collision: bool = pos.z + size.z * 0.5 > other_pos.z - other.size.z * 0.5 and other_pos.z + other.size.z * 0.5 > pos.z - size.z * 0.5
-	var w_collision: bool = pos.w + size.w * 0.5 > other_pos.w - other.size.w * 0.5 and other_pos.w + other.size.w * 0.5 > pos.w - size.w * 0.5
-	
-	return x_collision and pos.y + size.y * 0.5 < other_pos.y and z_collision and w_collision
+	return x_collision and maximum.y < 0.5 * (other.maximum.y + other.minimum.y) and z_collision and w_collision
 
-func get_aabt_position():
-	if ignore_parent_rotation:
-		return get_parent().global_position + position
-	else:
-		return global_position
+static func raycast(aabts: Array[AABT], ray_origin: Vector4, ray_dir: Vector4) -> AABT:
+	var furthest := INF
+	var hit: AABT = null
+	
+	var ray_dir_inv = ray_dir.inverse()
+	
+	for box in aabts:
+		var tmin = 0.0
+		var tmax = furthest
+		
+		var t1 = (box.min[0] - ray_origin[0]) * ray_dir_inv[0];
+		var t2 = (box.max[0] - ray_origin[0]) * ray_dir_inv[0];
+		tmin = min(max(t1, tmin), max(t2, tmin));
+		tmax = max(min(t1, tmax), min(t2, tmax));
+		
+		t1 = (box.min[1] - ray_origin[1]) * ray_dir_inv[1];
+		t2 = (box.max[1] - ray_origin[1]) * ray_dir_inv[1];
+		tmin = min(max(t1, tmin), max(t2, tmin));
+		tmax = max(min(t1, tmax), min(t2, tmax));
+		
+		t1 = (box.min[2] - ray_origin[2]) * ray_dir_inv[2];
+		t2 = (box.max[2] - ray_origin[2]) * ray_dir_inv[2];
+		tmin = min(max(t1, tmin), max(t2, tmin));
+		tmax = max(min(t1, tmax), min(t2, tmax));
+		
+		t1 = (box.min[3] - ray_origin[3]) * ray_dir_inv[3];
+		t2 = (box.max[3] - ray_origin[3]) * ray_dir_inv[3];
+		tmin = min(max(t1, tmin), max(t2, tmin));
+		tmax = max(min(t1, tmax), min(t2, tmax));
+		
+		if tmin <= tmax:
+			furthest = tmin
+			hit = box
+	
+	return hit
 
 func _ready():
+	size = size # Force run size setter to fix min and max
 	add_to_group("colliders")

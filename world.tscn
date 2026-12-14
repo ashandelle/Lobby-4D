@@ -45,6 +45,7 @@
 [ext_resource type="PackedScene" uid="uid://bbyewgip236rr" path="res://Scenes/mesh_instance_5d.tscn" id="43_gtfuu"]
 [ext_resource type="Resource" uid="uid://dbl0vxut50i6" path="res://Meshes/Penteract.tres" id="44_wuvej"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://b1mhonniwj5uk" path="res://Offs/icosphere2.off" id="46_nfos6"]
+[ext_resource type="PackedScene" uid="uid://cpxqla2ynqnte" path="res://board.tscn" id="47_fnoqa"]
 [ext_resource type="ArrayWireMesh4D" uid="uid://da7qvo7wp2dtp" path="res://Meshes/Bowl Mouth.tres" id="47_hvst8"]
 
 [sub_resource type="Theme" id="Theme_rajfs"]
@@ -1010,6 +1011,9 @@ size = Vector4(0.3, 1.875, 0.3, 0.3)
 position = Vector4(-0.750305, 2.53353, 1.90735e-06, 0)
 basis = Projection(0.763865, 0, 0.645367, -0.00353153, 0, 1, 0, 0, -0.644614, 0, 0.762686, -0.0527487, -0.0313488, 0, 0.0425693, 0.998602)
 text = "Lergondo: \"Ugh, there's nothing to do in this tech demo and this black background devoid of flashing lights is really hurting my eyes...\""
+
+[node name="Board" parent="." unique_id=928262360 instance=ExtResource("47_fnoqa")]
+position = Vector4(-33.869164, 0, 1.2901778, 35.528885)
 
 [connection signal="text_changed" from="UI/Control/IPAddress" to="." method="_on_ip_address_text_changed"]
 [connection signal="pressed" from="UI/Control/Join" to="." method="_on_join_pressed"]

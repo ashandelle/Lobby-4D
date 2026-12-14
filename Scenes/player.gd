@@ -151,6 +151,7 @@ func _process(delta):
 			speed = 4.0
 			focusing = false
 		
+		hitbox.update()
 		var grounded = false
 		var walls: Array[AABT] = []
 		for collider: AABT in get_tree().get_nodes_in_group("colliders"):
@@ -160,16 +161,16 @@ func _process(delta):
 					if normal == Vector4.UP:
 						if hitbox.is_above(collider):
 							grounded = true
-							var floor_height = collider.get_aabt_position().y + collider.size.y * 0.5
+							var floor_height = collider.maximum.y
 							if global_position.y < floor_height:
 								global_position.y = floor_height
 						else:
 							walls.append(collider)
 					elif normal == Vector4.DOWN:
 						if hitbox.is_below(collider) and !grounded:
-							var ceiling_height = collider.get_aabt_position().y - collider.size.y * 0.5
-							if global_position.y + 1.875 > ceiling_height:
-								global_position.y = ceiling_height - 1.875
+							var ceiling_height = collider.minimum.y
+							if global_position.y + hitbox.size.y > ceiling_height:
+								global_position.y = ceiling_height - hitbox.size.y
 								vertical_velocity = 0.0
 						else:
 							walls.append(collider)

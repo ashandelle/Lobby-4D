@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" uid="uid://d4b4k3nplim5c" path="res://Scenes/aabt.gd" id="1_wtrj6"]
 
-[node name="AABT" type="Node4D" groups=["colliders"]]
+[node name="AABT" type="Node4D" unique_id=1902023292 groups=["colliders"]]
 script = ExtResource("1_wtrj6")

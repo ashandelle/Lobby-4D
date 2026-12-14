@@ -68,6 +68,7 @@ func _ready():
 func _on_host_pressed():
 	peer.create_server(port_box.value)
 	multiplayer.multiplayer_peer = peer
+	
 	multiplayer.peer_connected.connect(add_player)
 	add_player(multiplayer.get_unique_id())
 	hide_ui()
@@ -93,6 +94,7 @@ func hide_ui():
 func _on_join_pressed():
 	peer.create_client(ip_line.text, port_box.value)
 	multiplayer.multiplayer_peer = peer
+	
 	loading_screen.show()
 
 func _on_ip_address_text_changed(new_text):
