@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://d4b4k3nplim5c" path="res://Scenes/aabt.gd" id="1_p0ybc"]
 [ext_resource type="Script" uid="uid://88wpc0ddsgj4" path="res://board.gd" id="1_psm7c"]
-[ext_resource type="PackedScene" uid="uid://dvgpnrsfxp5xs" path="res://holdable.tscn" id="3_8l818"]
 
 [sub_resource type="BoxPolyMesh4D" id="BoxPolyMesh4D_psm7c"]
 size = Vector4(2, 1, 2, 2)
@@ -16,6 +15,3 @@ size = Vector4(2, 1, 2, 2)
 
 [node name="MeshInstance4D" type="MeshInstance4D" parent="." unique_id=619104165]
 mesh = SubResource("BoxPolyMesh4D_psm7c")
-
-[node name="Holdable" parent="." unique_id=1660371636 instance=ExtResource("3_8l818")]
-position = Vector4(0, 0.6, 0, 0)
